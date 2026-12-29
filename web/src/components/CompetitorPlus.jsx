@@ -1,11 +1,110 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
   AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, Check, CheckCircle2,
-  Clock, FileText, Info, Search, ShieldCheck, Smartphone
+  Clock, FileText, Globe2, Info, Search, ShieldCheck, Smartphone
 } from 'lucide-react';
 import { AnimatedNumber, SegmentedControl, TransitionPanel } from './ui21st.jsx';
+
+/* ============================================================================
+   REAL PHOTOGRAPHIC COUNTRY FLAGS (Locally Bundled Silk-Lit WebP Flags)
+   ============================================================================ */
+export const FLAG_FILES = {
+  in: '/images/flags/in.webp',
+  gb: '/images/flags/gb.webp',
+  us: '/images/flags/us.webp',
+  ca: '/images/flags/ca.webp',
+  au: '/images/flags/au.webp',
+  ph: '/images/flags/ph.webp',
+  pk: '/images/flags/pk.webp',
+  de: '/images/flags/de.webp',
+  fr: '/images/flags/fr.webp',
+  es: '/images/flags/es.webp',
+  it: '/images/flags/it.webp',
+  dk: '/images/flags/dk.webp',
+  sg: '/images/flags/sg.webp',
+  ru: '/images/flags/ru.webp',
+  eg: '/images/flags/eg.webp',
+  lb: '/images/flags/lb.webp',
+  za: '/images/flags/za.webp',
+  ae: '/images/flags/ae.webp',
+  sa: '/images/flags/sa.webp',
+  om: '/images/flags/om.webp',
+  bh: '/images/flags/bh.webp',
+  qa: '/images/flags/qa.webp',
+  kw: '/images/flags/kw.webp',
+};
+
+export const ORIGIN_NAME_TO_CODE = {
+  India: 'in',
+  'United Kingdom': 'gb',
+  UK: 'gb',
+  'United States': 'us',
+  USA: 'us',
+  Canada: 'ca',
+  Australia: 'au',
+  Philippines: 'ph',
+  Pakistan: 'pk',
+  Germany: 'de',
+  France: 'fr',
+  Spain: 'es',
+  Italy: 'it',
+  Denmark: 'dk',
+  Singapore: 'sg',
+  Russia: 'ru',
+  Egypt: 'eg',
+  Lebanon: 'lb',
+  'South Africa': 'za',
+  UAE: 'ae',
+  'United Arab Emirates': 'ae',
+  'Saudi Arabia': 'sa',
+  Oman: 'om',
+  Bahrain: 'bh',
+  Qatar: 'qa',
+  Kuwait: 'kw',
+  'Global Hague Apostille': 'ap',
+};
+
+export function CountryFlag({ code = 'ae', name = '', size = 'md', className = '' }) {
+  const key = String(code || '').toLowerCase();
+  const dims = size === 'xs' ? { w: 22, h: 15 } : size === 'sm' ? { w: 30, h: 20 } : size === 'lg' ? { w: 48, h: 32 } : { w: 40, h: 27 };
+
+  if (key === 'ap' || !FLAG_FILES[key]) {
+    return (
+      <span className={`flag-stack-multi flag-size-${size} ${className}`} aria-label={name || 'Worldwide Hague Apostille'}>
+        <img src={FLAG_FILES.gb} alt="" width="30" height="20" loading="lazy" decoding="async" />
+        <img src={FLAG_FILES.de} alt="" width="30" height="20" loading="lazy" decoding="async" />
+        <img src={FLAG_FILES.us} alt="" width="30" height="20" loading="lazy" decoding="async" />
+      </span>
+    );
+  }
+
+  return (
+    <span className={`country-flag-frame flag-size-${size} ${className}`}>
+      <img
+        src={FLAG_FILES[key]}
+        alt={name ? `${name} flag` : `${key.toUpperCase()} flag`}
+        width={dims.w}
+        height={dims.h}
+        loading="lazy"
+        decoding="async"
+        className="country-flag-img"
+      />
+    </span>
+  );
+}
+
+export function CorridorFlagPair({ originCode = 'in', destCode = 'ae', size = 'sm', dark = false, label }) {
+  return (
+    <span className={`corridor-flag-pair ${dark ? 'on-dark' : ''}`}>
+      <CountryFlag code={originCode} size={size} />
+      <ArrowRight size={13} className="corridor-pair-arrow" />
+      <CountryFlag code={destCode} size={size} />
+      {label && <span className="corridor-pair-label">{label}</span>}
+    </span>
+  );
+}
 
 /* ============================================================================
    SHARED MOTION CHOREOGRAPHY (Respects prefers-reduced-motion via MotionConfig)
@@ -23,7 +122,7 @@ export function RevealSection({ children, className = '', delay = 0, id }) {
       className={className}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
@@ -32,7 +131,7 @@ export function RevealSection({ children, className = '', delay = 0, id }) {
 }
 
 /* ============================================================================
-   1. HERO MINIMUM-CHARGE CALCULATOR
+   1. COLORFUL FRAMER-GRADE HERO MINIMUM-CHARGE CALCULATOR + REAL FLAG DOCK
       Strictly highlights:
         1. Fixed exact government charges (0% markup)
         2. emirattest.com platform charge (+5% UAE VAT on platform fee only)
@@ -41,7 +140,11 @@ export function RevealSection({ children, className = '', delay = 0, id }) {
 const HERO_TRACKS = [
   {
     id: 'india-uae',
-    label: 'India → UAE (Full Chain)',
+    flag: 'in',
+    destFlag: 'ae',
+    accent: 'cerulean',
+    label: 'India → UAE (Full Delhi Chain)',
+    shortLabel: 'India → UAE',
     serviceSlug: 'educational-attestation',
     govtLabel: 'Notary + SDM Delhi + MEA + UAE Embassy Delhi & UAE MOFA (both completed in Delhi)',
     govtAed: 350,
@@ -51,7 +154,11 @@ const HERO_TRACKS = [
   },
   {
     id: 'mofa-only',
+    flag: 'ae',
+    destFlag: 'ae',
+    accent: 'emerald',
     label: 'UAE MOFA Only',
+    shortLabel: 'UAE MOFA',
     serviceSlug: 'personal-attestation',
     govtLabel: 'UAE MOFA official personal / academic stamp',
     govtAed: 150,
@@ -60,8 +167,26 @@ const HERO_TRACKS = [
     routeNote: 'For documents already carrying UAE Embassy stamps or eligible UAE digital certificates · 0% markup',
   },
   {
+    id: 'uk-uae',
+    flag: 'gb',
+    destFlag: 'ae',
+    accent: 'cobalt',
+    label: 'UK → UAE Unified',
+    shortLabel: 'UK → UAE',
+    serviceSlug: 'educational-attestation',
+    govtLabel: 'UK FCDO Paper Legalisation + UAE Embassy London & UAE MOFA Unified',
+    govtAed: 316,
+    platformLabel: 'emirattest.com direct packet (up to 5 docs)',
+    platformAed: 39,
+    routeNote: 'Solicitor → UK FCDO → UAE Embassy London & UAE MOFA unified legalisation · 0% govt markup',
+  },
+  {
     id: 'commercial',
+    flag: 'ae',
+    destFlag: 'ap',
+    accent: 'indigo',
     label: 'Commercial / POA',
+    shortLabel: 'Commercial POA',
     serviceSlug: 'commercial-attestation',
     govtLabel: 'UAE MOFA official commercial / corporate POA fee',
     govtAed: 2000,
@@ -71,7 +196,11 @@ const HERO_TRACKS = [
   },
   {
     id: 'edas',
+    flag: 'ae',
+    destFlag: 'ae',
+    accent: 'amber',
     label: 'eDAS Invoice / COO',
+    shortLabel: 'eDAS 2.0',
     serviceSlug: 'commercial-attestation',
     govtLabel: 'UAE MOFA eDAS 2.0 digital commercial invoice / COO',
     govtAed: 150,
@@ -81,7 +210,11 @@ const HERO_TRACKS = [
   },
   {
     id: 'b2b',
+    flag: 'ae',
+    destFlag: 'ae',
+    accent: 'teal',
     label: 'Corporate B2B',
+    shortLabel: 'Corporate B2B',
     serviceSlug: 'personal-attestation',
     govtLabel: 'UAE MOFA official personal / academic stamp',
     govtAed: 150,
@@ -91,7 +224,11 @@ const HERO_TRACKS = [
   },
   {
     id: 'moj',
+    flag: 'ae',
+    destFlag: 'ae',
+    accent: 'rose',
     label: 'MOJ Translation',
+    shortLabel: 'MOJ Translation',
     serviceSlug: 'legal-translation',
     govtLabel: 'Official government attestation fee',
     govtAed: 0,
@@ -99,6 +236,21 @@ const HERO_TRACKS = [
     platformAed: 29,
     routeNote: 'Sworn UAE Ministry of Justice certified translation · digital PDF & stamped hardcopy',
   },
+];
+
+const HERO_FLAG_QUICKBAR = [
+  { code: 'in', label: 'India', tag: 'SDM + Delhi Unified' },
+  { code: 'gb', label: 'UK', tag: 'FCDO + London' },
+  { code: 'us', label: 'USA', tag: 'State Dept + DC' },
+  { code: 'ph', label: 'Philippines', tag: 'PSA + DFA' },
+  { code: 'pk', label: 'Pakistan', tag: 'HEC + MOFA' },
+  { code: 'ca', label: 'Canada', tag: 'GAC + Ottawa' },
+  { code: 'au', label: 'Australia', tag: 'DFAT + Canberra' },
+  { code: 'de', label: 'Germany', tag: 'BfAA + Berlin' },
+  { code: 'fr', label: 'France', tag: 'MEAE + Paris' },
+  { code: 'sg', label: 'Singapore', tag: 'SAL + MFA' },
+  { code: 'eg', label: 'Egypt', tag: 'MFA + Cairo' },
+  { code: 'ae', label: 'UAE MOFA', tag: 'AED 150 Fixed' },
 ];
 
 const OPTIONAL_COURIER_BY_EMIRATE = {
@@ -110,6 +262,44 @@ const OPTIONAL_COURIER_BY_EMIRATE = {
   'Ras Al Khaimah': 45,
   Fujairah: 45,
 };
+
+export function HeroFlagQuickStrip({ onSelectCountry }) {
+  const nav = useNavigate();
+  return (
+    <div className="hero-flag-dock" aria-label="Popular international corridors with real flags">
+      <div className="hero-flag-dock-head">
+        <span className="hero-flag-dock-dot" aria-hidden="true" />
+        <b>Live Global Corridors → UAE</b>
+        <span className="hero-flag-dock-sub">Click any flag to inspect exact home-country + UAE MOFA steps</span>
+      </div>
+      <div className="hero-flag-strip">
+        {HERO_FLAG_QUICKBAR.map((item) => (
+          <motion.button
+            key={item.code}
+            type="button"
+            className="hero-flag-chip"
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+            onClick={() => {
+              if (onSelectCountry) {
+                onSelectCountry(item.code.toUpperCase());
+              } else {
+                nav(`/countries?code=${item.code.toUpperCase()}`);
+              }
+            }}
+          >
+            <CountryFlag code={item.code} name={item.label} size="sm" />
+            <span className="hero-flag-chip-txt">
+              <b>{item.label}</b>
+              <small>{item.tag}</small>
+            </span>
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function HeroMinimumCalculator({ ar = false }) {
   const nav = useNavigate();
@@ -125,12 +315,14 @@ export function HeroMinimumCalculator({ ar = false }) {
 
   return (
     <motion.div
-      className="hero-min-calc"
+      className="hero-min-calc framer-glass-card"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Minimum charge transparent calculator"
     >
+      <div className="hero-min-calc-ribbon" aria-hidden="true" />
+
       <div className="hero-min-calc-head">
         <div>
           <span className="hero-min-kicker">
@@ -164,7 +356,10 @@ export function HeroMinimumCalculator({ ar = false }) {
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                 />
               )}
-              <span className="hero-track-pill-txt">{tr.label}</span>
+              <span className="hero-track-pill-txt">
+                <CountryFlag code={tr.flag} size="xs" />
+                <span>{tr.shortLabel}</span>
+              </span>
             </button>
           );
         })}
@@ -172,20 +367,20 @@ export function HeroMinimumCalculator({ ar = false }) {
 
       <div className="hero-min-grid">
         <div className="hero-min-lines">
-          {/* LINE 1: FIXED EXACT GOVERNMENT CHARGE */}
-          <div className="hero-min-row featured">
-            <span className="hero-min-num">1</span>
+          {/* LINE 1: FIXED EXACT GOVERNMENT CHARGE (CERULEAN SKY GLASS) */}
+          <div className="hero-min-row featured cerulean">
+            <span className="hero-min-num cerulean">1</span>
             <div className="hero-min-row-copy">
               <b>Fixed exact government charges</b>
               <span>{track.govtLabel} · 0% markup</span>
             </div>
-            <div className="hero-min-row-val">
+            <div className="hero-min-row-val cerulean">
               <AnimatedNumber value={track.govtAed} prefix="AED " decimals={2} />
             </div>
           </div>
 
-          {/* LINE 2: EMIRATTEST PLATFORM CHARGE */}
-          <div className="hero-min-row featured">
+          {/* LINE 2: EMIRATTEST PLATFORM CHARGE (EMERALD MINT GLASS) */}
+          <div className="hero-min-row featured emerald">
             <span className="hero-min-num teal">2</span>
             <div className="hero-min-row-copy">
               <b>emirattest.com platform charge</b>
@@ -248,21 +443,26 @@ export function HeroMinimumCalculator({ ar = false }) {
           </div>
         </div>
 
-        {/* Highlighted Minimum Total Box */}
+        {/* Vibrant Framer Gradient Minimum Total Card */}
         <div className="hero-min-summary">
-          <div className="hero-min-summary-label">
-            {needPickup ? 'Minimum total (1 + 2 + optional 3)' : 'Minimum charge (1 + 2 only)'}
+          <div>
+            <div className="row between" style={{ alignItems: 'center', marginBottom: 10 }}>
+              <div className="hero-min-summary-label">
+                {needPickup ? 'Total (1 + 2 + optional 3)' : 'Minimum charge (1 + 2 only)'}
+              </div>
+              <CorridorFlagPair originCode={track.flag} destCode={track.destFlag} size="xs" dark />
+            </div>
+            <div className="hero-min-total">
+              <AnimatedNumber value={grandTotal} prefix="AED " decimals={2} />
+            </div>
+            <p className="hero-min-note">
+              {track.routeNote}. {needPickup ? `Includes optional ${emirate} two-way collection.` : 'Incl. 5% UAE VAT strictly on platform charge.'}
+            </p>
           </div>
-          <div className="hero-min-total">
-            <AnimatedNumber value={grandTotal} prefix="AED " decimals={2} />
-          </div>
-          <p className="hero-min-note">
-            {track.routeNote}. {needPickup ? `Includes optional ${emirate} two-way collection.` : 'Incl. 5% UAE VAT strictly on platform charge.'}
-          </p>
           <div className="hero-min-cta-col">
             <button
               type="button"
-              className="ts-action-btn"
+              className="ts-action-btn vibrant"
               style={{ width: '100%' }}
               onClick={() => nav(`/calculator?service=${track.serviceSlug}`)}
             >
@@ -279,9 +479,19 @@ export function HeroMinimumCalculator({ ar = false }) {
 }
 
 /* ============================================================================
-   2. 18-COUNTRY GLOBAL ATTESTATION CORRIDOR HUB
+   2. 18-COUNTRY GLOBAL ATTESTATION CORRIDOR HUB WITH REAL PHOTO FLAGS
       Complete home-country & UAE MOFA chains with zero third-party brand names.
    ============================================================================ */
+const REGION_THEME = {
+  All: { bg: '#0F2544', soft: '#EFF6FF', border: '#BFDBFE', text: '#0F2544', pillBg: '#0F2544' },
+  'South Asia': { bg: '#D97706', soft: '#FFFBEB', border: '#FCD34D', text: '#B45309', pillBg: '#D97706' },
+  'UK & Europe': { bg: '#1D4ED8', soft: '#EFF6FF', border: '#93C5FD', text: '#1D4ED8', pillBg: '#1D4ED8' },
+  'North America & Oceania': { bg: '#0284C7', soft: '#F0F9FF', border: '#7DD3FC', text: '#0369A1', pillBg: '#0284C7' },
+  'Asia-Pacific': { bg: '#059669', soft: '#ECFDF5', border: '#6EE7B7', text: '#047857', pillBg: '#059669' },
+  'Middle East & Africa': { bg: '#0B877D', soft: '#ECFEFC', border: '#5EEAD4', text: '#0F766E', pillBg: '#0B877D' },
+  'Outbound Apostille': { bg: '#4F46E5', soft: '#EEF2FF', border: '#A5B4FC', text: '#4338CA', pillBg: '#4F46E5' },
+};
+
 export const COUNTRY_CORRIDORS = [
   {
     code: 'IN',
@@ -611,11 +821,19 @@ export const COUNTRY_CORRIDORS = [
 
 const REGIONS = ['All', 'South Asia', 'UK & Europe', 'North America & Oceania', 'Asia-Pacific', 'Middle East & Africa', 'Outbound Apostille'];
 
-export function CountryCorridorHub({ compact = false }) {
+export function CountryCorridorHub({ compact = false, externalCode = null }) {
   const nav = useNavigate();
   const [region, setRegion] = useState('All');
   const [query, setQuery] = useState('');
-  const [selectedCode, setSelectedCode] = useState('IN');
+  const [selectedCode, setSelectedCode] = useState(externalCode || 'IN');
+
+  useEffect(() => {
+    if (externalCode && COUNTRY_CORRIDORS.some((c) => c.code === externalCode)) {
+      setRegion('All');
+      setQuery('');
+      setSelectedCode(externalCode);
+    }
+  }, [externalCode]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -632,18 +850,19 @@ export function CountryCorridorHub({ compact = false }) {
   }, [region, query]);
 
   const active = filtered.find((c) => c.code === selectedCode) || filtered[0] || COUNTRY_CORRIDORS[0];
+  const rTheme = REGION_THEME[active.region] || REGION_THEME.All;
 
   return (
-    <div className="country-hub">
+    <div className="country-hub" id="country-corridors">
       <div className="row between" style={{ alignItems: 'flex-end', gap: 20, marginBottom: 24 }}>
         <div>
-          <span className="eyebrow" style={{ marginBottom: 6 }}>GLOBAL CORRIDOR REGISTRY · 18 JURISDICTIONS</span>
+          <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 6 }}>GLOBAL CORRIDOR REGISTRY · 18 JURISDICTIONS</span>
           <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.75rem)', margin: 0, color: '#0F2544', maxWidth: '22ch' }}>
             Exact home-country &amp; UAE MOFA process by country.
           </h2>
         </div>
         <div className="country-search-wrap">
-          <Search size={15} color="#64748B" />
+          <Search size={15} color="#0481C4" />
           <input
             type="search"
             value={query}
@@ -655,24 +874,31 @@ export function CountryCorridorHub({ compact = false }) {
       </div>
 
       <div className="country-region-bar" role="tablist" aria-label="Filter by region">
-        {REGIONS.map((rg) => (
-          <button
-            key={rg}
-            type="button"
-            role="tab"
-            aria-selected={region === rg}
-            className={`country-region-btn ${region === rg ? 'active' : ''}`}
-            onClick={() => setRegion(rg)}
-          >
-            {rg}
-          </button>
-        ))}
+        {REGIONS.map((rg) => {
+          const isAct = region === rg;
+          const th = REGION_THEME[rg] || REGION_THEME.All;
+          return (
+            <button
+              key={rg}
+              type="button"
+              role="tab"
+              aria-selected={isAct}
+              className={`country-region-btn ${isAct ? 'active' : ''}`}
+              style={isAct ? { background: th.pillBg, borderColor: th.pillBg, color: '#FFFFFF' } : undefined}
+              onClick={() => setRegion(rg)}
+            >
+              {!isAct && <span className="region-dot" style={{ background: th.pillBg }} />}
+              {rg}
+            </button>
+          );
+        })}
       </div>
 
       <div className="country-hub-grid">
         <div className="country-list" role="listbox" aria-label="Supported jurisdictions">
           {filtered.map((c) => {
             const isSel = active.code === c.code;
+            const cTheme = REGION_THEME[c.region] || REGION_THEME.All;
             return (
               <button
                 key={c.code}
@@ -680,14 +906,18 @@ export function CountryCorridorHub({ compact = false }) {
                 role="option"
                 aria-selected={isSel}
                 className={`country-item ${isSel ? 'active' : ''}`}
+                style={isSel ? { borderColor: cTheme.bg, background: cTheme.soft } : undefined}
                 onClick={() => setSelectedCode(c.code)}
               >
-                <span className="country-code">{c.code}</span>
+                <CountryFlag code={c.code} name={c.name} size="md" />
                 <div style={{ textAlign: 'start', minWidth: 0 }}>
                   <b>{c.name}</b>
-                  <span>{c.region} · {c.timeline.split(' ')[0]} days</span>
+                  <span>
+                    <i className="country-region-dot" style={{ background: cTheme.bg }} />
+                    {c.region} · {c.timeline.split(' ')[0]} days
+                  </span>
                 </div>
-                <ArrowRight size={15} className="country-arrow" />
+                <ArrowRight size={15} className="country-arrow" style={isSel ? { color: cTheme.bg } : undefined} />
               </button>
             );
           })}
@@ -711,7 +941,17 @@ export function CountryCorridorHub({ compact = false }) {
               />
               <div className="country-detail-scrim" />
               <div className="country-detail-head">
-                <span className="country-badge">{active.region}</span>
+                <div className="row gap-s" style={{ alignItems: 'center', marginBottom: 8 }}>
+                  <CorridorFlagPair
+                    originCode={active.code === 'AP' ? 'ae' : active.code.toLowerCase()}
+                    destCode={active.code === 'AP' ? 'ap' : 'ae'}
+                    size="sm"
+                    dark
+                  />
+                  <span className="country-badge" style={{ background: rTheme.bg, marginBottom: 0 }}>
+                    {active.region}
+                  </span>
+                </div>
                 <h3>{active.name}</h3>
                 <p><Clock size={13} /> End-to-end window: <b>{active.timeline}</b> · MOFA leg: {active.mofaInUaeDays}</p>
               </div>
@@ -719,20 +959,20 @@ export function CountryCorridorHub({ compact = false }) {
 
             <div className="country-detail-body">
               <div className="country-price-pair">
-                <div className="country-price-box">
-                  <span className="tiny muted">1. Fixed exact government charges (0% markup)</span>
+                <div className="country-price-box cerulean">
+                  <span className="tiny" style={{ color: '#0369A1', fontWeight: 700 }}>1. Fixed exact government charges (0% markup)</span>
                   <b>{active.fixedGovtUae}</b>
                 </div>
                 <div className="country-price-box teal">
-                  <span className="tiny muted">2. emirattest.com platform charge</span>
+                  <span className="tiny" style={{ color: '#0F766E', fontWeight: 700 }}>2. emirattest.com platform charge</span>
                   <b>{active.platformFee}</b>
                 </div>
               </div>
 
               <h4 style={{ margin: '18px 0 10px', fontSize: 14.5, color: '#0F2544' }}>Mandatory step-by-step authentication chain</h4>
-              <ol className="country-chain-list">
+              <ol className="country-chain-list colorful-steps">
                 {active.steps.map((st, idx) => (
-                  <li key={st}>
+                  <li key={st} className={`step-tone-${idx + 1}`}>
                     <span>0{idx + 1}</span>
                     <div>{st}</div>
                   </li>
@@ -740,7 +980,7 @@ export function CountryCorridorHub({ compact = false }) {
               </ol>
 
               <div className="country-trap-box">
-                <AlertTriangle size={16} color="#B45309" style={{ flexShrink: 0, marginTop: 2 }} />
+                <AlertTriangle size={16} color="#D97706" style={{ flexShrink: 0, marginTop: 2 }} />
                 <div>
                   <b>Critical jurisdiction rule:</b> {active.rejectionTrap}
                 </div>
@@ -760,7 +1000,7 @@ export function CountryCorridorHub({ compact = false }) {
                   </Link>
                 </div>
                 {compact && (
-                  <Link to="/countries" style={{ fontSize: 13.5, fontWeight: 700, color: '#0B877D' }}>
+                  <Link to="/countries" style={{ fontSize: 13.5, fontWeight: 700, color: '#0481C4' }}>
                     Open all 18 countries &amp; 12 document guides →
                   </Link>
                 )}
@@ -774,10 +1014,21 @@ export function CountryCorridorHub({ compact = false }) {
 }
 
 /* ============================================================================
-   3. COMPLETE 12-DOCUMENT ATTESTATION PROCESS ENCYCLOPEDIA
+   3. COLOR-CODED 12-DOCUMENT ATTESTATION PROCESS ENCYCLOPEDIA
       Every major personal, educational, civil, legal & commercial document type
       + 2026 UAE MOFA Paperless Digital Rule callout.
    ============================================================================ */
+const DOC_CATEGORY_THEME = {
+  Educational: { color: '#0481C4', soft: '#F0F9FF', border: '#BAE6FD', grad: 'linear-gradient(135deg, #0481C4 0%, #1D4ED8 100%)' },
+  'Personal & Family': { color: '#E11D48', soft: '#FFF1F2', border: '#FECDD3', grad: 'linear-gradient(135deg, #E11D48 0%, #F43F5E 100%)' },
+  'Personal & Legal': { color: '#6D28D9', soft: '#F5F3FF', border: '#DDD6FE', grad: 'linear-gradient(135deg, #6D28D9 0%, #4F46E5 100%)' },
+  Employment: { color: '#0B877D', soft: '#ECFEFC', border: '#99F6E4', grad: 'linear-gradient(135deg, #0B877D 0%, #059669 100%)' },
+  'Residency & Security': { color: '#D97706', soft: '#FFFBEB', border: '#FDE68A', grad: 'linear-gradient(135deg, #D97706 0%, #EA580C 100%)' },
+  'Legal & Courts': { color: '#1D4ED8', soft: '#EFF6FF', border: '#BFDBFE', grad: 'linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%)' },
+  'Corporate & Trade': { color: '#047857', soft: '#ECFDF5', border: '#A7F3D0', grad: 'linear-gradient(135deg, #047857 0%, #0B877D 100%)' },
+  Notarization: { color: '#4338CA', soft: '#EEF2FF', border: '#C7D2FE', grad: 'linear-gradient(135deg, #4338CA 0%, #6366F1 100%)' },
+};
+
 export const DOCUMENT_PROCESSES = [
   {
     id: 'degree',
@@ -989,12 +1240,13 @@ export function DocumentProcessEncyclopedia() {
   const nav = useNavigate();
   const [docId, setDocId] = useState('degree');
   const active = DOCUMENT_PROCESSES.find((d) => d.id === docId) || DOCUMENT_PROCESSES[0];
+  const theme = DOC_CATEGORY_THEME[active.category] || DOC_CATEGORY_THEME.Educational;
 
   return (
     <div className="doc-encyclopedia">
       <div className="row between" style={{ alignItems: 'flex-end', gap: 20, marginBottom: 22 }}>
         <div>
-          <span className="eyebrow" style={{ marginBottom: 6 }}>COMPLETE DOCUMENT PLAYBOOK · 12 DOCUMENT TYPES</span>
+          <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 6 }}>COMPLETE DOCUMENT PLAYBOOK · 12 DOCUMENT TYPES</span>
           <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.7rem)', margin: 0, color: '#0F2544', maxWidth: '24ch' }}>
             Step-by-step UAE process for every document type.
           </h2>
@@ -1006,17 +1258,20 @@ export function DocumentProcessEncyclopedia() {
 
       {/* UAE MOFA Paperless / Digital Alert Callout */}
       <div className="paperless-alert">
-        <Smartphone size={20} color="#0B877D" style={{ flexShrink: 0, marginTop: 2 }} />
+        <div className="paperless-icon-tile">
+          <Smartphone size={19} color="#FFFFFF" />
+        </div>
         <div>
           <b>UAE MOFA Paperless Rule (Birth, Death &amp; Police Clearance Certificates):</b>{' '}
           <span>If your certificate was issued digitally online, do <b>not</b> print it for a physical paper MOFA stamp — it must be attested electronically through UAE MOFA’s digital attestation system (~2 hours, fixed AED 150 official fee).</span>
         </div>
       </div>
 
-      {/* 12 Document Type Selector Chips */}
+      {/* 12 Color-Coded Document Type Selector Chips */}
       <div className="doc-chip-grid" role="tablist" aria-label="Select document type">
         {DOCUMENT_PROCESSES.map((d) => {
           const isSel = d.id === docId;
+          const dTheme = DOC_CATEGORY_THEME[d.category] || DOC_CATEGORY_THEME.Educational;
           return (
             <button
               key={d.id}
@@ -1024,8 +1279,10 @@ export function DocumentProcessEncyclopedia() {
               role="tab"
               aria-selected={isSel}
               className={`doc-chip-btn ${isSel ? 'active' : ''}`}
+              style={isSel ? { background: dTheme.grad, borderColor: 'transparent', color: '#FFFFFF', boxShadow: `0 8px 20px ${dTheme.color}33` } : undefined}
               onClick={() => setDocId(d.id)}
             >
+              <span className="doc-chip-dot" style={{ background: isSel ? '#FFFFFF' : dTheme.color }} />
               <FileText size={14} />
               <span>{d.label}</span>
             </button>
@@ -1033,17 +1290,23 @@ export function DocumentProcessEncyclopedia() {
         })}
       </div>
 
-      {/* Detailed Process Sheet */}
+      {/* Detailed Color-Coded Process Sheet */}
       <TransitionPanel activeIndex={active.id}>
-        <div className="doc-sheet-card">
+        <div className="doc-sheet-card" style={{ borderTop: `4px solid ${theme.color}` }}>
           <div className="doc-sheet-head">
             <div>
-              <span className="equiv-badge" style={{ marginBottom: 6 }}>{active.category}</span>
+              <span
+                className="equiv-badge"
+                style={{ marginBottom: 6, background: theme.soft, color: theme.color, borderColor: theme.border }}
+              >
+                {active.category}
+              </span>
               <h3>{active.label} — Complete UAE Attestation Process</h3>
             </div>
             <button
               type="button"
               className="ts-action-btn"
+              style={{ '--ts-fill': theme.color }}
               onClick={() => nav(`/calculator?service=${active.serviceSlug}`)}
             >
               <span>Calculate minimum 1 + 2 fee</span>
@@ -1051,12 +1314,12 @@ export function DocumentProcessEncyclopedia() {
           </div>
 
           <div className="country-price-pair" style={{ marginBottom: 20 }}>
-            <div className="country-price-box">
-              <span className="tiny muted">1. Fixed exact government charges (0% markup)</span>
+            <div className="country-price-box cerulean">
+              <span className="tiny" style={{ color: '#0369A1', fontWeight: 700 }}>1. Fixed exact government charges (0% markup)</span>
               <b>{active.govtFee}</b>
             </div>
             <div className="country-price-box teal">
-              <span className="tiny muted">2. emirattest.com platform charge</span>
+              <span className="tiny" style={{ color: '#0F766E', fontWeight: 700 }}>2. emirattest.com platform charge</span>
               <b>{active.platformFee}</b>
             </div>
           </div>
@@ -1066,7 +1329,7 @@ export function DocumentProcessEncyclopedia() {
               <h4>Why it is required in the UAE</h4>
               <ul className="equiv-list">
                 {active.purposes.map((p) => (
-                  <li key={p}><Check size={15} color="#0B877D" /> <span>{p}</span></li>
+                  <li key={p}><Check size={15} color={theme.color} /> <span>{p}</span></li>
                 ))}
               </ul>
 
@@ -1080,9 +1343,9 @@ export function DocumentProcessEncyclopedia() {
 
             <div>
               <h4>Sequential authentication steps</h4>
-              <ol className="country-chain-list" style={{ gridTemplateColumns: '1fr' }}>
+              <ol className="country-chain-list colorful-steps" style={{ gridTemplateColumns: '1fr' }}>
                 {active.steps.map((st, idx) => (
-                  <li key={st}>
+                  <li key={st} className={`step-tone-${idx + 1}`}>
                     <span>0{idx + 1}</span>
                     <div>{st}</div>
                   </li>
@@ -1090,7 +1353,7 @@ export function DocumentProcessEncyclopedia() {
               </ol>
 
               <div className="country-trap-box" style={{ marginTop: 14 }}>
-                <Info size={16} color="#B45309" style={{ flexShrink: 0, marginTop: 2 }} />
+                <Info size={16} color="#D97706" style={{ flexShrink: 0, marginTop: 2 }} />
                 <div><b>Key compliance note:</b> {active.specialNote}</div>
               </div>
             </div>
@@ -1106,6 +1369,9 @@ export function DocumentProcessEncyclopedia() {
    ============================================================================ */
 const EQUIV_TRACKS = {
   mohesr: {
+    accent: '#1D4ED8',
+    soft: '#EFF6FF',
+    border: '#BFDBFE',
     badge: 'Higher Education · University Degrees',
     title: 'MOHESR Qualification Recognition (Primary Source Verification)',
     summary: 'For Bachelor’s, Master’s, and PhD degrees used for UAE Golden Visa, healthcare/engineering licensing, teaching, or federal roles. Issued as a digital Qualification Recognition Report via UAE PASS.',
@@ -1123,6 +1389,9 @@ const EQUIV_TRACKS = {
     ctaTo: '/services/qualification-recognition',
   },
   moe: {
+    accent: '#D97706',
+    soft: '#FFFBEB',
+    border: '#FDE68A',
     badge: 'Secondary Education · Grade 12 / High School',
     title: 'MOE High School Equivalency (Muadala)',
     summary: 'Required for Grade 12, A-Levels, IB, CBSE, and foreign secondary certificates used for UAE university admission or local institutional transfers.',
@@ -1140,6 +1409,9 @@ const EQUIV_TRACKS = {
     ctaTo: '/calculator?service=educational-attestation',
   },
   mofa: {
+    accent: '#0B877D',
+    soft: '#ECFEFC',
+    border: '#99F6E4',
     badge: 'Standard Employment & Family Sponsorship',
     title: 'UAE MOFA Attestation Only (No Equivalency Needed)',
     summary: 'When your Dubai private-sector employer or GDRFA/ICP family sponsorship file only requires an attested degree, marriage certificate, or birth certificate without academic equivalency.',
@@ -1181,7 +1453,7 @@ export function MohesrEquivalencyNavigator() {
         </div>
 
         <div className="equiv-content">
-          <span className="eyebrow" style={{ marginBottom: 6 }}>DEGREE RECOGNITION &amp; EQUIVALENCY</span>
+          <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 6 }}>DEGREE RECOGNITION &amp; EQUIVALENCY</span>
           <h2 style={{ fontSize: 'clamp(1.7rem, 2.7vw, 2.35rem)', margin: '0 0 16px', color: '#0F2544' }}>
             MOFA Attestation vs. MOHESR Recognition vs. MOE Equivalency
           </h2>
@@ -1200,36 +1472,41 @@ export function MohesrEquivalencyNavigator() {
           </div>
 
           <TransitionPanel activeIndex={activeKey}>
-            <div className="equiv-card">
-              <div className="equiv-badge">{item.badge}</div>
+            <div className="equiv-card" style={{ borderTop: `4px solid ${item.accent}` }}>
+              <div
+                className="equiv-badge"
+                style={{ background: item.soft, color: item.accent, borderColor: item.border }}
+              >
+                {item.badge}
+              </div>
               <h3>{item.title}</h3>
               <p className="muted" style={{ fontSize: 14.5, lineHeight: 1.6 }}>{item.summary}</p>
 
               <div className="equiv-fee-rows">
-                <div>
-                  <span className="tiny muted">1. Fixed exact official / PSV charges</span>
+                <div className="cerulean-box">
+                  <span className="tiny" style={{ color: '#0369A1', fontWeight: 700 }}>1. Fixed exact official / PSV charges</span>
                   <b>{item.govtFee}</b>
                 </div>
-                <div>
-                  <span className="tiny muted">2. emirattest.com platform charge</span>
+                <div className="emerald-box">
+                  <span className="tiny" style={{ color: '#0F766E', fontWeight: 700 }}>2. emirattest.com platform charge</span>
                   <b style={{ color: '#0B877D' }}>{item.platformFee}</b>
                 </div>
               </div>
 
-              <div className="equiv-rule">
-                <Info size={15} color="#0B877D" style={{ flexShrink: 0, marginTop: 2 }} />
+              <div className="equiv-rule" style={{ background: item.soft, borderColor: item.border, color: '#0F2544' }}>
+                <Info size={15} color={item.accent} style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>{item.keyRule}</span>
               </div>
 
               <ul className="equiv-list">
                 {item.checklist.map((pt) => (
-                  <li key={pt}><Check size={15} color="#0B877D" /> <span>{pt}</span></li>
+                  <li key={pt}><Check size={15} color={item.accent} /> <span>{pt}</span></li>
                 ))}
               </ul>
 
               <div className="row between mt" style={{ gap: 10 }}>
                 <span className="tiny muted"><Clock size={13} style={{ verticalAlign: 'middle' }} /> {item.timeline}</span>
-                <Link to={item.ctaTo} className="ts-action-btn">
+                <Link to={item.ctaTo} className="ts-action-btn" style={{ '--ts-fill': item.accent }}>
                   <span>{item.ctaLabel}</span>
                 </Link>
               </div>
@@ -1242,7 +1519,7 @@ export function MohesrEquivalencyNavigator() {
 }
 
 /* ============================================================================
-   5. 5-POINT REJECTION PREVENTION CHECK + STAMP ANATOMY & ACCURACY ASSURANCE
+   5. 5-POINT REJECTION PREVENTION CHECK + COLORFUL STAMP ANATOMY
    ============================================================================ */
 const REJECTION_CHECKS = [
   { id: 'unlam', label: 'My original certificate is NOT plastic-laminated', fix: 'Laminated originals are rejected outright by embassies and UAE MOFA. Request a fresh duplicate or professional unlamination check before submitting.' },
@@ -1253,10 +1530,10 @@ const REJECTION_CHECKS = [
 ];
 
 const STAMP_STAGES = [
-  { num: '01', title: 'Notary & SDM / State Authority', desc: 'Local Notary Public + Sub-Divisional Magistrate (SDM Delhi) or State/Solicitor certification verifies the origin signature.' },
-  { num: '02', title: 'Home Foreign Ministry', desc: 'MEA India, UK FCDO, US Dept. of State, DFA Manila, MOFA PK, GAC, or DFAT authenticates the local seal.' },
-  { num: '03', title: 'UAE Embassy Legalisation', desc: 'UAE Diplomatic Mission authenticates the foreign ministry seal (in New Delhi, UAE Embassy & UAE MOFA are processed together).' },
-  { num: '04', title: 'UAE MOFA Final Seal / Digital QR', desc: 'Fixed AED 150 (personal) / AED 2,000 (commercial) stamp — or ~2-hour digital QR attestation for online-issued UAE certificates.' },
+  { num: '01', tone: 'amber', title: 'Notary & SDM / State Authority', desc: 'Local Notary Public + Sub-Divisional Magistrate (SDM Delhi) or State/Solicitor certification verifies the origin signature.' },
+  { num: '02', tone: 'cerulean', title: 'Home Foreign Ministry', desc: 'MEA India, UK FCDO, US Dept. of State, DFA Manila, MOFA PK, GAC, or DFAT authenticates the local seal.' },
+  { num: '03', tone: 'indigo', title: 'UAE Embassy Legalisation', desc: 'UAE Diplomatic Mission authenticates the foreign ministry seal (in New Delhi, UAE Embassy & UAE MOFA are processed together).' },
+  { num: '04', tone: 'emerald', title: 'UAE MOFA Final Seal / Digital QR', desc: 'Fixed AED 150 (personal) / AED 2,000 (commercial) stamp — or ~2-hour digital QR attestation for online-issued UAE certificates.' },
 ];
 
 export function StampAnatomyAndRejectionRadar() {
@@ -1270,7 +1547,7 @@ export function StampAnatomyAndRejectionRadar() {
       <div className="rejection-card">
         <div className="row between" style={{ marginBottom: 14, gap: 12 }}>
           <div>
-            <span className="eyebrow" style={{ marginBottom: 4 }}>PRE-SUBMISSION REJECTION RADAR</span>
+            <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 4 }}>PRE-SUBMISSION REJECTION RADAR</span>
             <h3 style={{ margin: 0, fontSize: 22, color: '#0F2544' }}>Will UAE MOFA or the embassy accept my document?</h3>
           </div>
           <span className={`readiness-pill ${allReady ? 'ok' : 'warn'}`}>
@@ -1316,7 +1593,7 @@ export function StampAnatomyAndRejectionRadar() {
           <div>
             <b>Preparation Accuracy Assurance</b>
             <p className="tiny muted" style={{ margin: '2px 0 0' }}>
-              Every file passes a human pre-submission check before dispatch. If a submission is returned due to a clerical error by our desk, we re-prepare and re-coordinate at AED 0 platform fee. *(Final approval always rests with the sovereign authority.)*
+              Every file passes a human pre-submission check before dispatch. If a submission is returned due to a clerical error by our desk, we re-prepare and re-coordinate at AED 0 platform fee. (Final approval always rests with the sovereign authority.)
             </p>
           </div>
         </div>
@@ -1349,7 +1626,7 @@ export function StampAnatomyAndRejectionRadar() {
 
         <div className="stamp-stages-grid">
           {STAMP_STAGES.map((st) => (
-            <div key={st.num} className="stamp-stage-item">
+            <div key={st.num} className={`stamp-stage-item tone-${st.tone}`}>
               <span className="stamp-stage-num">{st.num}</span>
               <b>{st.title}</b>
               <p>{st.desc}</p>
@@ -1362,10 +1639,13 @@ export function StampAnatomyAndRejectionRadar() {
 }
 
 /* ============================================================================
-   6. VERIFIED 1 + 2 OUTCOME LEDGER (Zero third-party company mentions)
+   6. VERIFIED 1 + 2 OUTCOME LEDGER WITH REAL COUNTRY FLAGS
    ============================================================================ */
 const OUTCOME_CASES = [
   {
+    originCode: 'in',
+    destCode: 'ae',
+    accent: '#0481C4',
     role: 'Senior Civil Engineer · India → Dubai',
     docs: 'BTech Degree + Marriage Certificate (Delhi Unified Chain)',
     govt: 'AED 350/doc (Notary + SDM + MEA + UAE Embassy & MOFA in Delhi)',
@@ -1374,6 +1654,9 @@ const OUTCOME_CASES = [
     quote: 'Notary, SDM, MEA, UAE Embassy Delhi, and UAE MOFA were all completed smoothly in New Delhi with exact official receipts and one AED 39 platform fee.',
   },
   {
+    originCode: 'gb',
+    destCode: 'ae',
+    accent: '#1D4ED8',
     role: 'Medical Specialist · UK → Abu Dhabi',
     docs: 'MBBS Degree + MOHESR Qualification Recognition',
     govt: 'Exact FCDO + UAE Embassy/MOFA + MOHESR PSV receipts',
@@ -1382,6 +1665,9 @@ const OUTCOME_CASES = [
     quote: 'They explained clearly which documents required MOHESR recognition versus UAE MOFA only, saving weeks before my hospital onboarding.',
   },
   {
+    originCode: 'ap',
+    destCode: 'ae',
+    accent: '#0B877D',
     role: 'HR Mobility Lead · 14-Hire Dubai Tech Firm',
     docs: '14 Foreign Degrees + MOJ Sworn Translations',
     govt: 'Exact official receipts itemized per employee',
@@ -1396,7 +1682,7 @@ export function VerifiedOutcomeStrip() {
     <div className="outcome-strip">
       <div className="row between" style={{ alignItems: 'flex-end', gap: 20, marginBottom: 26 }}>
         <div>
-          <span className="eyebrow" style={{ marginBottom: 6 }}>ITEMISED RECEIPT EXAMPLES · ZERO PARTNER PROCESSING FEES</span>
+          <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 6 }}>ITEMISED RECEIPT EXAMPLES · ZERO PARTNER PROCESSING FEES</span>
           <h2 style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)', margin: 0, color: '#0F2544' }}>
             Transparent 1 + 2 pricing in real UAE cases.
           </h2>
@@ -1411,9 +1697,14 @@ export function VerifiedOutcomeStrip() {
           <motion.article
             key={oc.role}
             className="outcome-card"
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.18 }}
+            style={{ borderTop: `3.5px solid ${oc.accent}` }}
+            whileHover={{ y: -5 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 26 }}
           >
+            <div className="row between" style={{ alignItems: 'center', gap: 10 }}>
+              <CorridorFlagPair originCode={oc.originCode} destCode={oc.destCode} size="xs" />
+              <span className="outcome-pill" style={{ color: oc.accent }}>Verified 1 + 2</span>
+            </div>
             <div className="outcome-top">
               <b>{oc.role}</b>
               <span>{oc.docs}</span>
@@ -1438,6 +1729,10 @@ export function VerifiedOutcomeStrip() {
    ============================================================================ */
 export function CountriesPage() {
   const nav = useNavigate();
+  const initialCode = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('code')?.toUpperCase() || null
+    : null;
+
   return (
     <div className="wrap section">
       <div className="row between mb" style={{ alignItems: 'center' }}>
@@ -1448,13 +1743,13 @@ export function CountriesPage() {
         >
           <ArrowLeft size={15} /> Back
         </button>
-        <Link to="/calculator" className="small" style={{ fontWeight: 700, color: '#0B877D' }}>
+        <Link to="/calculator" className="small" style={{ fontWeight: 700, color: '#0481C4' }}>
           Open 1 + 2 Minimum Charge Calculator →
         </Link>
       </div>
 
       <RevealSection>
-        <CountryCorridorHub />
+        <CountryCorridorHub externalCode={initialCode} />
       </RevealSection>
 
       <RevealSection className="mt2" id="documents" delay={0.04}>

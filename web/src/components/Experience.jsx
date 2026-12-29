@@ -13,8 +13,9 @@ import {
 } from './ui21st.jsx';
 import { InteractiveChainBuilder, WelcomeOnboardingModal } from './Onboarding21st.jsx';
 import {
-  CountryCorridorHub, DocumentProcessEncyclopedia, HeroMinimumCalculator, MohesrEquivalencyNavigator,
-  RevealSection, StampAnatomyAndRejectionRadar, VerifiedOutcomeStrip
+  CorridorFlagPair, CountryCorridorHub, CountryFlag, DocumentProcessEncyclopedia,
+  HeroFlagQuickStrip, HeroMinimumCalculator, MohesrEquivalencyNavigator,
+  ORIGIN_NAME_TO_CODE, RevealSection, StampAnatomyAndRejectionRadar, VerifiedOutcomeStrip
 } from './CompetitorPlus.jsx';
 
 const CORRIDOR_OPTIONS = [
@@ -81,6 +82,7 @@ const HERO_SCENES = [
 const SCENARIOS = [
   {
     id: 'hr',
+    accent: '#1D4ED8',
     photo: '/images/hero-dubai-attestation-desk.webp',
     pos: 'center 24%',
     alt: 'Emirati specialist and international architect reviewing attested university degrees at a sunlit travertine desk in Dubai',
@@ -94,6 +96,7 @@ const SCENARIOS = [
   },
   {
     id: 'family',
+    accent: '#E11D48',
     photo: '/images/scenario-family-relocation.webp',
     pos: 'center 22%',
     alt: 'Relocating couple meeting a UAE residency advisor across a travertine table in Dubai',
@@ -107,6 +110,7 @@ const SCENARIOS = [
   },
   {
     id: 'translation',
+    accent: '#0B877D',
     photo: '/images/moj-legal-translator-desk.webp',
     pos: 'center 22%',
     alt: 'Sworn UAE Ministry of Justice legal translator comparing side-by-side Arabic and English legal contracts',
@@ -120,6 +124,7 @@ const SCENARIOS = [
   },
   {
     id: 'legal',
+    accent: '#4F46E5',
     photo: '/images/global-apostille-network.webp',
     pos: 'center 22%',
     alt: 'Corporate general counsel and mobility director reviewing stamped Powers of Attorney and trade dossiers in a Dubai boardroom',
@@ -188,12 +193,12 @@ const PLANS = [
 ];
 
 const VERIFICATION_TOOLS = [
-  { title: 'Pre-submission rejection check', desc: 'Catch passport spelling drift, lamination, missing transcripts, and 90-day PCC expiry before submitting.', to: '/command-center?tab=preflight', icon: FileCheck2 },
-  { title: 'Third-party quote audit', desc: 'Separate 1. fixed government charges from intermediary padding on any competing agency quote.', to: '/command-center?tab=xray', icon: Scale },
-  { title: 'Digital vs. physical routing', desc: 'Check eligibility for 2-hour UAE MOFA digital attestation, unified mission portals, or Hague Apostille.', to: '/command-center?tab=digital', icon: Globe2 },
-  { title: 'Multi-document timeline planner', desc: 'Backwards-schedule degrees, civil records, PCCs, medicals, and Bank NOCs so short windows never expire.', to: '/command-center?tab=critical-path', icon: Clock },
-  { title: 'Licensed partner directory', desc: 'Compare Emirattest Direct alongside vetted UAE clearing partners by live 90-day on-time metrics.', to: '/command-center?tab=providers', icon: ShieldCheck },
-  { title: 'Custody seal & domain verifier', desc: 'Validate zero-PII SHA-256 completion seals publicly and verify official UAE and embassy URLs.', to: '/command-center?tab=seal', icon: Lock },
+  { title: 'Pre-submission rejection check', desc: 'Catch passport spelling drift, lamination, missing transcripts, and 90-day PCC expiry before submitting.', to: '/command-center?tab=preflight', icon: FileCheck2, color: '#0481C4', bg: '#E0F2FE' },
+  { title: 'Third-party quote audit', desc: 'Separate 1. fixed government charges from intermediary padding on any competing agency quote.', to: '/command-center?tab=xray', icon: Scale, color: '#0B877D', bg: '#CCFBF1' },
+  { title: 'Digital vs. physical routing', desc: 'Check eligibility for 2-hour UAE MOFA digital attestation, unified mission portals, or Hague Apostille.', to: '/command-center?tab=digital', icon: Globe2, color: '#1D4ED8', bg: '#DBEAFE' },
+  { title: 'Multi-document timeline planner', desc: 'Backwards-schedule degrees, civil records, PCCs, medicals, and Bank NOCs so short windows never expire.', to: '/command-center?tab=critical-path', icon: Clock, color: '#D97706', bg: '#FEF3C7' },
+  { title: 'Licensed partner directory', desc: 'Compare Emirattest Direct alongside vetted UAE clearing partners by live 90-day on-time metrics.', to: '/command-center?tab=providers', icon: ShieldCheck, color: '#4F46E5', bg: '#E0E7FF' },
+  { title: 'Custody seal & domain verifier', desc: 'Validate zero-PII SHA-256 completion seals publicly and verify official UAE and embassy URLs.', to: '/command-center?tab=seal', icon: Lock, color: '#E11D48', bg: '#FFE4E6' },
 ];
 
 const FAQS = [
@@ -226,11 +231,22 @@ export function ExperienceHome() {
   // Interactive sections state
   const [heroSceneIdx, setHeroSceneIdx] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
+  const [selectedCountryCode, setSelectedCountryCode] = useState(null);
   const [activeScenario, setActiveScenario] = useState('hr');
   const [activePlan, setActivePlan] = useState('direct');
   const [methodTab, setMethodTab] = useState('custody');
   const [openFaq, setOpenFaq] = useState(0);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
+
+  const handleHeroFlagPick = (code) => {
+    if (code === 'AE') {
+      nav('/calculator?service=personal-attestation');
+      return;
+    }
+    setSelectedCountryCode(code);
+    const el = document.getElementById('country-corridors');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   useEffect(() => {
     if (heroPaused) return undefined;
@@ -334,12 +350,12 @@ export function ExperienceHome() {
             </motion.div>
           </div>
 
-          {/* Highlighted 1 & 2 Facts Strip ONLY (No promoted courier fee) */}
+          {/* Highlighted 1 & 2 Colorful Facts Strip ONLY (No promoted courier fee) */}
           <div className="horizon-facts">
             <div className="horizon-facts-items">
-              <span><b>1. Fixed Govt Fees</b> UAE MOFA AED 150 personal · AED 2,000 commercial (0% markup)</span>
-              <span><b>2. Platform Charge</b> AED 39 direct packet · AED 19 B2B volume</span>
-              <span><b>MOJ Translation</b> AED 29/page sworn</span>
+              <span className="fact-chip cerulean"><b>1. Fixed Govt Fees</b> UAE MOFA AED 150 personal · AED 2,000 commercial (0% markup)</span>
+              <span className="fact-chip emerald"><b>2. Platform Charge</b> AED 39 direct packet · AED 19 B2B volume</span>
+              <span className="fact-chip indigo"><b>MOJ Translation</b> AED 29/page sworn</span>
             </div>
             <button
               type="button"
@@ -349,6 +365,9 @@ export function ExperienceHome() {
               {ar ? 'اختر المسار المناسب لك' : 'Guide by applicant track'}
             </button>
           </div>
+
+          {/* REAL COUNTRY FLAGS QUICK CORRIDOR DOCK */}
+          <HeroFlagQuickStrip onSelectCountry={handleHeroFlagPick} />
 
           {/* HERO MINIMUM-CHARGE CALCULATOR (1 + 2 Highlighted, 3 Optional Only) */}
           <HeroMinimumCalculator ar={ar} />
@@ -507,10 +526,17 @@ export function ExperienceHome() {
               </div>
 
               {/* Right: Live Itemised Official Receipt Ledger (1 & 2 Highlighted) */}
-              <div className="workbench-panel">
-                <div className="row between" style={{ marginBottom: 14 }}>
-                  <b style={{ fontSize: 17, color: '#0F2544' }}>Minimum Charge Official Ledger</b>
-                  <span style={{ fontSize: 12.5, fontWeight: 700, color: '#B4690E', background: '#FFFBEB', padding: '4px 10px', borderRadius: 999 }}>
+              <div className="workbench-panel colorful-ledger">
+                <div className="row between" style={{ marginBottom: 14, gap: 10 }}>
+                  <div className="row gap-s" style={{ alignItems: 'center' }}>
+                    <CorridorFlagPair
+                      originCode={selectedCorridor.apostille ? 'ae' : (ORIGIN_NAME_TO_CODE[origin] || 'in')}
+                      destCode={selectedCorridor.apostille ? 'ap' : 'ae'}
+                      size="xs"
+                    />
+                    <b style={{ fontSize: 17, color: '#0F2544' }}>Minimum Charge Official Ledger</b>
+                  </div>
+                  <span style={{ fontSize: 12.5, fontWeight: 700, color: '#B45309', background: '#FEF3C7', border: '1px solid #FDE68A', padding: '4px 10px', borderRadius: 999 }}>
                     Save ~AED {estSavings} vs typical agencies
                   </span>
                 </div>
@@ -594,7 +620,7 @@ export function ExperienceHome() {
          ==================================================================== */}
       <section className="section wrap" style={{ paddingBlock: 'clamp(64px, 8vw, 104px)' }}>
         <RevealSection>
-          <CountryCorridorHub compact />
+          <CountryCorridorHub compact externalCode={selectedCountryCode} />
         </RevealSection>
         <RevealSection delay={0.05}>
           <div style={{ marginTop: 64 }}>
@@ -651,6 +677,7 @@ export function ExperienceHome() {
                         <motion.span
                           layoutId="scenario-active-rail"
                           className="editorial-row-rail"
+                          style={{ background: sc.accent }}
                           transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -662,12 +689,12 @@ export function ExperienceHome() {
                         onClick={() => setActiveScenario(sc.id)}
                       >
                         <div>
-                          <span className="editorial-row-loc">{sc.location}</span>
+                          <span className="editorial-row-loc" style={{ color: sc.accent }}>{sc.location}</span>
                           <h3>{sc.label}</h3>
                         </div>
                         <ChevronDown
                           size={18}
-                          color={isActive ? '#0B877D' : '#64748B'}
+                          color={isActive ? sc.accent : '#64748B'}
                           style={{ flexShrink: 0, transition: 'transform .2s', transform: isActive ? 'rotate(180deg)' : 'none' }}
                         />
                       </button>
@@ -685,7 +712,7 @@ export function ExperienceHome() {
                               <p className="muted" style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.6 }}>{sc.body}</p>
                               <Link
                                 to={sc.to}
-                                style={{ color: '#0B877D', fontWeight: 700, fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                                style={{ color: sc.accent, fontWeight: 700, fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 5 }}
                               >
                                 {sc.actionLabel} <ArrowUpRight size={15} />
                               </Link>
@@ -892,14 +919,16 @@ export function ExperienceHome() {
                   const Ic = tool.icon;
                   return (
                     <Link key={tool.title} to={tool.to} className="tool-index-row">
-                      <div className="row" style={{ gap: 12, alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-                        <Ic size={18} color="#0B877D" style={{ marginTop: 2, flexShrink: 0 }} />
+                      <div className="row" style={{ gap: 13, alignItems: 'flex-start', flexWrap: 'nowrap' }}>
+                        <span className="tool-icon-tile" style={{ background: tool.bg, color: tool.color }}>
+                          <Ic size={17} />
+                        </span>
                         <div>
                           <b style={{ fontSize: 15.5, color: '#0F2544', display: 'block', marginBottom: 3, transition: 'color .15s' }}>{tool.title}</b>
                           <span className="small muted" style={{ lineHeight: 1.5, display: 'block' }}>{tool.desc}</span>
                         </div>
                       </div>
-                      <ArrowUpRight size={17} color="#64748B" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <ArrowUpRight size={17} color={tool.color} style={{ flexShrink: 0, marginTop: 6 }} />
                     </Link>
                   );
                 })}
@@ -1010,7 +1039,8 @@ export function ExperienceHome() {
               </div>
             </div>
 
-            <div style={{ background: '#F4F7FC', borderRadius: 16, padding: 'clamp(24px, 3vw, 36px)' }}>
+            <div className="desk-callback-card">
+              <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 6 }}>DUBAI OPERATIONS DESK</span>
               <h2 style={{ fontSize: 24, color: '#0F2544', marginBottom: 8 }}>Speak with the Dubai desk</h2>
               <p className="muted" style={{ fontSize: 14.5, lineHeight: 1.6, marginBottom: 20 }}>
                 Share your document type and issuing country. Enquiries are acknowledged within 4 business hours (Mon–Fri, 09:00–18:00 UAE GST).

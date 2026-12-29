@@ -460,11 +460,16 @@ html, body {
   100% { background-position: -200% 0; }
 }
 
-/* ---------- Architectural Horizon Hero + Widescreen Dubai Cinema Stage ---------- */
+/* ---------- Architectural Horizon Hero (Luminous Framer Daylight Gradient Mesh) ---------- */
 .horizon-hero {
-  background: #FFFFFF;
-  padding: clamp(28px, 3.6vw, 48px) 0 clamp(36px, 4vw, 56px);
-  border-bottom: 1px solid var(--em-border);
+  position: relative;
+  background:
+    radial-gradient(62% 52% at 6% 4%, rgba(14, 165, 233, 0.17) 0%, rgba(14, 165, 233, 0) 68%),
+    radial-gradient(54% 48% at 94% 6%, rgba(20, 184, 166, 0.18) 0%, rgba(20, 184, 166, 0) 66%),
+    radial-gradient(46% 42% at 68% 36%, rgba(245, 158, 11, 0.11) 0%, rgba(245, 158, 11, 0) 70%),
+    linear-gradient(180deg, #F8FCFF 0%, #FFFFFF 52%, #F9FEFD 100%);
+  padding: clamp(28px, 3.6vw, 48px) 0 clamp(38px, 4.2vw, 58px);
+  border-bottom: 1px solid #D8E6F3;
 }
 .horizon-top {
   display: grid;
@@ -476,14 +481,17 @@ html, body {
   font-family: var(--em-font-display);
   font-size: clamp(2.35rem, 4.6vw, 4.25rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.03;
   letter-spacing: -0.032em;
   color: #0F2544;
   margin: 0;
   text-wrap: balance;
 }
 .horizon-title span {
-  color: #0B877D;
+  background: linear-gradient(108deg, #0481C4 0%, #0B877D 52%, #1D4ED8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .horizon-narrative {
   display: flex;
@@ -730,11 +738,15 @@ html, body {
   background: #F8FAFC;
 }
 
-/* ---------- Section 2: Full-Bleed Workbench Surface (Cool Slate Wash) ---------- */
+/* ---------- Section 2: Full-Bleed Workbench Surface (Sunlit Cerulean-Mint Wash) ---------- */
 .workbench-band {
-  background: #EEF3FA;
+  background:
+    radial-gradient(50% 60% at 96% 12%, rgba(14, 165, 233, 0.10) 0%, transparent 70%),
+    radial-gradient(45% 55% at 4% 92%, rgba(20, 184, 166, 0.11) 0%, transparent 70%),
+    linear-gradient(180deg, #EDF6FF 0%, #F4FAFF 52%, #ECFEFC 100%);
   padding: clamp(56px, 7vw, 96px) 0;
   scroll-margin-top: 86px;
+  border-block: 1px solid #D8E9F7;
 }
 .workbench-grid {
   display: grid;
@@ -866,10 +878,14 @@ html, body {
   margin-bottom: 6px;
 }
 
-/* ---------- Section 4: Offset Editorial Composition (Warm Limestone) ---------- */
+/* ---------- Section 4: Offset Editorial Composition (Sunlit Warm Amber & Cream) ---------- */
 .limestone-band {
-  background: #F6F2E9;
+  background:
+    radial-gradient(48% 58% at 92% 10%, rgba(245, 158, 11, 0.12) 0%, transparent 70%),
+    radial-gradient(46% 52% at 6% 88%, rgba(225, 29, 72, 0.06) 0%, transparent 68%),
+    linear-gradient(180deg, #FFFBF2 0%, #FDF5E6 100%);
   padding: clamp(64px, 8vw, 108px) 0;
+  border-block: 1px solid #F1E5CF;
 }
 .offset-editorial {
   display: grid;
@@ -892,9 +908,13 @@ html, body {
   margin: 0;
 }
 
-/* ---------- Section 5: Sovereign Royal Navy Interactive Plan Ledger ---------- */
+/* ---------- Section 5: Sovereign Royal Navy → Cerulean → Emerald Aurora Plan Band ---------- */
 .navy-plan-band {
-  background: #0B1E3D;
+  background:
+    radial-gradient(52% 62% at 10% 10%, rgba(4, 129, 196, 0.32) 0%, transparent 68%),
+    radial-gradient(48% 58% at 92% 88%, rgba(11, 135, 125, 0.32) 0%, transparent 68%),
+    radial-gradient(36% 40% at 54% 12%, rgba(79, 70, 229, 0.18) 0%, transparent 70%),
+    linear-gradient(150deg, #071630 0%, #0B2249 52%, #082F49 100%);
   color: #FFFFFF;
   padding: clamp(64px, 8vw, 108px) 0;
 }
@@ -2571,4 +2591,397 @@ html, body {
 @media (max-width: 900px) {
   .doc-sheet-cols { grid-template-columns: minmax(0, 1fr); }
   .doc-sheet-card { padding: 18px; }
+}
+
+
+/* ============================================================================
+   FRAMER.COM + FIGMA COLORFUL BENTO SYSTEM & REAL PHOTOGRAPHIC COUNTRY FLAGS
+   ============================================================================ */
+.colorful-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(90deg, #0481C4 0%, #0B877D 60%, #1D4ED8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800 !important;
+}
+
+/* ---------- Real Silk-Lit Photographic Country Flags ---------- */
+.country-flag-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid rgba(15, 37, 68, 0.16);
+  box-shadow: 0 2px 6px rgba(15, 37, 68, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.country-flag-frame.flag-size-xs { width: 22px; height: 15px; border-radius: 3.5px; }
+.country-flag-frame.flag-size-sm { width: 30px; height: 20px; border-radius: 4.5px; }
+.country-flag-frame.flag-size-md { width: 42px; height: 28px; border-radius: 6px; }
+.country-flag-frame.flag-size-lg { width: 52px; height: 34px; border-radius: 7px; }
+.country-flag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flag-stack-multi {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.flag-stack-multi img {
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 3.5px;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 37, 68, 0.22);
+  display: block;
+}
+.flag-stack-multi img + img { margin-inline-start: -8px; }
+.flag-stack-multi.flag-size-md img { width: 26px; height: 18px; }
+
+.corridor-flag-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #D5E3F2;
+  box-shadow: 0 2px 8px rgba(15, 37, 68, 0.06);
+  flex-shrink: 0;
+}
+.corridor-flag-pair .corridor-pair-arrow { color: #0481C4; flex-shrink: 0; }
+.corridor-flag-pair.on-dark {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.corridor-flag-pair.on-dark .corridor-pair-arrow { color: #5EEAD4; }
+.corridor-pair-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0F2544;
+  margin-inline-start: 2px;
+}
+.corridor-flag-pair.on-dark .corridor-pair-label { color: #FFFFFF; }
+
+/* ---------- Colorful Hero Facts Strip ---------- */
+.fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  border: 1px solid transparent;
+}
+.fact-chip.cerulean { background: #E0F2FE; border-color: #BAE6FD; color: #0C4A6E; }
+.fact-chip.cerulean b { color: #0369A1; }
+.fact-chip.emerald { background: #CCFBF1; border-color: #99F6E4; color: #115E59; }
+.fact-chip.emerald b { color: #0F766E; }
+.fact-chip.indigo { background: #E0E7FF; border-color: #C7D2FE; color: #312E81; }
+.fact-chip.indigo b { color: #4338CA; }
+
+/* ---------- Hero Real-Flag Quick Corridor Dock ---------- */
+.hero-flag-dock {
+  margin-top: 6px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid #D5E5F5;
+  box-shadow: 0 10px 28px rgba(4, 129, 196, 0.08);
+}
+.hero-flag-dock-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: #0F2544;
+}
+.hero-flag-dock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0B877D;
+  box-shadow: 0 0 0 4px rgba(11, 135, 125, 0.18);
+}
+.hero-flag-dock-sub {
+  font-size: 12px;
+  color: #64748B;
+}
+.hero-flag-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-flag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px 6px 7px;
+  border-radius: 11px;
+  border: 1px solid #DCE7F3;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+  cursor: pointer;
+  text-align: start;
+  box-shadow: 0 2px 6px rgba(15, 37, 68, 0.04);
+  transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+}
+.hero-flag-chip:hover {
+  border-color: #0481C4;
+  background: #F0F9FF;
+  box-shadow: 0 8px 18px rgba(4, 129, 196, 0.14);
+}
+.hero-flag-chip-txt b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F2544;
+  line-height: 1.15;
+}
+.hero-flag-chip-txt small {
+  display: block;
+  font-size: 10.5px;
+  color: #64748B;
+  line-height: 1.2;
+}
+
+/* ---------- Colorful Framer Liquid-Glass Hero Calculator Upgrades ---------- */
+.hero-min-calc.framer-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid #CFE3F5;
+  box-shadow: 0 24px 54px rgba(4, 129, 196, 0.11), 0 4px 12px rgba(15, 37, 68, 0.05);
+}
+.hero-min-calc-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0481C4 0%, #0B877D 35%, #1D4ED8 68%, #F59E0B 100%);
+}
+.hero-track-pill-txt {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-track-pill-bg {
+  background: linear-gradient(135deg, #0F2544 0%, #0481C4 56%, #0B877D 100%) !important;
+  box-shadow: 0 6px 14px rgba(4, 129, 196, 0.25);
+}
+.hero-min-row.featured.cerulean {
+  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
+  border-color: #BAE6FD;
+}
+.hero-min-row.featured.emerald {
+  background: linear-gradient(135deg, #ECFEFC 0%, #FFFFFF 100%);
+  border-color: #99F6E4;
+}
+.hero-min-num.cerulean {
+  background: linear-gradient(135deg, #0481C4 0%, #1D4ED8 100%);
+  box-shadow: 0 4px 10px rgba(4, 129, 196, 0.28);
+}
+.hero-min-num.teal {
+  background: linear-gradient(135deg, #0B877D 0%, #059669 100%);
+  box-shadow: 0 4px 10px rgba(11, 135, 125, 0.28);
+}
+.hero-min-row-val.cerulean { color: #0369A1; }
+
+.hero-min-summary {
+  background:
+    radial-gradient(85% 65% at 100% 0%, rgba(20, 184, 166, 0.34) 0%, transparent 65%),
+    radial-gradient(75% 60% at 0% 100%, rgba(56, 189, 248, 0.24) 0%, transparent 65%),
+    linear-gradient(148deg, #0A1D3D 0%, #0E3B78 52%, #095F66 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow: 0 18px 36px rgba(11, 30, 61, 0.22);
+}
+.ts-action-btn.vibrant {
+  --ts-fill: #10B981;
+  --ts-label: #06281E;
+  background-image: linear-gradient(135deg, #34D399 0%, #2DD4BF 55%, #38BDF8 100%);
+  color: #062238 !important;
+}
+.ts-action-btn.vibrant > span {
+  background: none !important;
+  -webkit-text-fill-color: #062238 !important;
+  font-weight: 800;
+}
+.ts-action-btn.vibrant:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* ---------- Colorful 18-Country Corridor Hub + Region Dots ---------- */
+.region-dot, .country-region-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
+.country-item {
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+.country-price-box.cerulean {
+  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
+  border-color: #BAE6FD;
+}
+.country-price-box.cerulean b { color: #0C4A6E; }
+.country-price-box.teal {
+  background: linear-gradient(135deg, #ECFEFC 0%, #FFFFFF 100%);
+  border-color: #99F6E4;
+}
+
+/* 4-Tone Step Medallions */
+.country-chain-list.colorful-steps li.step-tone-1 { background: #F0F9FF; border-color: #BAE6FD; }
+.country-chain-list.colorful-steps li.step-tone-1 span { background: #0481C4; color: #FFFFFF; }
+.country-chain-list.colorful-steps li.step-tone-2 { background: #EFF6FF; border-color: #BFDBFE; }
+.country-chain-list.colorful-steps li.step-tone-2 span { background: #1D4ED8; color: #FFFFFF; }
+.country-chain-list.colorful-steps li.step-tone-3 { background: #EEF2FF; border-color: #C7D2FE; }
+.country-chain-list.colorful-steps li.step-tone-3 span { background: #4F46E5; color: #FFFFFF; }
+.country-chain-list.colorful-steps li.step-tone-4 { background: #ECFEFC; border-color: #99F6E4; }
+.country-chain-list.colorful-steps li.step-tone-4 span { background: #0B877D; color: #FFFFFF; }
+
+/* ---------- Colorful 12-Document Playbook & Paperless Banner ---------- */
+.paperless-alert {
+  background: linear-gradient(135deg, #E0F2FE 0%, #CCFBF1 100%) !important;
+  border-color: #7DD3FC !important;
+  color: #0C4A6E !important;
+}
+.paperless-icon-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0481C4 0%, #0B877D 100%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(4, 129, 196, 0.24);
+}
+.doc-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- Colorful MOHESR, Stamp Anatomy, Workbench & Outcome Upgrades ---------- */
+.equiv-fee-rows .cerulean-box {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+}
+.equiv-fee-rows .emerald-box {
+  background: #ECFEFC;
+  border-color: #99F6E4;
+}
+.stamp-stage-item.tone-amber { background: #FFFBEB; border-color: #FDE68A; }
+.stamp-stage-item.tone-amber .stamp-stage-num { background: #D97706; color: #FFFFFF; }
+.stamp-stage-item.tone-cerulean { background: #F0F9FF; border-color: #BAE6FD; }
+.stamp-stage-item.tone-cerulean .stamp-stage-num { background: #0481C4; color: #FFFFFF; }
+.stamp-stage-item.tone-indigo { background: #EEF2FF; border-color: #C7D2FE; }
+.stamp-stage-item.tone-indigo .stamp-stage-num { background: #4F46E5; color: #FFFFFF; }
+.stamp-stage-item.tone-emerald { background: #ECFEFC; border-color: #99F6E4; }
+.stamp-stage-item.tone-emerald .stamp-stage-num { background: #0B877D; color: #FFFFFF; }
+
+.workbench-panel.colorful-ledger {
+  border-top: 4px solid #0481C4;
+}
+.outcome-pill {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.tool-icon-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.desk-callback-card {
+  background: linear-gradient(150deg, #F0F9FF 0%, #FFFFFF 55%, #ECFEFC 100%);
+  border: 1px solid #CFE3F5;
+  border-top: 4px solid #0B877D;
+  border-radius: 18px;
+  padding: clamp(24px, 3vw, 36px);
+  box-shadow: 0 18px 42px rgba(4, 129, 196, 0.09);
+}
+
+/* ---------- Chain Builder Real-Flag Pills & Colored Stage Cards ---------- */
+.chain-corridor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.chain-corridor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid #DCE7F3;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.chain-corridor-pill:hover {
+  border-color: #0481C4;
+  background: #F0F9FF;
+  color: #0F2544;
+}
+.chain-corridor-pill.active {
+  background: linear-gradient(135deg, #0F2544 0%, #0481C4 55%, #0B877D 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(4, 129, 196, 0.25);
+}
+.corridor-stage-card.colorful-stage-1 { border-top: 3px solid #D97706; background: #FFFDF7; }
+.corridor-stage-card.colorful-stage-2 { border-top: 3px solid #0481C4; background: #F7FBFF; }
+.corridor-stage-card.colorful-stage-3 { border-top: 3px solid #4F46E5; background: #F8F8FF; }
+.corridor-stage-card.colorful-stage-4 { border-top: 3px solid #0B877D; background: #F5FEFC; }
+
+/* Responsive tweaks for flag dock & pills on small screens */
+@media (max-width: 640px) {
+  .hero-flag-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .hero-flag-strip::-webkit-scrollbar { display: none; }
+  .hero-flag-chip { flex: 0 0 auto; }
+  .fact-chip { width: 100%; border-radius: 10px; }
 }

@@ -11,6 +11,7 @@ import {
   FramerSlider, Pagination, ProgressIndicator, RadioGroupCards,
   SegmentedControl, ShimmerSkeleton, SpringToggle, TransitionPanel
 } from './ui21st.jsx';
+import { CorridorFlagPair, CountryFlag, ORIGIN_NAME_TO_CODE } from './CompetitorPlus.jsx';
 
 /* ============================================================================
    1. 3-Step Interactive Route & Cost Estimator (Connected to /api/public/estimate)
@@ -429,17 +430,30 @@ export function InteractiveChainBuilder({ intelligence }) {
           <span className="badge">Updated {intelligence.updated_on}</span>
         </div>
 
-        <SegmentedControl
-          ariaLabel="Select document route"
-          value={active.id}
-          onChange={setSelectedCorridorId}
-          options={corridors.map((c) => ({ value: c.id, label: c.code === 'SA' ? 'Hague Apostille Desk' : `${c.origin} → UAE` }))}
-        />
+        <div className="chain-corridor-pills" role="tablist" aria-label="Select document route">
+          {corridors.map((c) => {
+            const isSel = c.id === active.id;
+            const flagCode = c.code === 'SA' ? 'sa' : (ORIGIN_NAME_TO_CODE[c.origin] || (c.code || 'in').toLowerCase());
+            return (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={isSel}
+                className={`chain-corridor-pill ${isSel ? 'active' : ''}`}
+                onClick={() => setSelectedCorridorId(c.id)}
+              >
+                <CountryFlag code={flagCode} name={c.origin} size="xs" />
+                <span>{c.code === 'SA' ? 'Hague Apostille Desk' : `${c.origin} → UAE`}</span>
+              </button>
+            );
+          })}
+        </div>
 
         <TransitionPanel activeIndex={active.id}>
           <div className="corridor-stage-grid">
-            {active.stages.map((st) => (
-              <div key={st.step} className="corridor-stage-card">
+            {active.stages.map((st, idx) => (
+              <div key={st.step} className={`corridor-stage-card colorful-stage-${(idx % 4) + 1}`}>
                 <div className="row between" style={{ marginBottom: 8 }}>
                   <span className="tiny muted" style={{ fontWeight: 700 }}>Stage {st.step}</span>
                   <span className="badge green" style={{ fontFamily: 'var(--em-font-mono)' }}>~AED {st.fee_aed}</span>
@@ -494,14 +508,19 @@ export function InteractiveChainBuilder({ intelligence }) {
           {jurisdictionList.map((g) => (
             <div
               key={g.code}
-              className="card flat"
+              className="card flat gcc-flag-card"
               style={{
-                background: g.code === 'AE' ? '#F0FBF9' : '#FFFFFF',
-                borderColor: g.code === 'AE' ? '#0B877D' : '#D8E2EE',
+                background: g.code === 'AE' ? '#ECFEFC' : g.hague_member ? '#EFF6FF' : '#FFFFFF',
+                borderColor: g.code === 'AE' ? '#0B877D' : g.hague_member ? '#93C5FD' : '#CBD5E1',
+                borderTopWidth: 3,
+                borderTopColor: g.code === 'AE' ? '#0B877D' : g.hague_member ? '#1D4ED8' : '#0481C4',
               }}
             >
-              <div className="row between" style={{ marginBottom: 8 }}>
-                <b style={{ fontSize: 14.5, color: '#0F2544' }}>{g.country}</b>
+              <div className="row between" style={{ marginBottom: 10, gap: 8 }}>
+                <div className="row gap-s" style={{ alignItems: 'center' }}>
+                  <CountryFlag code={g.code} name={g.country} size="sm" />
+                  <b style={{ fontSize: 14.5, color: '#0F2544' }}>{g.country}</b>
+                </div>
                 <span className={`badge ${g.hague_member ? 'blue' : 'green'}`}>
                   {g.hague_member ? 'Hague Apostille' : 'Diplomatic Route'}
                 </span>
@@ -542,20 +561,29 @@ export function InteractiveChainBuilder({ intelligence }) {
               </tr>
             </thead>
             <tbody>
-              {pageRows.map((row) => (
-                <tr key={row.id}>
-                  <td><b>{row.origin} → {row.destination}</b></td>
-                  <td>
-                    <span className={`badge ${row.hague_applicable_for_uae ? 'blue' : ''}`}>
-                      {row.hague_applicable_for_uae ? 'Hague Apostille' : 'Embassy + MOFA'}
-                    </span>
-                  </td>
-                  <td className="num">AED {row.official_pass_through_aed}</td>
-                  <td className="num muted">AED {row.market_service_range_aed}</td>
-                  <td className="num"><b style={{ color: '#0B877D' }}>AED {row.emirattest_service_aed}</b></td>
-                  <td className="small">{row.turnaround_standard}</td>
-                </tr>
-              ))}
+              {pageRows.map((row) => {
+                const origCode = ORIGIN_NAME_TO_CODE[row.origin] || (row.code || 'in').toLowerCase();
+                const destCode = ORIGIN_NAME_TO_CODE[row.destination] || 'ae';
+                return (
+                  <tr key={row.id}>
+                    <td>
+                      <div className="row gap-s" style={{ alignItems: 'center', flexWrap: 'nowrap' }}>
+                        <CorridorFlagPair originCode={origCode} destCode={destCode} size="xs" />
+                        <b>{row.origin} → {row.destination}</b>
+                      </div>
+                    </td>
+                    <td>
+                      <span className={`badge ${row.hague_applicable_for_uae ? 'blue' : 'green'}`}>
+                        {row.hague_applicable_for_uae ? 'Hague Apostille' : 'Embassy + MOFA'}
+                      </span>
+                    </td>
+                    <td className="num">AED {row.official_pass_through_aed}</td>
+                    <td className="num muted">AED {row.market_service_range_aed}</td>
+                    <td className="num"><b style={{ color: '#0B877D' }}>AED {row.emirattest_service_aed}</b></td>
+                    <td className="small">{row.turnaround_standard}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -569,21 +597,21 @@ export function InteractiveChainBuilder({ intelligence }) {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: 10 }}>
             {[
-              ['UAE MOFA Personal / Degree', 'AED 150', 'Per doc (Degree + Transcript = 2 docs)'],
-              ['UAE MOFA Invoice / COO (eDAS 2.0)', 'AED 150', 'Dubai Chamber COO = AED 100'],
-              ['UAE MOFA Corporate POA / MoA', 'AED 2,000', 'Notary AED 120 + MoJ AED 100'],
-              ['MOJ Certified Legal Translation', 'AED 29 / pg', 'Arabic ⇄ English (Volume AED 24/pg)'],
-              ['India → UAE Full Delhi Chain', 'AED 350', 'Notary + SDM + MEA + UAE Embassy & MOFA in Delhi'],
-              ['MoHESR Degree Equivalency', 'AED 350 + 100', 'MOHESR PSV + Bachelor'],
-              ['Emirates ID Renewal (2-Yr ICP)', 'AED 300', 'AED 100/yr + AED 100 Smart Services'],
-              ['Dubai Police Clearance (PCC)', 'AED 220', 'UAE Residents · AED 320 Abroad'],
-              ['Family Visa Renewal (2-Yr Adult)', 'AED 1,037', 'GDRFA + Medical (Child ~AED 764)'],
-              ['Golden Visa 10-Yr (DLD Property)', 'AED 9,884.75', 'Incl. DLD, 10-yr EID AED 1,153 & Med'],
-              ['Golden Visa 10-Yr (Salary Track)', 'AED 3,800–4,800', 'GDRFA + 10-yr EID + Medical'],
-            ].map(([lbl, amt, sub]) => (
-              <div key={lbl} style={{ padding: '10px 12px', borderRadius: 9, background: '#F8FAFD', border: '1px solid #D8E2EE' }}>
-                <div className="tiny muted" style={{ fontWeight: 700 }}>{lbl}</div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: '#0B877D', margin: '2px 0', fontVariantNumeric: 'tabular-nums' }}>{amt}</div>
+              ['UAE MOFA Personal / Degree', 'AED 150', 'Per doc (Degree + Transcript = 2 docs)', '#0481C4', '#F0F9FF'],
+              ['UAE MOFA Invoice / COO (eDAS 2.0)', 'AED 150', 'Dubai Chamber COO = AED 100', '#0B877D', '#ECFEFC'],
+              ['UAE MOFA Corporate POA / MoA', 'AED 2,000', 'Notary AED 120 + MoJ AED 100', '#1D4ED8', '#EFF6FF'],
+              ['MOJ Certified Legal Translation', 'AED 29 / pg', 'Arabic ⇄ English (Volume AED 24/pg)', '#E11D48', '#FFF1F2'],
+              ['India → UAE Full Delhi Chain', 'AED 350', 'Notary + SDM + MEA + UAE Embassy & MOFA in Delhi', '#D97706', '#FFFBEB'],
+              ['MoHESR Degree Equivalency', 'AED 350 + 100', 'MOHESR PSV + Bachelor', '#4F46E5', '#EEF2FF'],
+              ['Emirates ID Renewal (2-Yr ICP)', 'AED 300', 'AED 100/yr + AED 100 Smart Services', '#0481C4', '#F0F9FF'],
+              ['Dubai Police Clearance (PCC)', 'AED 220', 'UAE Residents · AED 320 Abroad', '#059669', '#ECFDF5'],
+              ['Family Visa Renewal (2-Yr Adult)', 'AED 1,037', 'GDRFA + Medical (Child ~AED 764)', '#E11D48', '#FFF1F2'],
+              ['Golden Visa 10-Yr (DLD Property)', 'AED 9,884.75', 'Incl. DLD, 10-yr EID AED 1,153 & Med', '#D97706', '#FFFBEB'],
+              ['Golden Visa 10-Yr (Salary Track)', 'AED 3,800–4,800', 'GDRFA + 10-yr EID + Medical', '#1D4ED8', '#EFF6FF'],
+            ].map(([lbl, amt, sub, tone, tint]) => (
+              <div key={lbl} style={{ padding: '11px 13px', borderRadius: 10, background: tint, border: `1px solid ${tone}33`, borderTop: `3px solid ${tone}` }}>
+                <div className="tiny" style={{ fontWeight: 700, color: '#334155' }}>{lbl}</div>
+                <div style={{ fontSize: 16.5, fontWeight: 800, color: tone, margin: '3px 0', fontVariantNumeric: 'tabular-nums' }}>{amt}</div>
                 <div className="tiny muted">{sub}</div>
               </div>
             ))}
