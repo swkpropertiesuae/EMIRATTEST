@@ -399,7 +399,7 @@ export function EmirattestOS() {
                 <div className="row between mb">
                   <div>
                     <h2 style={{ fontSize: 18, margin: 0 }}>UAE Authority & Consular Counter Manifests</h2>
-                    <div className="tiny muted">Batch dispatch bags for MOFA Al Twar, Abu Dhabi Embassies, Al Hind, Amer/GDRFA & GCC Apostille</div>
+                    <div className="tiny muted">Batch dispatch bags for MOFA Al Twar, Abu Dhabi Embassies, Indian Consular Desk, Amer/GDRFA & GCC Apostille</div>
                   </div>
                   <Badge kind="green">{(cnt.data?.runs || []).length} manifests</Badge>
                 </div>

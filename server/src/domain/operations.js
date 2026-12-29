@@ -109,8 +109,9 @@ export function markCompleted(c, user) {
       insert('ledger_entries', { case_id: c.id, org_id: c.org_id, account: 'service_fee_revenue', amount: money(deferred), state: 'recognised', memo: 'Recognised on completion', category: get('SELECT category FROM services WHERE id = ?', c.service_id)?.category });
     }
     if (c.provider_id) {
-      const owed = get("SELECT COALESCE(SUM(amount),0) AS s FROM ledger_entries WHERE case_id = ? AND account = 'supplier_payable' AND provider_id = ?", c.id, c.provider_id).s;
-      if (owed > 0 && !get('SELECT id FROM provider_settlements WHERE case_id = ? AND provider_id = ?', c.id, c.provider_id)) insert('provider_settlements', { provider_id: c.provider_id, case_id: c.id, amount: money(owed), status: 'accrued' });
+      const suppOwed = get("SELECT COALESCE(SUM(amount),0) AS s FROM ledger_entries WHERE case_id = ? AND account = 'supplier_payable' AND provider_id = ?", c.id, c.provider_id).s;
+      const authReimb = suppOwed > 0 ? suppOwed : get("SELECT COALESCE(SUM(amount),0) AS s FROM ledger_entries WHERE case_id = ? AND account = 'authority_payable'", c.id).s;
+      if (authReimb > 0 && !get('SELECT id FROM provider_settlements WHERE case_id = ? AND provider_id = ?', c.id, c.provider_id)) insert('provider_settlements', { provider_id: c.provider_id, case_id: c.id, amount: money(authReimb), status: 'accrued' });
     }
     if (c.pickup_emirate || c.delivery_emirate) addTask(c.id, { title: `Return delivery — ${c.delivery_emirate || c.pickup_emirate}`, kind: 'delivery', owner_kind: 'agent', emirate: c.delivery_emirate || c.pickup_emirate, contact_permission: true, due_at: addDays(todayStr(), 1) });
     return next;

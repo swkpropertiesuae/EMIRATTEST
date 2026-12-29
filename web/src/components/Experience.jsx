@@ -13,19 +13,21 @@ import {
 } from './ui21st.jsx';
 import { InteractiveChainBuilder, WelcomeOnboardingModal } from './Onboarding21st.jsx';
 import {
-  CountryCorridorHub, HeroMinimumCalculator, MohesrEquivalencyNavigator,
+  CountryCorridorHub, DocumentProcessEncyclopedia, HeroMinimumCalculator, MohesrEquivalencyNavigator,
   RevealSection, StampAnatomyAndRejectionRadar, VerifiedOutcomeStrip
 } from './CompetitorPlus.jsx';
 
 const CORRIDOR_OPTIONS = [
-  { value: 'India', label: 'India to UAE', apostille: false, note: 'State HRD / SDM → MEA India → UAE Embassy → UAE MOFA' },
-  { value: 'Pakistan', label: 'Pakistan to UAE', apostille: false, note: 'HEC Online → MOFA Pakistan → UAE Embassy Unified Portal' },
+  { value: 'India', label: 'India to UAE (Full Delhi Unified Chain)', apostille: false, note: 'Notary → Sub-Divisional Magistrate (SDM Delhi) → MEA New Delhi → UAE Embassy New Delhi & UAE MOFA (both completed together in Delhi)' },
+  { value: 'Pakistan', label: 'Pakistan to UAE', apostille: false, note: 'HEC Online / IBCC → MOFA Pakistan → UAE Embassy & UAE MOFA Unified Portal' },
   { value: 'Philippines', label: 'Philippines to UAE', apostille: false, note: 'PSA / CHED → DFA Manila → UAE Embassy Manila → UAE MOFA' },
-  { value: 'United Kingdom', label: 'United Kingdom to UAE', apostille: false, note: 'UK Solicitor → FCDO Paper Legalisation → UAE Embassy London → UAE MOFA' },
-  { value: 'United States', label: 'United States to UAE', apostille: false, note: 'Notary → Secretary of State → US Dept. of State → UAE Mission → UAE MOFA' },
+  { value: 'United Kingdom', label: 'United Kingdom to UAE', apostille: false, note: 'UK Solicitor → FCDO Paper Legalisation → UAE Embassy London & UAE MOFA Unified' },
+  { value: 'United States', label: 'United States to UAE', apostille: false, note: 'Notary → Secretary of State → US Dept. of State → UAE Embassy DC & UAE MOFA' },
   { value: 'Canada', label: 'Canada to UAE', apostille: false, note: 'Notary → Provincial / Global Affairs Canada → UAE Embassy Ottawa → UAE MOFA' },
+  { value: 'Australia', label: 'Australia to UAE', apostille: false, note: 'Notary / University Verification → DFAT Authentication → UAE Embassy Canberra → UAE MOFA' },
+  { value: 'Germany', label: 'Germany to UAE', apostille: false, note: 'University Registrar Certified Copy (<6 mo) → State / BfAA → UAE Embassy Berlin → UAE MOFA' },
   { value: 'Egypt', label: 'Egypt to UAE', apostille: false, note: 'Issuing Ministry → MOFA Egypt → UAE Embassy Cairo → UAE MOFA' },
-  { value: 'Global Hague Apostille', label: 'UAE or International → Hague Apostille Country', apostille: true, note: 'Single-stage Hague Apostille — bilateral embassy stamp bypassed' },
+  { value: 'Global Hague Apostille', label: 'Outbound → Hague Apostille Country Worldwide', apostille: true, note: 'Single-stage Hague Apostille — bilateral embassy stamp bypassed' },
 ];
 
 const DOC_CLASSES = [
@@ -53,7 +55,7 @@ const HERO_SCENES = [
     alt: 'Medical specialist and civil engineer walking through a sunlit Dubai atrium reviewing degree recognition credentials',
     tag: 'MOHESR & Degrees',
     label: 'University Degrees & Equivalency',
-    caption: 'Clear routing across UAE MOFA attestation, DataFlow / QuadraBay PSV, and MOHESR qualification recognition.',
+    caption: 'Clear routing across UAE MOFA attestation, MOHESR Primary Source Verification (PSV), and UAE qualification recognition.',
     pos: 'center 20%',
   },
   {
@@ -198,7 +200,7 @@ const FAQS = [
   ['Why does emirattest.com only highlight 1. Fixed Government Charges + 2. Platform Charge?', 'Because every official fee is fixed by the government and billed at 0% markup, while our platform charge is a flat AED 39 direct (AED 19 B2B). Pickup and delivery is purely optional — clients using digital MOFA channels or dropping off at our Dubai desk pay AED 0 for courier, and those who want doorstep collection simply opt in.'],
   ['Why is emirattest.com AED 39 when typical agencies charge AED 200 to AED 450?', 'Legacy desks rely on high single-order margins to fund ads and manual counter queues. emirattest.com automates route validation, batches embassy submissions, bills official government receipts at 0% markup, and grows through annual Pass plans and Corporate HR workspaces.'],
   ['Does the United Arab Emirates accept a Hague Apostille?', 'No. The UAE is not a party to the 1961 Hague Apostille Convention, so inbound documents require origin authentication, UAE Embassy legalisation, and UAE MOFA. For outbound UAE or foreign documents heading to Hague member states worldwide, we route the faster single-stage Apostille directly.'],
-  ['Do I need MOHESR Equivalency (DataFlow/QuadraBay) or UAE MOFA attestation?', 'MOHESR Qualification Recognition (DataFlow/QuadraBay PSV + MOHESR report) is required for university degrees used for Golden Visa, healthcare/engineering licensing, teaching, or federal roles. Many private Dubai employers only require UAE MOFA attestation (AED 150 fixed govt + AED 39 platform). High school Grade 12 equivalency (MOE Muadala) still requires full 4-stage attestation first.'],
+  ['Do I need MOHESR Equivalency or UAE MOFA attestation?', 'MOHESR Qualification Recognition (Primary Source Verification + MOHESR report) is required for university degrees used for Golden Visa, healthcare/engineering licensing, teaching, or federal roles. Many private Dubai employers only require UAE MOFA attestation (AED 150 fixed govt + AED 39 platform). High school Grade 12 equivalency (MOE Muadala) still requires full 4-stage attestation first.'],
   ['Does the private zero-storage check keep a copy of my certificate?', 'No. On our mobile app and WhatsApp Menu 8, uploaded files are encrypted exclusively in volatile RAM with a one-time AES-256-GCM key, checked for route requirements and quotes, and overwritten to 0 bytes immediately before the response returns.'],
   ['Will emirattest.com ever ask for my password or UAE Pass one-time code?', 'Never. Our staff, forms, mobile app, and bilingual WhatsApp assistant never request passwords or UAE Pass OTP verification codes.'],
 ];
@@ -267,12 +269,9 @@ export function ExperienceHome() {
     return () => { live = false; };
   }, [serviceSlug, docCount, includePickup, pickupEmirate, expedited, selectedCorridor.apostille, business]);
 
-  // Separate strict 1. Fixed Govt, 2. Platform + VAT, 3. Optional Pickup & Delivery
+  // Separate strict 1. Fixed Govt, 2. Platform + VAT, 3. Optional Pickup & Delivery (Zero partner processing fee!)
   const authorityTotal = est
     ? est.lines.filter((l) => l.party === 'authority').reduce((s, l) => s + Number(l.amount || 0), 0)
-    : 0;
-  const externalPartnerTotal = est
-    ? est.lines.filter((l) => l.party === 'provider').reduce((s, l) => s + Number(l.amount || 0), 0)
     : 0;
   const courierTotal = est
     ? est.lines.filter((l) => l.party === 'courier').reduce((s, l) => s + Number(l.amount || 0), 0)
@@ -565,7 +564,7 @@ export function ExperienceHome() {
                         <span className="small muted">3. Pickup &amp; delivery (optional — client request only)</span>
                         <div className="tiny muted">
                           {includePickup
-                            ? `Optional ${pickupEmirate} two-way sealed collection selected`
+                            ? `Optional ${pickupEmirate} two-way collection selected`
                             : 'Not included by default · drop off at desk or use digital MOFA at AED 0'}
                         </div>
                       </div>
@@ -573,12 +572,6 @@ export function ExperienceHome() {
                         {includePickup ? <AnimatedNumber value={courierTotal} prefix="+AED " decimals={2} /> : 'Optional'}
                       </b>
                     </div>
-
-                    {externalPartnerTotal > 0 && (
-                      <div className="tiny muted" style={{ marginTop: 4 }}>
-                        Note: If your corridor requires external overseas embassy/partner runner disbursement (est. AED {externalPartnerTotal.toFixed(2)}), it is quoted separately at exact cost before approval.
-                      </div>
-                    )}
                   </>
                 )}
 
@@ -597,11 +590,16 @@ export function ExperienceHome() {
       </section>
 
       {/* ====================================================================
-          SECTION 3: 12-COUNTRY GLOBAL CORRIDOR HUB (Competitor Gap #1)
+          SECTION 3: 18-COUNTRY GLOBAL CORRIDOR HUB + 12-DOCUMENT PROCESS ENCYCLOPEDIA
          ==================================================================== */}
       <section className="section wrap" style={{ paddingBlock: 'clamp(64px, 8vw, 104px)' }}>
         <RevealSection>
           <CountryCorridorHub compact />
+        </RevealSection>
+        <RevealSection delay={0.05}>
+          <div style={{ marginTop: 64 }}>
+            <DocumentProcessEncyclopedia />
+          </div>
         </RevealSection>
       </section>
 

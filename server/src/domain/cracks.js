@@ -17,27 +17,27 @@ export const GLOBAL_COMPETITORS = {
   updated_on: '2026-12-26',
   summary: 'Live head-to-head benchmark comparing Emirattest.com against global legalisation giants, consular outsourcing monopolies, enterprise mobility SaaS, UAE corporate setup portals and legacy local agencies.',
   competitors: [
-    { id: 'emirattest', name: 'emirattest.com', tier: 'Global Direct Desk (UAE HQ)', price_model: 'AED 39 Direct (AED 19 B2B / AED 0 Pass) + 0% govt markup', highlight: true },
-    { id: 'cibt', name: 'CIBTvisas', tier: 'Global Legalisation', price_model: 'High multi-tier rush & admin markups' },
-    { id: 'vfs', name: 'VFS Global / BLS', tier: 'Consular Outsourcing', price_model: 'Mandatory convenience + lounge upsells' },
-    { id: 'deel', name: 'Deel Mobility / Localyze', tier: 'Enterprise Mobility SaaS', price_model: '$50/emp/mo or €799–€1,299/case' },
-    { id: 'fragomen', name: 'Fragomen', tier: 'Global Immigration Law', price_model: 'Enterprise legal retainers (opaque)' },
-    { id: 'arnifi', name: 'Arnifi / Virtuzone', tier: 'UAE Setup & PRO', price_model: 'Corporate setup bundles (weak home-country chain)' },
-    { id: 'legacy', name: 'Legacy UAE Agencies', tier: 'Local Typing / Attestation', price_model: 'Lump-sum quotes + mid-process surcharges' },
+    { id: 'emirattest', name: 'emirattest.com', tier: 'Global Direct Desk (UAE HQ)', price_model: '1. Fixed exact govt (0% markup) + 2. AED 39 Direct / AED 19 B2B', highlight: true },
+    { id: 'global_agency', name: 'Global Consular Agencies', tier: 'International Legalisation', price_model: 'High multi-tier rush & admin markups' },
+    { id: 'intake_centre', name: 'Outsourced Mission Counters', tier: 'Embassy Intake Centres', price_model: 'Mandatory convenience + lounge upsells' },
+    { id: 'hr_saas', name: 'Global HR & Mobility SaaS', tier: 'Enterprise Relocation Platforms', price_model: 'High per-seat or per-case enterprise fees' },
+    { id: 'immigration_firm', name: 'Corporate Immigration Firms', tier: 'Enterprise Legal Retainers', price_model: 'Opaque retainer billing' },
+    { id: 'setup_portal', name: 'UAE Setup & PRO Portals', tier: 'Business Formation Bundles', price_model: 'Setup bundles with limited origin-country chains' },
+    { id: 'legacy', name: 'Legacy Local Agencies', tier: 'Walk-in Typing & Attestation', price_model: 'Bundled lump-sum quotes + hidden surcharges' },
   ],
   matrix: [
-    { feature: 'Pre-Pickup Name Transliteration & Lamination Risk Engine', loophole: 'Silent Embassy Rejection', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'partial', fragomen: 'partial', arnifi: 'none', legacy: 'none' },
-    { feature: '0% Markup Official Pass-Through Separation (CBUAE Split-Escrow)', loophole: 'Hidden Fee Padding', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'partial', fragomen: 'none', arnifi: 'partial', legacy: 'none' },
-    { feature: 'Competitor Quote X-Ray & Hidden-Markup Auditor', loophole: 'Opaque Lump-Sum Quotes', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'none', fragomen: 'none', arnifi: 'none', legacy: 'none' },
-    { feature: 'UAE Non-Hague vs GCC Hague Apostille + e-APP Digital Bridge', loophole: 'e-Apostille Rejection Trap', emirattest: 'full', cibt: 'partial', vfs: 'none', deel: 'none', fragomen: 'partial', arnifi: 'none', legacy: 'none' },
-    { feature: 'Multi-Doc Critical-Path & 90-Day PCC Expiry Sequencer', loophole: 'PCC Expiry Cliff', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'partial', fragomen: 'partial', arnifi: 'none', legacy: 'none' },
-    { feature: 'Cryptographic SHA-256 Chain-of-Custody Seal & Anti-Phishing Check', loophole: 'Fake Sites & Lost Originals', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'none', fragomen: 'none', arnifi: 'none', legacy: 'none' },
-    { feature: 'Live 5-Gate Vetted Multi-Provider Marketplace (Organic SLA Rank)', loophole: 'Blind Agency Gamble', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'none', fragomen: 'none', arnifi: 'none', legacy: 'none' },
-    { feature: '7-Emirate Doorstep Sealed Custody + Offline Field Agent Sync', loophole: 'Unverified Courier Drops', emirattest: 'full', cibt: 'partial', vfs: 'partial', deel: 'none', fragomen: 'none', arnifi: 'partial', legacy: 'partial' },
-    { feature: 'Bilingual English / Arabic RTL + Live WhatsApp Bot & Human Handoff', loophole: 'Unreachable Support', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'none', fragomen: 'partial', arnifi: 'partial', legacy: 'partial' },
-    { feature: 'HR Bulk CSV, Role Approval Limits, Employee Privacy & Scoped API', loophole: 'Enterprise vs SME Gap', emirattest: 'full', cibt: 'partial', vfs: 'none', deel: 'full', fragomen: 'full', arnifi: 'partial', legacy: 'none' },
-    { feature: 'UAE Golden Visa AED 2M Mortgaged Bank NOC & DataFlow PSV Bridge', loophole: 'Outdated Regulatory Advice', emirattest: 'full', cibt: 'none', vfs: 'none', deel: 'partial', fragomen: 'full', arnifi: 'full', legacy: 'partial' },
-    { feature: 'UAE PDPL Encrypted Vault + 1-Click Data Export & Erasure (DSR)', loophole: 'WhatsApp Passport Leaks', emirattest: 'full', cibt: 'partial', vfs: 'partial', deel: 'full', fragomen: 'full', arnifi: 'partial', legacy: 'none' },
+    { feature: 'Pre-Submission Name Transliteration & Lamination Risk Engine', loophole: 'Silent Embassy Rejection', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'partial', immigration_firm: 'partial', setup_portal: 'none', legacy: 'none' },
+    { feature: '0% Markup Fixed Official Pass-Through Separation (CBUAE Split-Escrow)', loophole: 'Hidden Fee Padding', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'partial', immigration_firm: 'none', setup_portal: 'partial', legacy: 'none' },
+    { feature: 'Third-Party Quote X-Ray & Hidden-Markup Auditor', loophole: 'Opaque Lump-Sum Quotes', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'none', immigration_firm: 'none', setup_portal: 'none', legacy: 'none' },
+    { feature: 'UAE Non-Hague vs Worldwide Hague Apostille + Paperless MOFA Router', loophole: 'e-Apostille Rejection Trap', emirattest: 'full', global_agency: 'partial', intake_centre: 'none', hr_saas: 'none', immigration_firm: 'partial', setup_portal: 'none', legacy: 'none' },
+    { feature: 'Multi-Doc Critical-Path & 90-Day PCC Expiry Sequencer', loophole: 'PCC Expiry Cliff', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'partial', immigration_firm: 'partial', setup_portal: 'none', legacy: 'none' },
+    { feature: 'Cryptographic SHA-256 Chain-of-Custody Seal & Anti-Phishing Check', loophole: 'Fake Sites & Lost Originals', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'none', immigration_firm: 'none', setup_portal: 'none', legacy: 'none' },
+    { feature: 'Live 5-Gate Vetted Multi-Provider Directory (Organic SLA Rank)', loophole: 'Blind Agency Gamble', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'none', immigration_firm: 'none', setup_portal: 'none', legacy: 'none' },
+    { feature: 'Zero-Partner-Fee Direct Desk + Optional Pickup on Request Only', loophole: 'Bundled Courier Padding', emirattest: 'full', global_agency: 'partial', intake_centre: 'partial', hr_saas: 'none', immigration_firm: 'none', setup_portal: 'partial', legacy: 'partial' },
+    { feature: 'Bilingual English / Arabic RTL + Live WhatsApp Bot & Human Handoff', loophole: 'Unreachable Support', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'none', immigration_firm: 'partial', setup_portal: 'partial', legacy: 'partial' },
+    { feature: 'HR Bulk CSV, Role Approval Limits, Employee Privacy & Scoped API', loophole: 'Enterprise vs SME Gap', emirattest: 'full', global_agency: 'partial', intake_centre: 'none', hr_saas: 'full', immigration_firm: 'full', setup_portal: 'partial', legacy: 'none' },
+    { feature: 'UAE Golden Visa AED 2M Mortgaged Bank NOC & MOHESR PSV Guide', loophole: 'Outdated Regulatory Advice', emirattest: 'full', global_agency: 'none', intake_centre: 'none', hr_saas: 'partial', immigration_firm: 'full', setup_portal: 'full', legacy: 'partial' },
+    { feature: 'UAE PDPL Encrypted Vault + 1-Click Data Export & Erasure (DSR)', loophole: 'WhatsApp Passport Leaks', emirattest: 'full', global_agency: 'partial', intake_centre: 'partial', hr_saas: 'full', immigration_firm: 'full', setup_portal: 'partial', legacy: 'none' },
   ],
   loopholes_cracked: [
     {
@@ -194,7 +194,7 @@ export function runPreflightAudit(input) {
     blockers.push({
       code: 'LAMINATED_ORIGINAL',
       title: 'Laminated original will be automatically rejected by MOFA & embassies',
-      detail: 'UAE MOFA, VFS and embassies cannot verify paper security watermarks or affix official stamps/stickers onto plastic lamination.',
+      detail: 'UAE MOFA and embassies cannot verify paper security watermarks or affix official stamps/stickers onto plastic lamination.',
     });
     fixes.push('DO NOT peel lamination yourself (tearing voids the certificate). Request a duplicate unlaminated original from the issuing institution/registry first.');
   }
@@ -662,7 +662,7 @@ export function seedCracksData() {
     const runs = [
       ['RUN-MOFA-DXB-01', 'UAE MOFA Al Twar Centre', 'Dubai', 'BAG-SEAL-8841', 'Ahmed Khan (PRO Runner)', 14, 2100, 'in_progress', 'MOFA-DXB-99104', 'Morning personal & educational attestation batch (AED 150 each)'],
       ['RUN-MOFA-AUH-02', 'UAE MOFA Headquarters & Embassies District', 'Abu Dhabi', 'BAG-SEAL-8842', 'Rashid Ali (Embassy Desk)', 6, 4600, 'dispatched', 'MOFA-AUH-44108', '2 corporate POAs (AED 2,000 each) + 4 embassy legalisations (AED 150 each)'],
-      ['RUN-IND-ALH-03', 'Al Hind Indian Consular Centre (AED 19 Official Channel)', 'Dubai', 'BAG-SEAL-8843', 'Ahmed Khan (PRO Runner)', 9, 1350, 'scheduled', null, 'Indian degree & marriage consular packets — zero appointment surcharge'],
+      ['RUN-IND-CON-03', 'Indian Consular Submission Centre (Official Channel)', 'Dubai', 'BAG-SEAL-8843', 'Ahmed Khan (PRO Runner)', 9, 1350, 'scheduled', null, 'Indian degree & marriage consular packets — zero appointment surcharge'],
       ['RUN-AMER-GV-04', 'Amer / GDRFA Dubai & DLD Golden Visa Desk', 'Dubai', 'BAG-SEAL-8844', 'Tariq Operations', 4, 3800, 'completed', 'GDRFA-GV-2026-771', 'Golden Visa AED 2M mortgaged property UAE Bank NOC + family sponsorship'],
       ['RUN-GCC-APO-05', 'Emirattest GCC Hague Apostille Desk (KSA / Oman / Bahrain)', 'Dubai', 'BAG-SEAL-8845', 'Saleh Omar (GCC Desk)', 7, 1190, 'in_progress', 'GCC-APO-5521', 'Hague Apostille packets bypassing embassy legalisation'],
       ['RUN-MOJ-TRN-06', 'UAE Ministry of Justice Certified Translation Desk', 'Sharjah', 'BAG-SEAL-8846', 'Al Mizan Liaison', 11, 0, 'completed', 'MOJ-TR-80912', 'Arabic-English legal translations with certified MOJ seal'],
@@ -743,8 +743,8 @@ export function verifyOfficialLink(rawUrl) {
     label: suspiciousPatterns ? 'High-Risk Impersonation / Lookalike Pattern Detected' : 'Unverified Private or Third-Party Domain',
     category: suspiciousPatterns ? 'Phishing Alert' : 'Unverified',
     advice: suspiciousPatterns
-      ? 'WARNING: This domain mimics official consular/MOFA branding (a top VFS/BLS/MOFA scam vector). Do NOT pay, upload passport scans, or enter UAE Pass OTPs here.'
-      : 'Not on the verified official UAE government / Emirattest allowlist. Confirm DET trade licence (8299.85) and official receipt policy before sharing originals.',
+      ? 'WARNING: This domain mimics official consular/MOFA branding (a top attestation scam vector). Do NOT pay, upload passport scans, or enter UAE Pass OTPs here.'
+      : 'Not on the verified official UAE government / Emirattest allowlist. Confirm DET trade licence (8299003 / 8299.85) and official receipt policy before sharing originals.',
   };
 }
 

@@ -120,7 +120,7 @@ os.get('/counters', staffOrAgent, (_req, res) => {
     standard_counters: [
       'UAE MOFA Al Twar Centre (Dubai)',
       'UAE MOFA HQ & Embassies District (Abu Dhabi)',
-      'Al Hind Indian Consular Centre (AED 19 Official Channel)',
+      'Indian Consular Submission Centre (Official Channel)',
       'Amer / GDRFA Dubai & DLD Golden Visa Desk',
       'UAE Ministry of Justice Certified Translation Desk',
       'Emirattest GCC Hague Apostille Desk (KSA / Oman / Bahrain)',

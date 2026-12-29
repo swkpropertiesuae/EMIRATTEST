@@ -225,7 +225,7 @@ function PreflightTab() {
           </div>
           <FramerSlider label="Document age since issue" value={f.docAgeDays} min={0} max={120} unit=" days" onChange={(v) => setF({ ...f, docAgeDays: v })} />
           <FramerSlider label="Passport validity remaining" value={f.passportMonthsLeft} min={2} max={60} unit=" mo" onChange={(v) => setF({ ...f, passportMonthsLeft: v })} />
-          <SpringToggle checked={f.isLaminated} onChange={(v) => setF({ ...f, isLaminated: v })} label="Original certificate is plastic-laminated" hint="Top cause of instant VFS & MOFA rejection" />
+          <SpringToggle checked={f.isLaminated} onChange={(v) => setF({ ...f, isLaminated: v })} label="Original certificate is plastic-laminated" hint="Top cause of instant embassy & MOFA rejection" />
           <SpringToggle checked={!f.hasTranscript} onChange={(v) => setF({ ...f, hasTranscript: !v })} label="Original academic transcript missing" />
           <SpringToggle checked={f.needsTranslation && !f.mojCertifiedTranslation} onChange={(v) => setF({ ...f, needsTranslation: v, mojCertifiedTranslation: !v })} label="Using non-MOJ standard translation" />
           <button type="button" className="btn" onClick={runAudit} disabled={busy}>
@@ -424,7 +424,7 @@ function DigitalBridgeTab() {
       <Card>
         <span className="eyebrow" style={{ marginBottom: 6 }}>STAGE 03 · DIGITAL &amp; APOSTILLE ROUTING</span>
         <h3>Digital vs. Physical Legalisation Eligibility</h3>
-        <p className="small muted">Verify whether your certificate clears digitally in ~2 hours with zero courier, qualifies for Hague e-Apostille worldwide, or requires diplomatic Embassy legalisation and DataFlow PSV.</p>
+        <p className="small muted">Verify whether your certificate clears digitally in ~2 hours with zero courier, qualifies for Hague e-Apostille worldwide, or requires diplomatic Embassy legalisation and MOHESR Primary Source Verification (PSV).</p>
         <div className="col" style={{ gap: 12 }}>
           <CustomSelect
             id="db-orig"
@@ -728,7 +728,7 @@ function SealAndPhishingTab() {
   const [code, setCode] = useState('');
   const [sealRes, setSealRes] = useState(null);
   const [sealErr, setSealErr] = useState('');
-  const [urlInput, setUrlInput] = useState('https://vfs-fast-attest-gov.example/pay');
+  const [urlInput, setUrlInput] = useState('https://mofa-uae-fast-pay.example/pay');
   const [linkRes, setLinkRes] = useState(null);
 
   const checkSeal = async (c) => {
@@ -794,14 +794,14 @@ function SealAndPhishingTab() {
 
       <Card style={{ borderColor: '#E5B4B4' }}>
         <h3>Official UAE &amp; consular domain verifier</h3>
-        <p className="small muted">Paste any payment link or attestation website URL to check against verified UAE government, consular and Emirattest domains — blocking VFS/BLS/MOFA spoof scams.</p>
+        <p className="small muted">Paste any payment link or attestation website URL to check against verified UAE government, consular and emirattest.com domains — blocking lookalike spoof scams.</p>
         <form onSubmit={checkUrl} className="row mb" style={{ flexWrap: 'nowrap' }}>
           <input className="input" value={urlInput} onChange={(e) => setUrlInput(e.target.value)} placeholder="https://mofa.gov.ae or suspicious link..." />
           <button type="submit" className="btn">Inspect URL</button>
         </form>
         <div className="row gap-s mb">
           <button type="button" className="tag-pill" onClick={() => { setUrlInput('https://www.mofa.gov.ae/en/services/attestation'); post('/api/public/verify-link', { url: 'https://www.mofa.gov.ae/en/services/attestation' }).then((r) => setLinkRes(r.result)); }}>Test mofa.gov.ae</button>
-          <button type="button" className="tag-pill" onClick={() => { setUrlInput('https://vfs-fast-attest-gov.example/pay'); post('/api/public/verify-link', { url: 'https://vfs-fast-attest-gov.example/pay' }).then((r) => setLinkRes(r.result)); }}>Test Fake Phishing Link</button>
+          <button type="button" className="tag-pill" onClick={() => { setUrlInput('https://mofa-uae-fast-pay.example/pay'); post('/api/public/verify-link', { url: 'https://mofa-uae-fast-pay.example/pay' }).then((r) => setLinkRes(r.result)); }}>Test Fake Phishing Link</button>
         </div>
         {linkRes && (
           <Alert kind={linkRes.verdict === 'VERIFIED_OFFICIAL' ? 'good' : linkRes.verdict === 'HIGH_PHISHING_RISK' ? 'bad' : 'warn'}>

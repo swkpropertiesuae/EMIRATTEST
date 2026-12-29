@@ -23,8 +23,8 @@ const MEGA_MENUS = {
       { title: 'Civil & Family Records', desc: 'Birth, marriage & PCC · 0% govt markup + AED 39 Direct', to: '/services/personal-attestation', icon: Stamp },
       { title: 'Corporate POAs & Trade Docs', desc: 'MOFA POA AED 2,000 · eDAS AED 150 + AED 19 B2B platform fee', to: '/services/commercial-attestation', icon: Building2 },
       { title: 'MOJ Legal Translation & Apostille', desc: 'Sworn MOJ Arabic⇄English from AED 29/page · Worldwide Hague routing', to: '/services/legal-translation', icon: Globe2 },
-      { title: 'Country & Corridor Guides (12+)', desc: 'India, UK, USA, Philippines, Pakistan, Canada, Australia, EU & more', to: '/countries', icon: Globe2 },
-      { title: 'MOHESR Degree Equivalency', desc: 'DataFlow / QuadraBay PSV vs MOE High School vs MOFA Only', to: '/countries#mohesr', icon: FileCheck2 },
+      { title: 'Country & Corridor Guides (18+)', desc: 'India (SDM/Delhi Unified), UK, USA, Canada, Australia, Germany, EU & more', to: '/countries', icon: Globe2 },
+      { title: 'Document Process Playbook & MOHESR', desc: '12 document types, paperless MOFA rule & MOHESR PSV vs MOE equivalency', to: '/countries#documents', icon: FileCheck2 },
     ],
     footer: '1. Fixed Exact Govt Fees (0% markup) + 2. AED 39 emirattest.com Platform Charge',
   },
@@ -261,7 +261,8 @@ function Footer() {
             <h4>Services</h4>
             <div className="col gap-s small">
               <Link to="/services?category=attestation">Attestation &amp; legal translation</Link>
-              <Link to="/countries">Country &amp; Corridor Guides (12+)</Link>
+              <Link to="/countries">Country &amp; Corridor Guides (18+)</Link>
+              <Link to="/countries#documents">12 Document Process Playbooks</Link>
               <Link to="/countries#mohesr">MOHESR Degree Recognition</Link>
               <Link to="/services?category=pro">PRO, residency &amp; Golden Visa</Link>
               <Link to="/requirements">Global Route Registry</Link>
@@ -532,7 +533,6 @@ export function Calculator() {
   const authLines = est?.lines.filter((l) => l.party === 'authority') || [];
   const platformLines = est?.lines.filter((l) => l.party === 'emirattest') || [];
   const courierLines = est?.lines.filter((l) => l.party === 'courier') || [];
-  const partnerLines = est?.lines.filter((l) => l.party === 'provider') || [];
   const authSum = authLines.reduce((s, l) => s + Number(l.amount || 0), 0);
   const minOneTwoTotal = est ? +(authSum + est.subtotal_fee + est.vat).toFixed(2) : 0;
 
@@ -594,20 +594,8 @@ export function Calculator() {
                         {courierLines.map((l) => (
                           <tr key={l.code}><td>{l.label}<div className="tiny muted">Optional courier pass-through</div></td><td className="num"><Money v={l.amount} /></td></tr>
                         ))}
+                        <tr><td><b>Total (1 + 2 + Optional 3)</b></td><td className="num"><b><Money v={est.total} /></b></td></tr>
                       </>
-                    )}
-
-                    {partnerLines.length > 0 && (
-                      <>
-                        <tr><td colSpan={2}><span className="tiny muted" style={{ fontWeight: 700 }}>EXTERNAL OVERSEAS / SPECIALIST DISBURSEMENT (IF APPLICABLE)</span></td></tr>
-                        {partnerLines.map((l) => (
-                          <tr key={l.code}><td>{l.label}<div className="tiny muted">{l.basis}</div></td><td className="num"><Money v={l.amount} /></td></tr>
-                        ))}
-                      </>
-                    )}
-
-                    {(includePickup || partnerLines.length > 0) && (
-                      <tr><td><b>Full Estimated Total (including selected options)</b></td><td className="num"><b><Money v={est.total} /></b></td></tr>
                     )}
                   </tbody>
                 </table>

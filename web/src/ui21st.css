@@ -2493,3 +2493,82 @@ html, body {
   .auth-form-col { padding: 22px 18px; }
   .auth-visual-col { display: none; }
 }
+
+/* ---------- 12-Document Process Encyclopedia & Paperless MOFA Rule ---------- */
+.paperless-alert {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #ECFEFC;
+  border: 1.5px solid #99E2D8;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: #134E4A;
+  line-height: 1.55;
+}
+.doc-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.doc-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--em-border);
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.doc-chip-btn:hover {
+  border-color: #0B877D;
+  color: #0F2544;
+}
+.doc-chip-btn.active {
+  background: #0F2544;
+  border-color: #0F2544;
+  color: #FFFFFF;
+}
+.doc-sheet-card {
+  background: #FFFFFF;
+  border: 1px solid var(--em-border);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 12px 32px rgba(15, 37, 68, 0.05);
+}
+.doc-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.doc-sheet-head h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  color: #0F2544;
+}
+.doc-sheet-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+.doc-sheet-cols h4 {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  color: #0F2544;
+}
+@media (max-width: 900px) {
+  .doc-sheet-cols { grid-template-columns: minmax(0, 1fr); }
+  .doc-sheet-card { padding: 18px; }
+}

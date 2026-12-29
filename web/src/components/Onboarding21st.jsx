@@ -16,7 +16,7 @@ import {
    1. 3-Step Interactive Route & Cost Estimator (Connected to /api/public/estimate)
    ============================================================================ */
 const CORRIDOR_OPTIONS = [
-  { value: 'India', label: 'India → UAE', apostille: false, note: 'State HRD / SDM → MEA India → UAE Embassy → UAE MOFA' },
+  { value: 'India', label: 'India → UAE (Delhi Unified Chain)', apostille: false, note: 'Notary → SDM New Delhi → MEA → UAE Embassy & UAE MOFA (both completed in Delhi)' },
   { value: 'Pakistan', label: 'Pakistan → UAE', apostille: false, note: 'HEC Online → MOFA Pakistan → UAE Embassy Unified' },
   { value: 'Philippines', label: 'Philippines → UAE', apostille: false, note: 'PSA / CHED → DFA → UAE Embassy Manila → UAE MOFA' },
   { value: 'United Kingdom', label: 'United Kingdom → UAE', apostille: false, note: 'Solicitor → FCDO → UAE Embassy London Unified' },
@@ -573,7 +573,8 @@ export function InteractiveChainBuilder({ intelligence }) {
               ['UAE MOFA Invoice / COO (eDAS 2.0)', 'AED 150', 'Dubai Chamber COO = AED 100'],
               ['UAE MOFA Corporate POA / MoA', 'AED 2,000', 'Notary AED 120 + MoJ AED 100'],
               ['MOJ Certified Legal Translation', 'AED 29 / pg', 'Arabic ⇄ English (Volume AED 24/pg)'],
-              ['MoHESR Degree Equivalency', 'AED 350 + 100', 'DataFlow/QuadraBay PSV + Bachelor'],
+              ['India → UAE Full Delhi Chain', 'AED 350', 'Notary + SDM + MEA + UAE Embassy & MOFA in Delhi'],
+              ['MoHESR Degree Equivalency', 'AED 350 + 100', 'MOHESR PSV + Bachelor'],
               ['Emirates ID Renewal (2-Yr ICP)', 'AED 300', 'AED 100/yr + AED 100 Smart Services'],
               ['Dubai Police Clearance (PCC)', 'AED 220', 'UAE Residents · AED 320 Abroad'],
               ['Family Visa Renewal (2-Yr Adult)', 'AED 1,037', 'GDRFA + Medical (Child ~AED 764)'],

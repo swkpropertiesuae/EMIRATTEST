@@ -281,7 +281,7 @@ export function seedAll({ quiet = true } = {}) {
   const paid = all("SELECT * FROM cases WHERE status = 'delivered' AND customer_id = ? ORDER BY id LIMIT 2", sara.id)[0];
   if (paid) { const r = requestRefund(paid, U.support, { amount: 120, reason: 'Courtesy refund of unused expedite coordination' }); approveRefund(r.id, U.finance); }
   const big = all("SELECT * FROM cases WHERE status = 'delivered' AND customer_id = ? ORDER BY id DESC LIMIT 1", rahul.id)[0];
-  if (big) requestRefund(big, U.support, { amount: 480, reason: 'Duplicate processing charge (provider billed twice)' }); // left pending: needs dual approval demo
+  if (big) requestRefund(big, U.support, { amount: 350, reason: 'Duplicate official authority receipt adjustment' }); // left pending: needs dual approval demo
 
   // ---- invoices (employer, consolidated) ----
   const credit = all("SELECT p.*, c.ref, c.title, c.po_number FROM payments p JOIN cases c ON c.id = p.case_id WHERE p.org_id = ? AND p.method = 'credit_account' AND p.status = 'verified'", orgId);

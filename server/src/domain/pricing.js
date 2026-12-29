@@ -3,24 +3,43 @@ import { money, todayStr } from '../lib/util.js';
 import { COURIER_FEE, EXPEDITE_COORDINATION_FEE, READINESS_REVIEW_FEE } from './catalog-data.js';
 import { getService, getRoute } from './catalog.js';
 
-export const PROCESSING_PER_DOC = 70;       // planning assumption: partner processing charge per document (pass-through)
-export const INCLUDED_DOCS = 5;             // documents covered by one managed fee
-export const EXTRA_DOC_FEE = 40;            // planning assumption per extra document (consumer)
+export const PROCESSING_PER_DOC = 0;        // Zero hidden partner processing charges — only 1. Fixed Govt + 2. emirattest.com Platform (+ optional 3. Pickup)
+export const INCLUDED_DOCS = 5;             // documents covered by one managed packet fee
+export const EXTRA_DOC_FEE = 39;            // per extra document beyond 5 included in a packet
 export const QUOTE_VALID_DAYS = 7;
 
 /**
- * Build itemised lines. party: emirattest | authority | courier | provider. kind: fee | pass_through.
- * estimated=true until a reviewed quotation exists.
+ * Build itemised lines. party: emirattest | authority | courier. kind: fee | pass_through.
+ * Strictly separates:
+ *   1. Fixed exact government / authority charges (0% markup)
+ *   2. emirattest.com platform charge (+5% UAE VAT strictly on platform fee)
+ *   3. Optional pickup & delivery (included ONLY when requested by client)
  */
-export function buildLines({ service, route, docCount = 1, expedited = false, pickupEmirate, deliveryEmirate, business = false, readinessCredit = false, providerFactor = 1, includeConditional = false }) {
+export function buildLines({ service, route, docCount = 1, expedited = false, pickupEmirate, deliveryEmirate, business = false, readinessCredit = false, includeConditional = false }) {
   const svc = typeof service === 'string' ? getService(service) : service;
   const rt = typeof route === 'string' ? getRoute(route) : route;
   const lines = [];
   const feeBase = business ? svc.business_fee_aed : svc.base_fee_aed;
-  if (feeBase > 0) lines.push({ code: 'service_fee', label: `${svc.name_en} — Emirattest service fee`, party: 'emirattest', kind: 'fee', amount: money(feeBase), basis: svc.pricing_basis === 'scoped' ? 'Scoped service fee (confirmed in quotation)' : 'Per supported standard case' });
+  if (feeBase > 0) {
+    lines.push({
+      code: 'service_fee',
+      label: `${svc.name_en} — emirattest.com platform charge`,
+      party: 'emirattest',
+      kind: 'fee',
+      amount: money(feeBase),
+      basis: svc.pricing_basis === 'scoped' ? 'Scoped platform fee (confirmed in quotation)' : `Direct packet fee (covers up to ${INCLUDED_DOCS} docs)`,
+    });
+  }
   if (docCount > INCLUDED_DOCS && feeBase > 0) {
     const extra = docCount - INCLUDED_DOCS;
-    lines.push({ code: 'extra_docs', label: `Additional document handling (${extra} × ${EXTRA_DOC_FEE})`, party: 'emirattest', kind: 'fee', amount: money(extra * (business ? EXTRA_DOC_FEE * 0.6 : EXTRA_DOC_FEE)), basis: `Covers up to ${INCLUDED_DOCS} documents per case` });
+    lines.push({
+      code: 'extra_docs',
+      label: `Additional document handling (${extra} × AED ${business ? 19 : EXTRA_DOC_FEE})`,
+      party: 'emirattest',
+      kind: 'fee',
+      amount: money(extra * (business ? 19 : EXTRA_DOC_FEE)),
+      basis: `Covers up to ${INCLUDED_DOCS} documents per packet`,
+    });
   }
   if (rt) {
     for (const st of rt.stages) {
@@ -28,16 +47,30 @@ export function buildLines({ service, route, docCount = 1, expedited = false, pi
       const optional = st.necessity !== 'required';
       if (optional && !includeConditional) continue;
       if (st.necessity === 'unnecessary_if_done') continue;
-      lines.push({ code: `authority_${st.id}`, label: `${st.name} (official charge × ${docCount})`, party: 'authority', kind: 'pass_through', amount: money(st.official_fee_aed * docCount), basis: 'Actual-cost reimbursement, no markup', conditional: optional || undefined, stage: st.name });
-    }
-    if (rt.stages.some((s) => s.owner === 'provider' && s.necessity !== 'unnecessary_if_done')) {
-      lines.push({ code: 'processing', label: `Processing partner charge (${docCount} × ${money(PROCESSING_PER_DOC * providerFactor)})`, party: 'provider', kind: 'pass_through', amount: money(PROCESSING_PER_DOC * providerFactor * docCount), basis: 'External specialist/processing charge, shown separately' });
+      lines.push({
+        code: `authority_${st.id}`,
+        label: `${st.name} (official charge × ${docCount})`,
+        party: 'authority',
+        kind: 'pass_through',
+        amount: money(st.official_fee_aed * docCount),
+        basis: 'Fixed exact government charge — 0% markup',
+        conditional: optional || undefined,
+        stage: st.name,
+      });
     }
   }
-  if (pickupEmirate && COURIER_FEE[pickupEmirate] !== undefined) lines.push({ code: 'courier_pickup', label: `Pickup — ${pickupEmirate}`, party: 'courier', kind: 'pass_through', amount: COURIER_FEE[pickupEmirate], basis: 'Courier charge for your location' });
-  if (deliveryEmirate && COURIER_FEE[deliveryEmirate] !== undefined) lines.push({ code: 'courier_return', label: `Return delivery — ${deliveryEmirate}`, party: 'courier', kind: 'pass_through', amount: COURIER_FEE[deliveryEmirate], basis: 'Courier charge for your location' });
-  if (expedited) lines.push({ code: 'expedite', label: 'Expedited handling — coordination & transport effort', party: 'emirattest', kind: 'fee', amount: EXPEDITE_COORDINATION_FEE, basis: 'Prices extra coordination effort; it does not guarantee an authority decision' });
-  if (readinessCredit) lines.push({ code: 'readiness_credit', label: 'Credit: detailed readiness review already paid', party: 'emirattest', kind: 'fee', amount: -READINESS_REVIEW_FEE, basis: 'Credited toward the managed fee; not counted again as revenue' });
+  if (pickupEmirate && COURIER_FEE[pickupEmirate] !== undefined) {
+    lines.push({ code: 'courier_pickup', label: `Pickup (optional) — ${pickupEmirate}`, party: 'courier', kind: 'pass_through', amount: COURIER_FEE[pickupEmirate], basis: 'Optional doorstep collection (client request only)' });
+  }
+  if (deliveryEmirate && COURIER_FEE[deliveryEmirate] !== undefined) {
+    lines.push({ code: 'courier_return', label: `Return delivery (optional) — ${deliveryEmirate}`, party: 'courier', kind: 'pass_through', amount: COURIER_FEE[deliveryEmirate], basis: 'Optional doorstep return (client request only)' });
+  }
+  if (expedited) {
+    lines.push({ code: 'expedite', label: 'Priority counter handling', party: 'emirattest', kind: 'fee', amount: EXPEDITE_COORDINATION_FEE, basis: 'Prices priority coordination effort; authority decision timelines remain independent' });
+  }
+  if (readinessCredit) {
+    lines.push({ code: 'readiness_credit', label: 'Credit: detailed readiness review already paid', party: 'emirattest', kind: 'fee', amount: -READINESS_REVIEW_FEE, basis: 'Credited toward the platform charge' });
+  }
   return lines;
 }
 
@@ -50,21 +83,25 @@ export function totals(lines) {
 }
 
 export const STANDARD_ASSUMPTIONS = [
-  'Emirattest coordination fees are transparent UAE market rates in AED; the reviewed quotation confirms your final price before payment.',
-  `VAT at ${config.vatRate * 100}% applies strictly to Emirattest service fees under UAE Federal Decree-Law No. 8 of 2017.`,
-  'Authority, embassy, courier and partner charges are verified actual costs (0% markup) shown separately and re-confirmed prior to quotation.',
-  'Timing figures are authority estimates, not Emirattest commitments or guarantees.',
+  'Only two mandatory components apply: 1. Fixed exact government charges (0% markup) and 2. emirattest.com platform charge.',
+  `VAT at ${config.vatRate * 100}% applies strictly to emirattest.com platform fees under UAE Federal Decree-Law No. 8 of 2017.`,
+  'Optional pickup & delivery (Line 3) is added only if requested by the client.',
+  'Timing figures are official authority processing estimates, not commitments.',
 ];
 export const STANDARD_EXCLUSIONS = [
-  'Charges arising from rejected or incorrect source documents',
-  'Additional documents or changes after acceptance (create a variation requiring your approval)',
-  'Official decisions: approval of every applicant or country route is not implied',
+  'Charges arising from laminated, damaged, or inaccurate source documents',
+  'Additional documents or route changes after acceptance (require your explicit approval)',
+  'Official decisions: approval of every applicant or country route remains exclusively with the authority',
 ];
 
 export function estimate(input) {
   const service = getService(input.serviceSlug);
   if (!service) return null;
-  const route = input.routeSlug ? getRoute(input.routeSlug) : (service.default_route_slug ? getRoute(input.apostille && service.default_route_slug === 'edu-degree-uae-to-abroad' ? 'edu-degree-uae-to-abroad-apostille' : service.default_route_slug) : null);
+  let routeSlug = input.routeSlug || service.default_route_slug;
+  if (!input.routeSlug && input.apostille && service.slug === 'educational-attestation') {
+    routeSlug = 'edu-degree-uae-to-abroad-apostille';
+  }
+  const route = routeSlug ? getRoute(routeSlug) : null;
   const lines = buildLines({ ...input, service, route, includeConditional: false });
   const t = totals(lines);
   const withConditional = totals(buildLines({ ...input, service, route, includeConditional: true }));

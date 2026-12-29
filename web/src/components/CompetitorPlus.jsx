@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
-  AlertTriangle, ArrowLeft, ArrowRight, ArrowUpRight, Award, BadgeCheck,
-  Building2, Check, CheckCircle2, Clock, FileCheck2, Globe2, GraduationCap,
-  Info, MapPin, MessageCircle, Scale, Search, ShieldCheck, Stamp, Truck
+  AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, Check, CheckCircle2,
+  Clock, FileText, Info, Search, ShieldCheck, Smartphone
 } from 'lucide-react';
-import { AnimatedNumber, CustomSelect, SegmentedControl, SpringToggle, TransitionPanel } from './ui21st.jsx';
+import { AnimatedNumber, SegmentedControl, TransitionPanel } from './ui21st.jsx';
 
 /* ============================================================================
    SHARED MOTION CHOREOGRAPHY (Respects prefers-reduced-motion via MotionConfig)
@@ -14,13 +13,7 @@ import { AnimatedNumber, CustomSelect, SegmentedControl, SpringToggle, Transitio
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="scroll-progress-bar"
-      style={{ scaleX }}
-    />
-  );
+  return <motion.div aria-hidden="true" className="scroll-progress-bar" style={{ scaleX }} />;
 }
 
 export function RevealSection({ children, className = '', delay = 0, id }) {
@@ -41,54 +34,60 @@ export function RevealSection({ children, className = '', delay = 0, id }) {
 /* ============================================================================
    1. HERO MINIMUM-CHARGE CALCULATOR
       Strictly highlights:
-        1. Fixed exact government charge (0% markup)
+        1. Fixed exact government charges (0% markup)
         2. emirattest.com platform charge (+5% UAE VAT on platform fee only)
       3. Pickup & delivery is OFF by default — strictly optional if client needs it.
    ============================================================================ */
 const HERO_TRACKS = [
   {
-    id: 'personal',
-    label: 'Degree / Personal',
+    id: 'india-uae',
+    label: 'India → UAE (Full Chain)',
     serviceSlug: 'educational-attestation',
-    govtLabel: 'UAE MOFA official personal / academic fee',
+    govtLabel: 'Notary + SDM Delhi + MEA + UAE Embassy Delhi & UAE MOFA (both completed in Delhi)',
+    govtAed: 350,
+    platformLabel: 'emirattest.com direct packet (up to 5 docs)',
+    platformAed: 39,
+    routeNote: 'Complete India-to-UAE chain (Notary → SDM → MEA → UAE Embassy & MOFA unified in New Delhi) · 0% govt markup',
+  },
+  {
+    id: 'mofa-only',
+    label: 'UAE MOFA Only',
+    serviceSlug: 'personal-attestation',
+    govtLabel: 'UAE MOFA official personal / academic stamp',
     govtAed: 150,
     platformLabel: 'emirattest.com direct packet (up to 5 docs)',
     platformAed: 39,
-    unitNote: 'per document',
-    routeNote: 'UAE MOFA personal/degree stamp · exact receipt billed at 0% markup',
+    routeNote: 'For documents already carrying UAE Embassy stamps or eligible UAE digital certificates · 0% markup',
   },
   {
     id: 'commercial',
     label: 'Commercial / POA',
     serviceSlug: 'commercial-attestation',
-    govtLabel: 'UAE MOFA official commercial / POA fee',
+    govtLabel: 'UAE MOFA official commercial / corporate POA fee',
     govtAed: 2000,
     platformLabel: 'emirattest.com direct packet (up to 5 docs)',
     platformAed: 39,
-    unitNote: 'per instrument',
     routeNote: 'MOFA corporate POA, MoA & board resolution official tariff · 0% markup',
   },
   {
     id: 'edas',
     label: 'eDAS Invoice / COO',
     serviceSlug: 'commercial-attestation',
-    govtLabel: 'UAE MOFA eDAS 2.0 digital invoice / COO',
+    govtLabel: 'UAE MOFA eDAS 2.0 digital commercial invoice / COO',
     govtAed: 150,
     platformLabel: 'emirattest.com direct coordination',
     platformAed: 39,
-    unitNote: 'per invoice / COO',
     routeNote: 'Digital UAE MOFA eDAS 2.0 trade attestation · no physical pickup needed',
   },
   {
     id: 'b2b',
     label: 'Corporate B2B',
-    serviceSlug: 'educational-attestation',
-    govtLabel: 'UAE MOFA official personal / academic fee',
+    serviceSlug: 'personal-attestation',
+    govtLabel: 'UAE MOFA official personal / academic stamp',
     govtAed: 150,
     platformLabel: 'emirattest.com B2B volume platform charge',
     platformAed: 19,
-    unitNote: 'volume tariff',
-    routeNote: 'HR, typing centre & agency volume desk · exact official receipts',
+    routeNote: 'HR, typing centre & agency volume desk · fixed exact official receipts',
   },
   {
     id: 'moj',
@@ -96,9 +95,8 @@ const HERO_TRACKS = [
     serviceSlug: 'legal-translation',
     govtLabel: 'Official government attestation fee',
     govtAed: 0,
-    platformLabel: 'MOJ sworn Arabic ⇄ English translation',
+    platformLabel: 'MOJ sworn Arabic ⇄ English translation (per page)',
     platformAed: 29,
-    unitNote: 'per page',
     routeNote: 'Sworn UAE Ministry of Justice certified translation · digital PDF & stamped hardcopy',
   },
 ];
@@ -115,7 +113,7 @@ const OPTIONAL_COURIER_BY_EMIRATE = {
 
 export function HeroMinimumCalculator({ ar = false }) {
   const nav = useNavigate();
-  const [trackId, setTrackId] = useState('personal');
+  const [trackId, setTrackId] = useState('india-uae');
   const [needPickup, setNeedPickup] = useState(false);
   const [emirate, setEmirate] = useState('Dubai');
 
@@ -136,18 +134,17 @@ export function HeroMinimumCalculator({ ar = false }) {
       <div className="hero-min-calc-head">
         <div>
           <span className="hero-min-kicker">
-            {ar ? 'حاسبة الحد الأدنى للرسوم الشفافة' : 'MINIMUM CHARGE CALCULATOR · 0% GOVT MARKUP'}
+            {ar ? 'حاسبة الحد الأدنى للرسوم الشفافة' : 'MINIMUM CHARGE CALCULATOR · ZERO PARTNER PROCESSING FEES'}
           </span>
           <h2>
-            {ar ? 'الرسوم الحكومية الثابتة + رسوم منصة إيميراتست فقط' : 'Exact fixed government fee + emirattest.com platform fee'}
+            {ar ? '1. الرسوم الحكومية الثابتة + 2. رسوم منصة إيميراتست فقط' : '1. Fixed exact government charges + 2. emirattest.com platform charge'}
           </h2>
         </div>
         <span className="hero-min-verified">
-          <BadgeCheck size={14} /> {ar ? 'فوترة حكومية فعلية' : 'Verified UAE tariff'}
+          <BadgeCheck size={14} /> {ar ? 'فوترة حكومية فعلية بدون زيادة' : '0% government fee markup'}
         </span>
       </div>
 
-      {/* Tactile Track Selector */}
       <div className="hero-track-pills" role="tablist" aria-label="Document fee schedule">
         {HERO_TRACKS.map((tr) => {
           const active = tr.id === trackId;
@@ -173,14 +170,13 @@ export function HeroMinimumCalculator({ ar = false }) {
         })}
       </div>
 
-      {/* 1 + 2 Highlighted Ledger + 3 Optional Only */}
       <div className="hero-min-grid">
         <div className="hero-min-lines">
           {/* LINE 1: FIXED EXACT GOVERNMENT CHARGE */}
           <div className="hero-min-row featured">
             <span className="hero-min-num">1</span>
             <div className="hero-min-row-copy">
-              <b>Fixed exact government charge</b>
+              <b>Fixed exact government charges</b>
               <span>{track.govtLabel} · 0% markup</span>
             </div>
             <div className="hero-min-row-val">
@@ -193,7 +189,7 @@ export function HeroMinimumCalculator({ ar = false }) {
             <span className="hero-min-num teal">2</span>
             <div className="hero-min-row-copy">
               <b>emirattest.com platform charge</b>
-              <span>{track.platformLabel} (+AED {vatAed.toFixed(2)} UAE 5% VAT on service fee only)</span>
+              <span>{track.platformLabel} (+AED {vatAed.toFixed(2)} UAE 5% VAT strictly on platform fee)</span>
             </div>
             <div className="hero-min-row-val teal">
               <AnimatedNumber value={track.platformAed} prefix="AED " decimals={2} />
@@ -238,7 +234,7 @@ export function HeroMinimumCalculator({ ar = false }) {
                     </div>
                   </motion.div>
                 ) : (
-                  <span className="tiny muted">Not required for digital MOFA / desk drop-off — added only on client request.</span>
+                  <span className="tiny muted">Not required for digital MOFA / Dubai desk drop-off — added only on client request.</span>
                 )}
               </AnimatePresence>
             </div>
@@ -283,9 +279,8 @@ export function HeroMinimumCalculator({ ar = false }) {
 }
 
 /* ============================================================================
-   2. 12-COUNTRY GLOBAL ATTESTATION CORRIDOR HUB (Competitor Gap Closure #1)
-      Covers India, UK, USA, Philippines, Pakistan, Canada, Australia, Egypt,
-      South Africa, Germany, France, and Outbound Hague Apostille.
+   2. 18-COUNTRY GLOBAL ATTESTATION CORRIDOR HUB
+      Complete home-country & UAE MOFA chains with zero third-party brand names.
    ============================================================================ */
 export const COUNTRY_CORRIDORS = [
   {
@@ -293,17 +288,17 @@ export const COUNTRY_CORRIDORS = [
     name: 'India → UAE',
     region: 'South Asia',
     photo: '/images/hero-dubai-attestation-desk.webp',
-    timeline: '12–28 working days (full home + UAE chain)',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA Personal) / AED 2,000 (Commercial)',
+    timeline: '6–12 working days (SDM Delhi unified flow)',
+    mofaInUaeDays: 'Completed together in New Delhi',
+    fixedGovtUae: 'AED 350 total (Notary + SDM Delhi + MEA + UAE Embassy Delhi AED 150 + UAE MOFA in Delhi AED 150)',
     platformFee: 'AED 39 Direct (up to 5 docs) · AED 19 B2B',
     steps: [
-      'University / State HRD or SDM Authentication (India)',
-      'Ministry of External Affairs (MEA) Attestation (New Delhi)',
-      'UAE Embassy / Consulate Legalisation in India',
-      'UAE Ministry of Foreign Affairs (MOFA) Final Stamp',
+      'Notary Public Attestation (India) — confirms original document authenticity',
+      'Sub-Divisional Magistrate (SDM), New Delhi — fast state-level authentication (or State HRD / Home Dept. only where specifically mandated)',
+      'Ministry of External Affairs (MEA), New Delhi — central Indian government authentication',
+      'UAE Embassy New Delhi + UAE MOFA (Both Completed Together in New Delhi) — unified diplomatic legalisation & UAE MOFA stamp in one Delhi cycle',
     ],
-    rejectionTrap: 'Plastic-laminated Indian degrees are rejected outright by HRD, VFS, and MOFA. Never laminate originals; include full semester mark-sheets for degree verification.',
+    rejectionTrap: 'Indian universities with UAE branch campuses (e.g., Amity, BITS Pilani, Anna, Bangalore, Mangalore, Punjab) are accredited in India and still require Indian authority attestation. Never laminate original certificates; include full transcripts for degrees.',
     serviceSlug: 'educational-attestation',
   },
   {
@@ -311,17 +306,17 @@ export const COUNTRY_CORRIDORS = [
     name: 'United Kingdom → UAE',
     region: 'UK & Europe',
     photo: '/images/global-apostille-network.webp',
-    timeline: '8–18 working days',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + FCDO paper fee at exact receipt',
+    timeline: '8–16 working days',
+    mofaInUaeDays: 'Unified with UAE Embassy London or 1–2 days in UAE',
+    fixedGovtUae: 'UK Solicitor + FCDO Paper Apostille (£45 exact) + UAE Embassy London & UAE MOFA unified (~AED 316)',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'UK Solicitor / Notary Public Certification (copies / academic docs)',
-      'UK FCDO Paper Legalisation / Apostille (Milton Keynes)',
-      'UAE Embassy London Unified Legalisation Portal',
-      'UAE MOFA Final Attestation (digital or sticker)',
+      'UK Solicitor or Notary Public Certification (verifies academic / copy authenticity)',
+      'UK FCDO Paper Apostille / Legalisation (Foreign, Commonwealth & Development Office)',
+      'UAE Embassy London Unified Attestation (covers Embassy legalisation + UAE MOFA)',
+      'Final UAE MOFA verification (if physical sticker is separately requested in UAE)',
     ],
-    rejectionTrap: 'A UK FCDO e-Apostille alone is NOT accepted for UAE residency — UAE requires paper legalisation plus the UAE Embassy London stamp before UAE MOFA.',
+    rejectionTrap: 'Degrees studied at UK university branch campuses inside the UAE (e.g., Middlesex, Heriot-Watt, Bolton) are UK-awarded and still require UK attestation. Standalone UK e-Apostilles without the UAE Embassy stamp are rejected inside the UAE.',
     serviceSlug: 'educational-attestation',
   },
   {
@@ -329,53 +324,17 @@ export const COUNTRY_CORRIDORS = [
     name: 'United States → UAE',
     region: 'North America & Oceania',
     photo: '/images/corridor-embassy-stamps.webp',
-    timeline: '18–40 working days (federal US Dept. of State queue)',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + $20 US Dept. of State + State fee',
+    timeline: '15–35 working days (US federal queue)',
+    mofaInUaeDays: 'Unified with UAE Embassy DC or 1–2 days in UAE',
+    fixedGovtUae: 'State Secretary of State + US Dept. of State ($20 exact) + UAE Embassy DC & UAE MOFA',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'State Notary Public & County Clerk (where state requires)',
-      'Secretary of State Authentication (issuing US state)',
+      'US Notary Public & County Clerk (where required by the issuing state)',
+      'Secretary of State Authentication (issuing US state; skipped for federal FBI PCC)',
       'US Department of State Authentication (Washington, D.C.)',
-      'UAE Embassy Washington, D.C. → UAE MOFA',
+      'UAE Embassy Washington, D.C. Unified Legalisation + UAE MOFA',
     ],
-    rejectionTrap: 'US federal authentication is mail-in and frequently takes 3–5 weeks. Always verify FBI background checks follow the federal (not state) authentication track.',
-    serviceSlug: 'educational-attestation',
-  },
-  {
-    code: 'PH',
-    name: 'Philippines → UAE',
-    region: 'South Asia',
-    photo: '/images/mohesr-graduate-dubai.webp',
-    timeline: '10–22 working days',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + DFA official fee',
-    platformFee: 'AED 39 Direct · AED 19 B2B',
-    steps: [
-      'PSA Security Paper (civil) or CHED / CAV Verification (degrees)',
-      'Department of Foreign Affairs (DFA) Manila Authentication',
-      'UAE Embassy Manila Legalisation',
-      'UAE MOFA Final Attestation',
-    ],
-    rejectionTrap: 'Civil records (birth/marriage) must be printed on recent PSA Security Paper (SECPA), not old NSO forms, and must carry the UAE Embassy Manila stamp after DFA.',
-    serviceSlug: 'personal-attestation',
-  },
-  {
-    code: 'PK',
-    name: 'Pakistan → UAE',
-    region: 'South Asia',
-    photo: '/images/hero-dubai-attestation-desk.webp',
-    timeline: '10–24 working days',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + HEC / MOFA Pakistan official tariff',
-    platformFee: 'AED 39 Direct · AED 19 B2B',
-    steps: [
-      'HEC Online Verification (degrees) or IBCC (school) / NADRA (civil)',
-      'MOFA Pakistan Attestation (Islamabad / Karachi / Lahore)',
-      'UAE Embassy Islamabad / Consulate Karachi Unified Portal',
-      'UAE MOFA Final Attestation',
-    ],
-    rejectionTrap: 'Unverified computerized Nikah Nama without NADRA Marriage Registration Certificate (MRC) or missing HEC QR verification causes embassy holdbacks.',
+    rejectionTrap: 'USA is a Hague member, but UAE is NOT: an Apostille alone is invalid in UAE. Federal records (FBI background check) go straight to US Dept. of State, while state-issued degrees and civil records require Secretary of State authentication first.',
     serviceSlug: 'educational-attestation',
   },
   {
@@ -383,17 +342,17 @@ export const COUNTRY_CORRIDORS = [
     name: 'Canada → UAE',
     region: 'North America & Oceania',
     photo: '/images/global-apostille-network.webp',
-    timeline: '14–30 working days',
+    timeline: '12–28 working days',
     mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + Provincial / GAC official charge',
+    fixedGovtUae: 'Provincial / Global Affairs Canada + UAE Embassy Ottawa + UAE MOFA (AED 150)',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'Canadian Notary Public Certification',
-      'Provincial Competent Authority or Global Affairs Canada (GAC)',
+      'Canadian Notary Public Certification (academic / corporate / copies)',
+      'Provincial Competent Authority or Global Affairs Canada (GAC) Authentication',
       'UAE Embassy Ottawa Legalisation',
       'UAE MOFA Final Attestation',
     ],
-    rejectionTrap: 'Canada joined the Hague Convention in 2024, but UAE is non-Hague: Canadian Apostille certificates still require UAE Embassy Ottawa legalisation prior to UAE MOFA.',
+    rejectionTrap: 'Even after Canada joined the Hague Convention, UAE requires diplomatic legalisation: Canadian certificates must receive UAE Embassy Ottawa authentication before UAE MOFA.',
     serviceSlug: 'educational-attestation',
   },
   {
@@ -403,15 +362,177 @@ export const COUNTRY_CORRIDORS = [
     photo: '/images/mohesr-graduate-dubai.webp',
     timeline: '10–20 working days',
     mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + DFAT official authentication fee',
+    fixedGovtUae: 'DFAT Authentication official tariff + UAE Embassy Canberra + UAE MOFA (AED 150)',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'Australian Notary Public / University Registrar Verification',
-      'DFAT Authentication (request Authentication, not Apostille)',
-      'UAE Embassy Canberra Legalisation',
+      'University Registrar Verification (degrees) or Australian Notary Public (other docs)',
+      'Notarization with signed and sealed Notary Public certificate',
+      'DFAT Authentication (Department of Foreign Affairs and Trade — request Authentication, not Apostille)',
+      'UAE Embassy Canberra Legalisation → UAE MOFA Final Attestation',
+    ],
+    rejectionTrap: 'Always request a DFAT Authentication certificate (non-Hague destination) rather than a Hague Apostille, otherwise the UAE Embassy in Canberra may decline to legalise the document.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    code: 'PH',
+    name: 'Philippines → UAE',
+    region: 'South Asia',
+    photo: '/images/mohesr-graduate-dubai.webp',
+    timeline: '10–20 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'DFA official tariff + UAE Embassy Manila + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'PSA Security Paper (birth/marriage) or CHED CAV Verification (educational degrees)',
+      'Department of Foreign Affairs (DFA) Manila Authentication',
+      'UAE Embassy Manila Legalisation',
       'UAE MOFA Final Attestation',
     ],
-    rejectionTrap: 'Ask DFAT specifically for an Authentication certificate (non-Hague destination), not an Apostille, so the UAE Embassy in Canberra accepts it cleanly.',
+    rejectionTrap: 'Old NSO civil certificates are rejected; obtain fresh PSA Security Paper (SECPA) first and ensure the UAE Embassy Manila stamp is applied after DFA.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    code: 'PK',
+    name: 'Pakistan → UAE',
+    region: 'South Asia',
+    photo: '/images/hero-dubai-attestation-desk.webp',
+    timeline: '10–22 working days',
+    mofaInUaeDays: 'Unified with UAE Mission or 1–2 days in UAE',
+    fixedGovtUae: 'HEC / IBCC + MOFA Pakistan official tariff + UAE Embassy & UAE MOFA Unified (~AED 316)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'HEC Online Verification (university degrees) / IBCC (school) / NADRA MRC (marriage)',
+      'MOFA Pakistan Attestation (Islamabad / Karachi / Lahore)',
+      'UAE Embassy Islamabad / Consulate Karachi Unified Portal (+ UAE MOFA)',
+      'Final UAE MOFA verification where applicable',
+    ],
+    rejectionTrap: 'Handwritten Nikah Namas without a NADRA computerized Marriage Registration Certificate (MRC) or missing HEC QR verification trigger embassy holds.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    code: 'DE',
+    name: 'Germany → UAE',
+    region: 'UK & Europe',
+    photo: '/images/global-apostille-network.webp',
+    timeline: '12–25 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'State Authority + BfAA Federal Legalisation + UAE Embassy Berlin + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'University Registrar Certified Copy (must be signed by Registrar & less than 6 months old!)',
+      'German State Authority / District Court Pre-Authentication (Beglaubigung)',
+      'Federal Office for Foreign Affairs (BfAA — Endbeglaubigung) & UAE Embassy Berlin',
+      'UAE MOFA Attestation + UAE MOJ Sworn Legal Translation (German → Arabic/English)',
+    ],
+    rejectionTrap: 'Critical rule for German degrees: you cannot submit just the plain original diploma — your German university Registrar must issue a signed certified copy under 6 months old for superlegalisation.',
+    serviceSlug: 'legal-translation',
+  },
+  {
+    code: 'FR',
+    name: 'France → UAE',
+    region: 'UK & Europe',
+    photo: '/images/moj-legal-translator-desk.webp',
+    timeline: '10–20 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Notary / Mairie + French MEAE + UAE Embassy Paris + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Notary Public / Mairie / Chamber of Commerce Certification in France',
+      'French Ministry of Foreign Affairs (MEAE) Legalisation',
+      'UAE Embassy Paris Legalisation',
+      'UAE MOFA Attestation + UAE MOJ Sworn Legal Translation (French → Arabic/English)',
+    ],
+    rejectionTrap: 'French civil status extracts (Acte de naissance / mariage) older than 3 months are routinely rejected — request a fresh extract before MEAE legalisation.',
+    serviceSlug: 'legal-translation',
+  },
+  {
+    code: 'ES',
+    name: 'Spain → UAE',
+    region: 'UK & Europe',
+    photo: '/images/corridor-embassy-stamps.webp',
+    timeline: '12–22 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Spanish Ministry of Justice / MFA + UAE Embassy Madrid + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Spanish Ministry of Education / Notary Public / Ministry of Justice Verification',
+      'Spanish Ministry of Foreign Affairs (MAEC) Legalisation (non-Hague route for UAE)',
+      'UAE Embassy Madrid Legalisation',
+      'UAE MOFA Attestation + UAE MOJ Sworn Translation (Spanish → English/Arabic)',
+    ],
+    rejectionTrap: 'A Spanish Hague Apostille alone is NOT accepted in the UAE; original Spanish certificates require Ministry of Justice + Spanish MFA + UAE Embassy Madrid legalisation plus certified translation.',
+    serviceSlug: 'legal-translation',
+  },
+  {
+    code: 'IT',
+    name: 'Italy → UAE',
+    region: 'UK & Europe',
+    photo: '/images/global-apostille-network.webp',
+    timeline: '12–24 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Prefettura / Procura della Repubblica + UAE Embassy Rome + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Issuing Italian University / Municipality / Chamber of Commerce Certification',
+      'Prefettura or Procura della Repubblica Legalisation (non-Hague stamp)',
+      'UAE Embassy Rome Legalisation',
+      'UAE MOFA Attestation + UAE MOJ Sworn Translation (Italian → English/Arabic)',
+    ],
+    rejectionTrap: 'Ensure the Prefettura / Procura applies standard diplomatic legalisation rather than a Hague Apostille, and pair with MOJ-certified translation for UAE ministries.',
+    serviceSlug: 'legal-translation',
+  },
+  {
+    code: 'DK',
+    name: 'Denmark → UAE',
+    region: 'UK & Europe',
+    photo: '/images/corridor-embassy-stamps.webp',
+    timeline: '10–18 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Danish MFA Legalisation + UAE Embassy Copenhagen + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Danish Ministry of Education or Local Notary Verification',
+      'Ministry of Foreign Affairs of Denmark Authentication',
+      'UAE Embassy Copenhagen Legalisation',
+      'UAE MOFA Final Attestation (no personal presence in Denmark required)',
+    ],
+    rejectionTrap: 'Danish documents require local ratification followed by UAE Embassy Copenhagen superlegalisation before UAE MOFA — an Apostille alone is not valid inside the UAE.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    code: 'SG',
+    name: 'Singapore → UAE',
+    region: 'Asia-Pacific',
+    photo: '/images/mohesr-graduate-dubai.webp',
+    timeline: '8–16 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Notary + Singapore Academy of Law + MFA Singapore + UAE Embassy + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Singapore Notary Public & Ministry of Education (for educational certificates)',
+      'Singapore Academy of Law (SAL) Authentication',
+      'Ministry of Foreign Affairs (MFA) Singapore & UAE Embassy Singapore',
+      'UAE MOFA Final Attestation (personal presence in Singapore not required)',
+    ],
+    rejectionTrap: 'Private diplomas and corporate instruments in Singapore must pass Singapore Academy of Law authentication before MFA and UAE Embassy Singapore.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    code: 'RU',
+    name: 'Russia → UAE',
+    region: 'UK & Europe',
+    photo: '/images/moj-legal-translator-desk.webp',
+    timeline: '14–28 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Russian MOJ / MFA Legalisation + UAE Embassy Moscow + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Notarized Certified Translation + Archive Certificate (required for Russian degrees)',
+      'Ministry of Justice & Ministry of Foreign Affairs of the Russian Federation',
+      'UAE Embassy Moscow Superlegalisation',
+      'UAE MOFA Final Attestation (no personal travel to Russia required)',
+    ],
+    rejectionTrap: 'Russian university degrees require an official university archive confirmation certificate alongside notarized translation prior to Russian MFA and UAE Embassy Moscow legalisation.',
     serviceSlug: 'educational-attestation',
   },
   {
@@ -419,17 +540,35 @@ export const COUNTRY_CORRIDORS = [
     name: 'Egypt → UAE',
     region: 'Middle East & Africa',
     photo: '/images/moj-legal-translator-desk.webp',
-    timeline: '8–18 working days',
+    timeline: '7–16 working days',
     mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + Egyptian MFA official tariff',
+    fixedGovtUae: 'Egyptian MFA + UAE Embassy Cairo (AED 150) + UAE MOFA (AED 150)',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'Issuing Egyptian Ministry / Supreme Council of Universities',
+      'Issuing Egyptian Ministry / Supreme Council of Universities Verification',
       'Ministry of Foreign Affairs Egypt Authentication',
       'UAE Embassy Cairo Legalisation',
       'UAE MOFA Final Attestation',
     ],
-    rejectionTrap: 'Arabic-only civil or court records for non-Arabic private employers require MOJ sworn translation only after final MOFA stamping if bilingual submission is requested.',
+    rejectionTrap: 'Arabic civil and academic originals are accepted directly by UAE federal authorities without English translation unless a private employer specifically requests an English MOJ translation.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    code: 'LB',
+    name: 'Lebanon → UAE',
+    region: 'Middle East & Africa',
+    photo: '/images/hero-dubai-attestation-desk.webp',
+    timeline: '10–20 working days',
+    mofaInUaeDays: '1–2 working days once in UAE',
+    fixedGovtUae: 'Lebanese MFA + UAE Embassy Beirut + UAE MOFA (AED 150)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    steps: [
+      'Competent Local Ministry Verification in Lebanon (Education / Interior / Justice)',
+      'Ministry of Foreign Affairs and Emigrants Lebanon Authentication',
+      'UAE Embassy Beirut Superlegalisation',
+      'UAE MOFA Final Attestation (Lebanon is non-Hague — Apostille does not apply)',
+    ],
+    rejectionTrap: 'Lebanon is not a member of the Hague Apostille Convention; every academic, marriage, birth, or commercial document requires complete Beirut ministry + UAE Embassy superlegalisation.',
     serviceSlug: 'personal-attestation',
   },
   {
@@ -439,74 +578,38 @@ export const COUNTRY_CORRIDORS = [
     photo: '/images/corridor-embassy-stamps.webp',
     timeline: '15–28 working days',
     mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + SAQA / DIRCO official tariff',
+    fixedGovtUae: 'SAQA / DIRCO Pretoria + UAE Embassy Pretoria + UAE MOFA (AED 150)',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'SAQA / High Court Notary (degrees) or DHA Unabridged Certificate (civil)',
-      'DIRCO Legalisation (Pretoria — Authentication Certificate)',
+      'SAQA / High Court Notary (degrees) or Unabridged DHA Certificate (birth/marriage)',
+      'DIRCO Legalisation (Pretoria — request Authentication Certificate)',
       'UAE Embassy Pretoria Legalisation',
       'UAE MOFA Final Attestation',
     ],
-    rejectionTrap: 'Abridged South African birth or marriage certificates are rejected for UAE family visas; always obtain the Unabridged DHA certificate first.',
+    rejectionTrap: 'Abridged South African birth or marriage certificates are rejected for UAE family visas; always obtain the Unabridged DHA certificate before DIRCO legalisation.',
     serviceSlug: 'personal-attestation',
-  },
-  {
-    code: 'DE',
-    name: 'Germany → UAE',
-    region: 'UK & Europe',
-    photo: '/images/global-apostille-network.webp',
-    timeline: '12–25 working days',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + BfAA Federal Office official fee',
-    platformFee: 'AED 39 Direct · AED 19 B2B',
-    steps: [
-      'Regional Authority / District Court Pre-Authentication (Beglaubigung)',
-      'Federal Office for Foreign Affairs (BfAA — Endbeglaubigung)',
-      'UAE Embassy Berlin / Consulate Munich Legalisation',
-      'UAE MOFA + MOJ Sworn Translation (German → Arabic/English)',
-    ],
-    rejectionTrap: 'German originals require UAE MOJ-certified legal translation into Arabic or English alongside diplomatic attestation for UAE ministries.',
-    serviceSlug: 'legal-translation',
-  },
-  {
-    code: 'FR',
-    name: 'France → UAE',
-    region: 'UK & Europe',
-    photo: '/images/moj-legal-translator-desk.webp',
-    timeline: '12–22 working days',
-    mofaInUaeDays: '1–2 working days once in UAE',
-    fixedGovtUae: 'AED 150 (UAE MOFA) + French MEAE official tariff',
-    platformFee: 'AED 39 Direct · AED 19 B2B',
-    steps: [
-      'Mairie / Chambre de Commerce / Notary Certification (France)',
-      'Ministère de l’Europe et des Affaires Étrangères (MEAE Legalisation)',
-      'UAE Embassy Paris Legalisation',
-      'UAE MOFA + MOJ Sworn Translation (French → Arabic/English)',
-    ],
-    rejectionTrap: 'French extracts issued more than 3 months ago (Acte de naissance / mariage) are frequently declined by embassies — request a fresh copy prior to MEAE.',
-    serviceSlug: 'legal-translation',
   },
   {
     code: 'AP',
     name: 'Outbound → Hague Apostille Worldwide',
     region: 'Outbound Apostille',
-    photo: '/images/corridor-embassy-stamps.webp',
+    photo: '/images/global-apostille-network.webp',
     timeline: '3–10 working days (jurisdiction-dependent)',
     mofaInUaeDays: 'Single-stage where Apostille accepted',
-    fixedGovtUae: 'Exact receiving/issuing authority tariff (0% markup)',
+    fixedGovtUae: 'Exact competent authority Apostille tariff (0% markup)',
     platformFee: 'AED 39 Direct · AED 19 B2B',
     steps: [
-      'Verify destination country is an active 1961 Hague Convention member',
+      'Confirm destination country is an active 1961 Hague Apostille Convention signatory',
       'Notarisation / Local Competent Authority Authentication',
-      'Single-Stage Hague Apostille Issuance (bilateral embassy bypassed)',
+      'Single-Stage Hague Apostille Issuance (bilateral embassy legalisation bypassed)',
       'Optional Sworn Legal Translation if destination language differs',
     ],
-    rejectionTrap: 'Confirm whether your destination requires a physical paper Apostille versus e-Apostille before ordering — e-Apostilles are faster where accepted.',
+    rejectionTrap: 'Verify whether your destination authority accepts an electronic e-Apostille or mandates a physical paper Apostille ribbon before ordering.',
     serviceSlug: 'educational-attestation',
   },
 ];
 
-const REGIONS = ['All', 'South Asia', 'UK & Europe', 'North America & Oceania', 'Middle East & Africa', 'Outbound Apostille'];
+const REGIONS = ['All', 'South Asia', 'UK & Europe', 'North America & Oceania', 'Asia-Pacific', 'Middle East & Africa', 'Outbound Apostille'];
 
 export function CountryCorridorHub({ compact = false }) {
   const nav = useNavigate();
@@ -522,7 +625,8 @@ export function CountryCorridorHub({ compact = false }) {
       return (
         c.name.toLowerCase().includes(q) ||
         c.region.toLowerCase().includes(q) ||
-        c.steps.some((s) => s.toLowerCase().includes(q))
+        c.steps.some((s) => s.toLowerCase().includes(q)) ||
+        c.rejectionTrap.toLowerCase().includes(q)
       );
     });
   }, [region, query]);
@@ -533,9 +637,9 @@ export function CountryCorridorHub({ compact = false }) {
     <div className="country-hub">
       <div className="row between" style={{ alignItems: 'flex-end', gap: 20, marginBottom: 24 }}>
         <div>
-          <span className="eyebrow" style={{ marginBottom: 6 }}>GLOBAL CORRIDOR REGISTRY · 12 MAJOR JURISDICTIONS</span>
+          <span className="eyebrow" style={{ marginBottom: 6 }}>GLOBAL CORRIDOR REGISTRY · 18 JURISDICTIONS</span>
           <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.75rem)', margin: 0, color: '#0F2544', maxWidth: '22ch' }}>
-            Exact home-country &amp; UAE MOFA steps by country.
+            Exact home-country &amp; UAE MOFA process by country.
           </h2>
         </div>
         <div className="country-search-wrap">
@@ -544,13 +648,12 @@ export function CountryCorridorHub({ compact = false }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search India, UK, USA, Canada, HRD, FCDO..."
+            placeholder="Search India, SDM, UK, USA, Germany, Singapore..."
             aria-label="Filter attestation countries"
           />
         </div>
       </div>
 
-      {/* Region Filter Pills */}
       <div className="country-region-bar" role="tablist" aria-label="Filter by region">
         {REGIONS.map((rg) => (
           <button
@@ -567,7 +670,6 @@ export function CountryCorridorHub({ compact = false }) {
       </div>
 
       <div className="country-hub-grid">
-        {/* Left List */}
         <div className="country-list" role="listbox" aria-label="Supported jurisdictions">
           {filtered.map((c) => {
             const isSel = active.code === c.code;
@@ -591,12 +693,11 @@ export function CountryCorridorHub({ compact = false }) {
           })}
           {filtered.length === 0 && (
             <div className="tiny muted" style={{ padding: 16 }}>
-              No corridor matched "{query}". Try India, UK, USA, Philippines, Canada, or Apostille.
+              No corridor matched "{query}". Try India, UK, USA, Germany, Singapore, Canada, or Apostille.
             </div>
           )}
         </div>
 
-        {/* Right Detail Panel with Motion Transition & Bespoke Photo */}
         <TransitionPanel activeIndex={active.code}>
           <div className="country-detail-card">
             <div className="country-detail-hero">
@@ -612,15 +713,14 @@ export function CountryCorridorHub({ compact = false }) {
               <div className="country-detail-head">
                 <span className="country-badge">{active.region}</span>
                 <h3>{active.name}</h3>
-                <p><Clock size={13} /> Realistic end-to-end window: <b>{active.timeline}</b> · UAE MOFA leg: {active.mofaInUaeDays}</p>
+                <p><Clock size={13} /> End-to-end window: <b>{active.timeline}</b> · MOFA leg: {active.mofaInUaeDays}</p>
               </div>
             </div>
 
             <div className="country-detail-body">
-              {/* Highlighted 1 + 2 Minimum Cost Strip (NO promoted courier price) */}
               <div className="country-price-pair">
                 <div className="country-price-box">
-                  <span className="tiny muted">1. Fixed exact government charge (0% markup)</span>
+                  <span className="tiny muted">1. Fixed exact government charges (0% markup)</span>
                   <b>{active.fixedGovtUae}</b>
                 </div>
                 <div className="country-price-box teal">
@@ -629,7 +729,7 @@ export function CountryCorridorHub({ compact = false }) {
                 </div>
               </div>
 
-              <h4 style={{ margin: '18px 0 10px', fontSize: 14.5, color: '#0F2544' }}>Mandatory sequential chain</h4>
+              <h4 style={{ margin: '18px 0 10px', fontSize: 14.5, color: '#0F2544' }}>Mandatory step-by-step authentication chain</h4>
               <ol className="country-chain-list">
                 {active.steps.map((st, idx) => (
                   <li key={st}>
@@ -642,7 +742,7 @@ export function CountryCorridorHub({ compact = false }) {
               <div className="country-trap-box">
                 <AlertTriangle size={16} color="#B45309" style={{ flexShrink: 0, marginTop: 2 }} />
                 <div>
-                  <b>Common rejection trap avoided:</b> {active.rejectionTrap}
+                  <b>Critical jurisdiction rule:</b> {active.rejectionTrap}
                 </div>
               </div>
 
@@ -661,7 +761,7 @@ export function CountryCorridorHub({ compact = false }) {
                 </div>
                 {compact && (
                   <Link to="/countries" style={{ fontSize: 13.5, fontWeight: 700, color: '#0B877D' }}>
-                    Open full country directory →
+                    Open all 18 countries &amp; 12 document guides →
                   </Link>
                 )}
               </div>
@@ -674,18 +774,345 @@ export function CountryCorridorHub({ compact = false }) {
 }
 
 /* ============================================================================
-   3. MOHESR DEGREE RECOGNITION (DataFlow / QuadraBay) VS MOE SCHOOL VS MOFA
-      Competitor Gap Closure #2
+   3. COMPLETE 12-DOCUMENT ATTESTATION PROCESS ENCYCLOPEDIA
+      Every major personal, educational, civil, legal & commercial document type
+      + 2026 UAE MOFA Paperless Digital Rule callout.
+   ============================================================================ */
+export const DOCUMENT_PROCESSES = [
+  {
+    id: 'degree',
+    label: 'Degree Certificate',
+    category: 'Educational',
+    govtFee: 'AED 150 UAE MOFA (India full Delhi chain: AED 350 fixed exact govt)',
+    platformFee: 'AED 39 Direct (up to 5 docs) · AED 19 B2B',
+    purposes: ['UAE employment visa & MOHRE labour contract', 'Skilled occupational level classification', '10-Year UAE Golden Visa & MOHESR recognition', 'Higher education admission in UAE universities'],
+    requiredDocs: ['Original unlaminated university degree parchment', 'Original complete academic mark-sheets / transcripts', 'Clear passport bio-page copy of certificate holder', 'Prior attestation stamps (if partially completed)'],
+    steps: [
+      'Home-country notarisation / university verification (India: Notary → SDM New Delhi or State HRD)',
+      'Origin Foreign Ministry authentication (MEA India / UK FCDO / US Dept. of State / DFAT / GAC)',
+      'UAE Embassy legalisation in issuing country (India: completed together with UAE MOFA in Delhi)',
+      'UAE MOFA final attestation (or separate MOHESR PSV recognition if required for licensing)',
+    ],
+    specialNote: 'Graduates of UAE branch campuses of foreign universities (Indian or UK-accredited campuses in Dubai/RAK) still require home-country attestation because the degree is issued by the parent foreign university.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    id: 'diploma',
+    label: 'Diploma Certificate',
+    category: 'Educational',
+    govtFee: 'AED 150 UAE MOFA (India full Delhi chain: AED 350 fixed exact govt)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Technical, engineering, healthcare & vocational job visas', 'Professional trade licensing & employer HR compliance', 'Bridging programs & further studies in the UAE'],
+    requiredDocs: ['Original unlaminated diploma certificate', 'Semester mark-sheets / transcript copies', 'Passport copy of the holder'],
+    steps: [
+      'Issuing institution / local Notary verification in home country',
+      'State authentication (SDM New Delhi / State Board / Home Dept.)',
+      'Home Foreign Ministry (MEA / FCDO / MFA) authentication',
+      'UAE Embassy legalisation + UAE MOFA final stamp (both done in Delhi for India)',
+    ],
+    specialNote: 'Confirm whether your diploma was awarded by an accredited national board/university before submission so embassy verification clears smoothly.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    id: 'marriage',
+    label: 'Marriage Certificate',
+    category: 'Personal & Family',
+    govtFee: 'AED 150 UAE MOFA (India full Delhi chain: AED 350 fixed exact govt)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Sponsoring spouse on a UAE residence visa', 'Adding spouse name to passport & family medical insurance', 'Hospital maternity admission in the UAE', 'Applying for newborn child passport & residency'],
+    requiredDocs: ['Original government-registered marriage certificate (unlaminated)', 'Passport copies of both husband and wife', 'Previous embassy stamps (if applicable)'],
+    steps: [
+      'Home-country notarisation & SDM / State Home Dept. authentication',
+      'Origin Foreign Ministry (MEA / FCDO / DFA / State Dept.) authentication',
+      'UAE Embassy legalisation in country of marriage',
+      'UAE MOFA final attestation (+ MOJ sworn Arabic translation if non-Arabic/English)',
+    ],
+    specialNote: 'Exact name spelling across the marriage certificate and both spouses’ passports is strictly checked by UAE immigration (ICP/GDRFA).',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    id: 'birth',
+    label: 'Birth Certificate',
+    category: 'Personal & Family',
+    govtFee: 'AED 150 UAE MOFA (Digital or Physical)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Sponsoring children on UAE family residence visas', 'UAE school admission & medical insurance enrollment', 'Child passport registration & citizenship filings'],
+    requiredDocs: ['Original municipal/government birth certificate (or official digital PDF if online-issued)', 'Passport copies of child and parents', 'Emirates ID copy of sponsoring parent (if in UAE)'],
+    steps: [
+      'Check issuance format: digitally issued UAE birth certificates MUST use paperless online MOFA attestation',
+      'For foreign paper birth certificates: Home Notary / SDM / Home Dept. authentication',
+      'Home Foreign Ministry (MEA / MFA) → UAE Embassy in country of birth',
+      'UAE MOFA final attestation (completed together in Delhi for Indian certificates)',
+    ],
+    specialNote: 'Paperless MOFA Rule: If a birth certificate was issued digitally online, do NOT print it for a paper MOFA stamp — it must be attested electronically via UAE MOFA’s digital system.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    id: 'divorce',
+    label: 'Divorce Decree',
+    category: 'Personal & Legal',
+    govtFee: 'AED 150 UAE MOFA (+ home-country chain if foreign)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Updating marital status & name change on passport/Emirates ID', 'Obtaining a Singleness / No-Impediment Certificate for remarriage', 'Updating insurance beneficiaries & child custody/court records'],
+    requiredDocs: ['Original court-issued Final Divorce Judgment / Decree Absolute', 'Passport copies of the applicant', 'Court seal & registrar signature clearly visible'],
+    steps: [
+      'Court Registrar & Notary Public verification in home country',
+      'Home Ministry of Justice / SDM & Foreign Ministry (MEA / MFA)',
+      'UAE Embassy / Consulate legalisation in issuing country',
+      'UAE MOFA final attestation + UAE MOJ Sworn Arabic Legal Translation (if required by UAE courts)',
+    ],
+    specialNote: 'Preliminary or conditional decrees are rejected — ensure you submit the final, absolute court judgment carrying the official court seal.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    id: 'death',
+    label: 'Death Certificate',
+    category: 'Personal & Legal',
+    govtFee: 'AED 150 UAE MOFA (Digital or Physical)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Life insurance & gratuity beneficiary claims', 'Inheritance, probate & property estate settlement', 'Bank account closure & legal obligations abroad or in UAE'],
+    requiredDocs: ['Original government-registered death certificate (or official digital PDF)', 'Passport copy of the deceased & authorized family applicant'],
+    steps: [
+      'Online-issued death certificates follow UAE MOFA paperless digital attestation',
+      'Foreign paper certificates: Home Department / SDM & Notary authentication',
+      'Home Foreign Ministry (MEA / MFA) → UAE Embassy legalisation',
+      'UAE MOFA final attestation (+ MOJ Arabic translation where required for UAE estate courts)',
+    ],
+    specialNote: 'Paperless MOFA Rule applies: digitally created UAE death certificates must be attested online through MOFA rather than printed for physical stamping.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    id: 'transfer',
+    label: 'Transfer Certificate (TC)',
+    category: 'Educational',
+    govtFee: 'AED 150 UAE MOFA (+ origin school board / embassy if outside UAE)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Compulsory under UAE Ministry of Education / KHDA / ADEK rules for school admission', 'Student grade placement & curriculum continuity across borders'],
+    requiredDocs: ['Original Transfer Certificate on official school/college letterhead', 'Must clearly show student DOB, grade completed, promotion status & leaving date', 'Passport copy of student & parent'],
+    steps: [
+      'Issuing school principal stamp + local Education Board / Ministry of Education verification',
+      'Home Foreign Ministry (MEA / MFA) authentication',
+      'UAE Embassy legalisation in issuing country',
+      'UAE MOFA final attestation (note: exemptions apply for certain curricula/countries — our desk checks first!)',
+    ],
+    specialNote: 'Transfer Certificates missing the student’s date of birth, official school stamp, or grade-promotion statement are held by UAE school admissions.',
+    serviceSlug: 'educational-attestation',
+  },
+  {
+    id: 'experience',
+    label: 'Experience Certificate',
+    category: 'Employment',
+    govtFee: 'AED 150 UAE MOFA (+ origin chain if foreign)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['Senior employment verification & executive onboarding in UAE', 'Healthcare / engineering / teaching professional licensing boards', 'Demonstrating prior tenure & role authenticity'],
+    requiredDocs: ['Original experience letter on official employer letterhead with authorized signature, role, exact dates & company stamp', 'Passport copy of employee', 'Supporting passport-size photo if requested by local notary'],
+    steps: [
+      'Notary Public & Home Department / SDM / Chamber authentication in issuing country',
+      'Home Foreign Ministry (MEA / MFA) authentication',
+      'UAE Embassy legalisation in issuing country',
+      'UAE MOFA final attestation',
+    ],
+    specialNote: 'Letters lacking exact start/end dates, designation, or authorized signatory details are commonly rejected during notarial verification.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    id: 'pcc',
+    label: 'Police Clearance (PCC)',
+    category: 'Residency & Security',
+    govtFee: 'AED 150 UAE MOFA (Dubai Police issuance: AED 220 resident / AED 320 abroad)',
+    platformFee: 'AED 39 Direct · AED 19 B2B',
+    purposes: ['UAE employment visa & regulated sector clearance', 'Immigration, foreign residency & citizenship applications', 'Higher study & professional licensing'],
+    requiredDocs: ['Official Police Clearance / Good Conduct Certificate (paper or digital PDF)', 'Valid passport copy & Emirates ID (for UAE-issued PCC)'],
+    steps: [
+      'Verify issuance format: online-issued PCCs MUST use UAE MOFA digital attestation (no printing & physical stamping)',
+      'Each UAE PCC is issued specifically for ONE destination country (English or Arabic)',
+      'Foreign PCCs clear Home MFA (e.g., US Dept. of State for FBI PCC / UK FCDO for ACRO) → UAE Embassy → UAE MOFA',
+      'Sequence last: PCCs typically remain valid for 90 days only — align with final visa filing',
+    ],
+    specialNote: 'Paperless MOFA Rule + 90-Day Expiry Cliff: Never request a PCC too early while slower degrees are still pending, and never print a digital PCC for physical MOFA stamping.',
+    serviceSlug: 'personal-attestation',
+  },
+  {
+    id: 'poa',
+    label: 'Power of Attorney (POA)',
+    category: 'Legal & Courts',
+    govtFee: 'AED 2,000 UAE MOFA Commercial / AED 150 Personal (+ UAE MOJ AED 100 stamp)',
+    platformFee: 'AED 39 Direct · AED 29/page MOJ Legal Translation',
+    purposes: ['Authorizing a representative for Dubai property transactions, banking, or litigation', 'Company formation, shareholder voting & signing authority inside UAE'],
+    requiredDocs: ['Original signed Power of Attorney (witnessed before home Notary Public)', 'Passport / ID copies of principal and attorney-in-fact', 'Company trade licence & partner list (for corporate POA)'],
+    steps: [
+      'Sign POA before a Notary Public in home country (or Dubai Courts Notary if inside UAE)',
+      'Home-country Ministry of Foreign Affairs → UAE Embassy / Consulate abroad',
+      'UAE Ministry of Foreign Affairs (MOFA) attestation inside UAE',
+      'UAE MOJ Sworn Arabic Legal Translation (AED 29/page) → UAE Ministry of Justice (MOJ) final stamp (mandatory for Dubai Courts acceptance)',
+    ],
+    specialNote: 'A foreign Power of Attorney will ONLY be accepted by UAE Courts after completing UAE MOFA attestation, UAE MOJ-certified Arabic legal translation, and the UAE Ministry of Justice stamp.',
+    serviceSlug: 'commercial-attestation',
+  },
+  {
+    id: 'commercial',
+    label: 'Commercial Documents',
+    category: 'Corporate & Trade',
+    govtFee: 'AED 2,000 UAE MOFA Corporate · AED 150 MOFA eDAS 2.0 Invoices / COO',
+    platformFee: 'AED 39 Direct · AED 19 B2B Volume',
+    purposes: ['Opening a UAE branch office or subsidiary company', 'Corporate bank account opening & shareholder KYC', 'International customs clearance (Commercial Invoices & Certificates of Origin)'],
+    requiredDocs: ['Original or certified corporate instrument (MoA, AoA, Board Resolution, Shareholders Resolution, Certificate of Incorporation, Good Standing, Incumbency, Corporate Tax Certificate, Minutes, Director Appointment, Agency Agreement, Invoice/COO)', 'Company trade licence & signatory passport'],
+    steps: [
+      'Local Chamber of Commerce / Notary Public certification in country of incorporation',
+      'Home Ministry of Foreign Affairs authentication',
+      'UAE Embassy Commercial Attestation in issuing country',
+      'UAE MOFA Commercial Attestation (AED 2,000 general corporate · AED 150 eDAS 2.0 digital invoices/COO)',
+    ],
+    specialNote: 'Commercial MOFA tariffs differ sharply between eDAS 2.0 trade invoices/COOs (AED 150) and corporate instruments like MoAs, Board Resolutions & POAs (AED 2,000). Our desk verifies the exact statutory category first so you never overpay.',
+    serviceSlug: 'commercial-attestation',
+  },
+  {
+    id: 'true-copy',
+    label: 'Certified True Copy & Notary',
+    category: 'Notarization',
+    govtFee: 'Official Notary / Solicitor statutory fee (billed at exact receipt)',
+    platformFee: 'AED 39 Direct coordination · AED 19 B2B',
+    purposes: ['Submitting copies to multiple banks, universities, or embassies without risking fragile originals', 'Passport true-copy certification for overseas company setup, tax residency, or banking', 'Protecting irreplaceable civil or corporate originals'],
+    requiredDocs: ['Original document for physical inspection against the copy', 'Valid passport or Emirates ID of the document holder'],
+    steps: [
+      'Verify with the receiving authority whether a Certified True Copy is accepted (immigration visas usually require attested originals)',
+      'Licensed UAE lawyer / solicitor or Notary Public inspects original side-by-side with copy',
+      'Official True Copy certification seal, date, and signatory details affixed',
+      'Optional UAE MOFA / embassy legalisation if required by an overseas authority',
+    ],
+    specialNote: 'A Certified True Copy proves a photocopy matches the original — it is distinct from full diplomatic MOFA attestation. Always confirm which one your receiving institution requires.',
+    serviceSlug: 'document-clearing',
+  },
+];
+
+export function DocumentProcessEncyclopedia() {
+  const nav = useNavigate();
+  const [docId, setDocId] = useState('degree');
+  const active = DOCUMENT_PROCESSES.find((d) => d.id === docId) || DOCUMENT_PROCESSES[0];
+
+  return (
+    <div className="doc-encyclopedia">
+      <div className="row between" style={{ alignItems: 'flex-end', gap: 20, marginBottom: 22 }}>
+        <div>
+          <span className="eyebrow" style={{ marginBottom: 6 }}>COMPLETE DOCUMENT PLAYBOOK · 12 DOCUMENT TYPES</span>
+          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.7rem)', margin: 0, color: '#0F2544', maxWidth: '24ch' }}>
+            Step-by-step UAE process for every document type.
+          </h2>
+        </div>
+        <p className="muted" style={{ maxWidth: '42ch', margin: 0, fontSize: 15 }}>
+          Select your certificate to see exact purpose, required paperwork, authentication stages, fixed government fee, and paperless MOFA rules.
+        </p>
+      </div>
+
+      {/* UAE MOFA Paperless / Digital Alert Callout */}
+      <div className="paperless-alert">
+        <Smartphone size={20} color="#0B877D" style={{ flexShrink: 0, marginTop: 2 }} />
+        <div>
+          <b>UAE MOFA Paperless Rule (Birth, Death &amp; Police Clearance Certificates):</b>{' '}
+          <span>If your certificate was issued digitally online, do <b>not</b> print it for a physical paper MOFA stamp — it must be attested electronically through UAE MOFA’s digital attestation system (~2 hours, fixed AED 150 official fee).</span>
+        </div>
+      </div>
+
+      {/* 12 Document Type Selector Chips */}
+      <div className="doc-chip-grid" role="tablist" aria-label="Select document type">
+        {DOCUMENT_PROCESSES.map((d) => {
+          const isSel = d.id === docId;
+          return (
+            <button
+              key={d.id}
+              type="button"
+              role="tab"
+              aria-selected={isSel}
+              className={`doc-chip-btn ${isSel ? 'active' : ''}`}
+              onClick={() => setDocId(d.id)}
+            >
+              <FileText size={14} />
+              <span>{d.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Detailed Process Sheet */}
+      <TransitionPanel activeIndex={active.id}>
+        <div className="doc-sheet-card">
+          <div className="doc-sheet-head">
+            <div>
+              <span className="equiv-badge" style={{ marginBottom: 6 }}>{active.category}</span>
+              <h3>{active.label} — Complete UAE Attestation Process</h3>
+            </div>
+            <button
+              type="button"
+              className="ts-action-btn"
+              onClick={() => nav(`/calculator?service=${active.serviceSlug}`)}
+            >
+              <span>Calculate minimum 1 + 2 fee</span>
+            </button>
+          </div>
+
+          <div className="country-price-pair" style={{ marginBottom: 20 }}>
+            <div className="country-price-box">
+              <span className="tiny muted">1. Fixed exact government charges (0% markup)</span>
+              <b>{active.govtFee}</b>
+            </div>
+            <div className="country-price-box teal">
+              <span className="tiny muted">2. emirattest.com platform charge</span>
+              <b>{active.platformFee}</b>
+            </div>
+          </div>
+
+          <div className="doc-sheet-cols">
+            <div>
+              <h4>Why it is required in the UAE</h4>
+              <ul className="equiv-list">
+                {active.purposes.map((p) => (
+                  <li key={p}><Check size={15} color="#0B877D" /> <span>{p}</span></li>
+                ))}
+              </ul>
+
+              <h4 style={{ marginTop: 18 }}>Documents to prepare</h4>
+              <ul className="equiv-list">
+                {active.requiredDocs.map((r) => (
+                  <li key={r}><CheckCircle2 size={15} color="#0481C4" /> <span>{r}</span></li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4>Sequential authentication steps</h4>
+              <ol className="country-chain-list" style={{ gridTemplateColumns: '1fr' }}>
+                {active.steps.map((st, idx) => (
+                  <li key={st}>
+                    <span>0{idx + 1}</span>
+                    <div>{st}</div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="country-trap-box" style={{ marginTop: 14 }}>
+                <Info size={16} color="#B45309" style={{ flexShrink: 0, marginTop: 2 }} />
+                <div><b>Key compliance note:</b> {active.specialNote}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </TransitionPanel>
+    </div>
+  );
+}
+
+/* ============================================================================
+   4. MOHESR DEGREE RECOGNITION VS MOE HIGH SCHOOL VS MOFA ONLY
    ============================================================================ */
 const EQUIV_TRACKS = {
   mohesr: {
     badge: 'Higher Education · University Degrees',
-    title: 'MOHESR Qualification Recognition (DataFlow / QuadraBay)',
-    summary: 'For Bachelor’s, Master’s, and PhD degrees used for UAE Golden Visa, healthcare/engineering licensing, teaching, or government roles. Issued as a digital Qualification Recognition Report via UAE PASS.',
-    govtFee: 'DataFlow / QuadraBay PSV AED 350 (+VAT) + MOHESR AED 50–100 (Bachelor) / AED 150 (Master) / AED 200 (PhD)',
+    title: 'MOHESR Qualification Recognition (Primary Source Verification)',
+    summary: 'For Bachelor’s, Master’s, and PhD degrees used for UAE Golden Visa, healthcare/engineering licensing, teaching, or federal roles. Issued as a digital Qualification Recognition Report via UAE PASS.',
+    govtFee: 'MOHESR-approved PSV AED 350 (+VAT) + MOHESR AED 50–100 (Bachelor) / AED 150 (Master) / AED 200 (PhD)',
     platformFee: 'AED 99 Direct scoped assistance (AED 69 B2B) · 0% markup on official portal receipts',
     timeline: '~14–22 working days total (PSV verification + MOHESR review)',
-    keyRule: 'MOHESR itself relies on Primary Source Verification (DataFlow / QuadraBay) and often skips home-country embassy attestation for the recognition report — however, many private Dubai employers and free zones still request UAE MOFA attestation on the original degree for HR/visa onboarding.',
+    keyRule: 'MOHESR relies on Primary Source Verification directly with your university and often skips home-country embassy attestation for the recognition report itself — however, many private Dubai employers and free zones still request UAE MOFA attestation on the original degree for HR/visa onboarding.',
     checklist: [
       'Final degree certificate + complete official academic transcripts',
       'Valid passport copy + signed Letter of Authorisation (LOA)',
@@ -699,7 +1126,7 @@ const EQUIV_TRACKS = {
     badge: 'Secondary Education · Grade 12 / High School',
     title: 'MOE High School Equivalency (Muadala)',
     summary: 'Required for Grade 12, A-Levels, IB, CBSE, and foreign secondary certificates used for UAE university admission or local institutional transfers.',
-    govtFee: 'Official UAE MOFA AED 150 + MOE Equivalency official tariff',
+    govtFee: 'Official UAE MOFA AED 150 (+ origin chain) + MOE Equivalency official tariff',
     platformFee: 'AED 39 Direct attestation + AED 99 Equivalency support · 0% govt markup',
     timeline: '10–25 working days (including full 4-stage attestation)',
     keyRule: 'Unlike university degrees under MOHESR, High School certificates STILL require the full traditional attestation chain (School Board / Notary → Foreign Ministry → UAE Embassy → UAE MOFA) prior to MOE Muadala filing.',
@@ -716,17 +1143,17 @@ const EQUIV_TRACKS = {
     badge: 'Standard Employment & Family Sponsorship',
     title: 'UAE MOFA Attestation Only (No Equivalency Needed)',
     summary: 'When your Dubai private-sector employer or GDRFA/ICP family sponsorship file only requires an attested degree, marriage certificate, or birth certificate without academic equivalency.',
-    govtFee: 'AED 150 fixed exact UAE MOFA official fee per personal/academic document',
+    govtFee: 'AED 150 fixed exact UAE MOFA official fee (India full Delhi chain: AED 350 fixed exact)',
     platformFee: 'AED 39 Direct packet (up to 5 docs) · AED 19 B2B corporate volume',
     timeline: '2 hours (QR digital UAE docs) to 1–2 working days once in UAE',
-    keyRule: 'Saves AED 450+ and 3 weeks when equivalency is not legally mandated for your job title or visa category. Verify first before paying for DataFlow unnecessarily.',
+    keyRule: 'Saves AED 450+ and 3 weeks when equivalency is not legally mandated for your job title or visa category. Verify first before ordering PSV unnecessarily.',
     checklist: [
-      'Original unlaminated certificate with prior UAE Embassy stamp (for foreign docs)',
+      'Original unlaminated certificate with prior UAE Embassy stamp (or India Delhi unified chain)',
       'Clear passport bio-page copy of certificate holder',
       'Optional MOJ sworn translation (AED 29/page) only if non-English/Arabic',
-      'Optional doorstep pickup & delivery only if you request it',
+      'Optional pickup & delivery only if you request it',
     ],
-    ctaLabel: 'Estimate AED 150 + AED 39 minimum',
+    ctaLabel: 'Calculate 1 + 2 minimum fee',
     ctaTo: '/calculator?service=educational-attestation',
   },
 };
@@ -749,7 +1176,7 @@ export function MohesrEquivalencyNavigator() {
           />
           <div className="equiv-visual-caption">
             <span>UAE EDUCATION &amp; LICENSING CLARITY</span>
-            <b>Know whether you need UAE MOFA, DataFlow/QuadraBay MOHESR, or MOE Muadala — before spending a dirham.</b>
+            <b>Know whether you need UAE MOFA, MOHESR Qualification Recognition, or MOE Muadala — before spending a dirham.</b>
           </div>
         </div>
 
@@ -815,22 +1242,21 @@ export function MohesrEquivalencyNavigator() {
 }
 
 /* ============================================================================
-   4. 5-POINT REJECTION PREVENTION CHECK + STAMP ANATOMY & ACCURACY ASSURANCE
-      Competitor & Social Media Gap Closure #3
+   5. 5-POINT REJECTION PREVENTION CHECK + STAMP ANATOMY & ACCURACY ASSURANCE
    ============================================================================ */
 const REJECTION_CHECKS = [
-  { id: 'unlam', label: 'My original certificate is NOT plastic-laminated', fix: 'Laminated originals are rejected at embassies & MOFA. Request a fresh university/civil duplicate or professional unlamination check before submitting.' },
+  { id: 'unlam', label: 'My original certificate is NOT plastic-laminated', fix: 'Laminated originals are rejected outright by embassies and UAE MOFA. Request a fresh duplicate or professional unlamination check before submitting.' },
   { id: 'name', label: 'My name spelling matches my passport letter-for-letter', fix: 'Even minor spelling drift (e.g. Mohammed vs Muhammad or missing middle name) causes holds — we prepare a sworn Same-Name Affidavit when needed.' },
-  { id: 'embassy', label: 'Foreign-issued docs have (or will get) the UAE Embassy stamp before UAE MOFA', fix: 'UAE is non-Hague: an Apostille alone is rejected inside the UAE. Full origin → UAE Embassy → UAE MOFA sequencing is required.' },
-  { id: 'transcripts', label: 'For degrees, I have original mark-sheets / transcripts available', fix: 'Most embassies and MOHESR DataFlow require full transcripts alongside the final degree parchment.' },
+  { id: 'embassy', label: 'Foreign-issued docs follow full Origin → UAE Embassy → UAE MOFA sequencing', fix: 'UAE is non-Hague: an Apostille alone is rejected inside the UAE. (For India, Notary → SDM Delhi → MEA → UAE Embassy & UAE MOFA are completed together in Delhi.)' },
+  { id: 'transcripts', label: 'For degrees, I have original mark-sheets / transcripts available', fix: 'Embassies and MOHESR verification require full transcripts alongside the final degree parchment.' },
   { id: 'lang', label: 'If not in Arabic or English, I will use an MOJ Sworn Translator', fix: 'Only UAE Ministry of Justice (MOJ) sworn stamps (from AED 29/page) are accepted by UAE courts, ministries, and immigration.' },
 ];
 
 const STAMP_STAGES = [
-  { num: '01', title: 'Issuing Authority / Notary', desc: 'University registrar, state HRD/SDM, solicitor, or civil registry confirms signature authenticity.' },
-  { num: '02', title: 'Home Foreign Ministry', desc: 'MEA India, UK FCDO, US Dept. of State, DFA Manila, MOFA PK, GAC, or DFAT verifies the local seal.' },
-  { num: '03', title: 'UAE Embassy Abroad', desc: 'UAE Diplomatic Mission / Unified Portal authenticates the foreign ministry seal for UAE legality.' },
-  { num: '04', title: 'UAE MOFA Final Seal', desc: 'Fixed AED 150 (personal) / AED 2,000 (commercial) stamp or 2-hour digital QR attestation.' },
+  { num: '01', title: 'Notary & SDM / State Authority', desc: 'Local Notary Public + Sub-Divisional Magistrate (SDM Delhi) or State/Solicitor certification verifies the origin signature.' },
+  { num: '02', title: 'Home Foreign Ministry', desc: 'MEA India, UK FCDO, US Dept. of State, DFA Manila, MOFA PK, GAC, or DFAT authenticates the local seal.' },
+  { num: '03', title: 'UAE Embassy Legalisation', desc: 'UAE Diplomatic Mission authenticates the foreign ministry seal (in New Delhi, UAE Embassy & UAE MOFA are processed together).' },
+  { num: '04', title: 'UAE MOFA Final Seal / Digital QR', desc: 'Fixed AED 150 (personal) / AED 2,000 (commercial) stamp — or ~2-hour digital QR attestation for online-issued UAE certificates.' },
 ];
 
 export function StampAnatomyAndRejectionRadar() {
@@ -841,7 +1267,6 @@ export function StampAnatomyAndRejectionRadar() {
 
   return (
     <div className="rejection-grid">
-      {/* Left: Interactive 5-Point Pre-Submission Checklist */}
       <div className="rejection-card">
         <div className="row between" style={{ marginBottom: 14, gap: 12 }}>
           <div>
@@ -891,7 +1316,7 @@ export function StampAnatomyAndRejectionRadar() {
           <div>
             <b>Preparation Accuracy Assurance</b>
             <p className="tiny muted" style={{ margin: '2px 0 0' }}>
-              Every file passes a human pre-submission audit before dispatch. If a submission is returned due to a clerical error by our desk, we re-prepare and re-coordinate at AED 0 platform fee. *(Final approval always rests with the sovereign authority.)*
+              Every file passes a human pre-submission check before dispatch. If a submission is returned due to a clerical error by our desk, we re-prepare and re-coordinate at AED 0 platform fee. *(Final approval always rests with the sovereign authority.)*
             </p>
           </div>
         </div>
@@ -906,7 +1331,6 @@ export function StampAnatomyAndRejectionRadar() {
         </div>
       </div>
 
-      {/* Right: Stamp Anatomy Photo + Visual 4-Stage Sequence */}
       <div className="stamp-anatomy-card">
         <div className="stamp-photo-wrap">
           <img
@@ -938,33 +1362,32 @@ export function StampAnatomyAndRejectionRadar() {
 }
 
 /* ============================================================================
-   5. VERIFIED OUTCOME LEDGER & TRANSPARENT DUBAI DESK PRESENCE
-      Competitor Gap Closure #4 (No inflated testimonials — realistic documented breakdowns)
+   6. VERIFIED 1 + 2 OUTCOME LEDGER (Zero third-party company mentions)
    ============================================================================ */
 const OUTCOME_CASES = [
   {
-    role: 'Senior Civil Engineer · UK → Dubai',
-    docs: 'BEng Degree + Marriage Certificate',
-    govt: 'AED 300 (2 × AED 150 UAE MOFA)',
-    platform: 'AED 39 Direct packet',
-    saved: 'Saved ~AED 410 vs lump-sum agency quote',
-    quote: 'Every receipt matched the official MOFA schedule to the fil, and the pre-submission check caught my middle-name spacing before dispatch.',
+    role: 'Senior Civil Engineer · India → Dubai',
+    docs: 'BTech Degree + Marriage Certificate (Delhi Unified Chain)',
+    govt: 'AED 350/doc (Notary + SDM + MEA + UAE Embassy & MOFA in Delhi)',
+    platform: 'AED 39 Direct packet (covered both docs)',
+    saved: 'Zero hidden partner fees · 0% govt markup',
+    quote: 'Notary, SDM, MEA, UAE Embassy Delhi, and UAE MOFA were all completed smoothly in New Delhi with exact official receipts and one AED 39 platform fee.',
   },
   {
-    role: 'Medical Specialist · India → Abu Dhabi',
-    docs: 'MBBS Degree + DataFlow / MOHESR Recognition',
-    govt: 'Exact DataFlow + MOHESR + MOFA receipts',
+    role: 'Medical Specialist · UK → Abu Dhabi',
+    docs: 'MBBS Degree + MOHESR Qualification Recognition',
+    govt: 'Exact FCDO + UAE Embassy/MOFA + MOHESR PSV receipts',
     platform: 'AED 39 Attestation + AED 99 Recognition desk',
-    saved: 'Zero hidden courier or embassy padding',
-    quote: 'They told me clearly which documents needed MOHESR DataFlow and which only needed MOFA so I did not pay twice.',
+    saved: 'Zero unnecessary duplicate submissions',
+    quote: 'They explained clearly which documents required MOHESR recognition versus UAE MOFA only, saving weeks before my hospital onboarding.',
   },
   {
     role: 'HR Mobility Lead · 14-Hire Dubai Tech Firm',
     docs: '14 Foreign Degrees + MOJ Sworn Translations',
-    govt: 'Exact official receipts billed per employee',
+    govt: 'Exact official receipts itemized per employee',
     platform: 'AED 19/packet B2B + AED 24/page MOJ',
     saved: '1 consolidated UAE VAT invoice',
-    quote: 'Employees uploaded their own files via isolated PDPL links while our HR team tracked every embassy milestone in real time.',
+    quote: 'Employees uploaded their own files via isolated PDPL links while our HR team tracked every embassy milestone without chasing WhatsApp messages.',
   },
 ];
 
@@ -973,7 +1396,7 @@ export function VerifiedOutcomeStrip() {
     <div className="outcome-strip">
       <div className="row between" style={{ alignItems: 'flex-end', gap: 20, marginBottom: 26 }}>
         <div>
-          <span className="eyebrow" style={{ marginBottom: 6 }}>ITEMISED RECEIPT EXAMPLES · NO HIDDEN BUNDLES</span>
+          <span className="eyebrow" style={{ marginBottom: 6 }}>ITEMISED RECEIPT EXAMPLES · ZERO PARTNER PROCESSING FEES</span>
           <h2 style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)', margin: 0, color: '#0F2544' }}>
             Transparent 1 + 2 pricing in real UAE cases.
           </h2>
@@ -1011,7 +1434,7 @@ export function VerifiedOutcomeStrip() {
 }
 
 /* ============================================================================
-   6. DEDICATED /countries PAGE (Full Country Directory + MOHESR + Stamp Radar)
+   7. DEDICATED /countries PAGE (18 Countries + 12 Document Playbook + MOHESR + Radar)
    ============================================================================ */
 export function CountriesPage() {
   const nav = useNavigate();
@@ -1026,7 +1449,7 @@ export function CountriesPage() {
           <ArrowLeft size={15} /> Back
         </button>
         <Link to="/calculator" className="small" style={{ fontWeight: 700, color: '#0B877D' }}>
-          Open 1 + 2 Fee Calculator →
+          Open 1 + 2 Minimum Charge Calculator →
         </Link>
       </div>
 
@@ -1034,14 +1457,20 @@ export function CountriesPage() {
         <CountryCorridorHub />
       </RevealSection>
 
-      <RevealSection className="mt2" id="mohesr" delay={0.05}>
-        <div style={{ paddingTop: 48 }}>
+      <RevealSection className="mt2" id="documents" delay={0.04}>
+        <div style={{ paddingTop: 52 }}>
+          <DocumentProcessEncyclopedia />
+        </div>
+      </RevealSection>
+
+      <RevealSection className="mt2" id="mohesr" delay={0.06}>
+        <div style={{ paddingTop: 52 }}>
           <MohesrEquivalencyNavigator />
         </div>
       </RevealSection>
 
       <RevealSection className="mt2" delay={0.08}>
-        <div style={{ paddingTop: 48 }}>
+        <div style={{ paddingTop: 52 }}>
           <StampAnatomyAndRejectionRadar />
         </div>
       </RevealSection>

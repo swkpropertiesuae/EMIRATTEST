@@ -15,8 +15,8 @@ const ROUTE_META = {
     desc: 'Calculate transparent minimum attestation costs separating 1. Fixed exact official MOFA & embassy fees (0% markup) and 2. emirattest.com platform charge (AED 39 direct / AED 19 B2B). Optional pickup only if needed.',
   },
   '/countries': {
-    title: 'Country-by-Country UAE Attestation & MOHESR Equivalency Guides | emirattest.com',
-    desc: 'Exact home-country authorities, realistic timelines, MOHESR DataFlow/QuadraBay degree recognition vs MOE equivalency, and rejection traps for India, UK, USA, Philippines, Pakistan, Canada, Australia & EU.',
+    title: 'Country-by-Country UAE Attestation & Document Process Guides | emirattest.com',
+    desc: 'Exact home-country authorities (India Notary-SDM-MEA-UAE Embassy & MOFA in Delhi, UK, USA, Canada, Australia, Germany, France, EU & more), 12 document playbooks, paperless MOFA rules & MOHESR equivalency.',
   },
   '/requirements': {
     title: 'UAE & Worldwide Document Attestation Requirements Registry | emirattest.com',
