@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { api, money as fmoney } from './api.js';
+import { api, getCachedSync, money as fmoney } from './api.js';
 
 /* ---------------- icons (24px stroke set) ---------------- */
 const P = {
@@ -35,14 +35,23 @@ export function ToastProvider({ children }) {
 
 /* ---------------- data hooks ---------------- */
 export function useApi(path, deps = []) {
-  const [state, setState] = useState({ data: null, error: null, loading: !!path });
+  const initialCached = path ? getCachedSync(path) : null;
+  const [state, setState] = useState({ data: initialCached, error: null, loading: !!path && !initialCached });
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (!path) return undefined;
+    const cached = tick === 0 ? getCachedSync(path) : null;
+    if (cached !== null) {
+      setState({ data: cached, error: null, loading: false });
+      return undefined;
+    }
     let live = true;
-    setState((s) => ({ ...s, loading: true, error: null }));
-    api(path).then((d) => live && setState({ data: d, error: null, loading: false })).catch((e) => live && setState({ data: null, error: e, loading: false }));
-    return () => { live = false; };
+    const ctrl = new AbortController();
+    setState((s) => ({ ...s, loading: !s.data, error: null }));
+    api(path, { signal: ctrl.signal, bypassCache: tick > 0 })
+      .then((d) => live && setState({ data: d, error: null, loading: false }))
+      .catch((e) => { if (live && e?.name !== 'AbortError') setState({ data: null, error: e, loading: false }); });
+    return () => { live = false; ctrl.abort(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, tick, ...deps]);
   return { ...state, reload: () => setTick((t) => t + 1) };

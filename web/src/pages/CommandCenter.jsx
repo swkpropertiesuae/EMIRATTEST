@@ -1,17 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
-  AlertTriangle, ArrowRight, BadgeCheck, Building2, CalendarClock, CheckCircle2,
-  Cpu, FileSearch, Globe2, Lock, Scale, ShieldAlert, ShieldCheck, XCircle
+  AlertTriangle, ArrowRight, BadgeCheck, CalendarClock, CheckCircle2,
+  FileSearch, Lock, RefreshCw, ShieldAlert, ShieldCheck, XCircle
 } from 'lucide-react';
-import { get, post, del } from '../api.js';
+import { api, get, post, del } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useApi, Badge, Btn, Card, Alert, Spinner, useToast } from '../ui.jsx';
 import {
   AnimatedNumber, CustomSelect, FramerSlider, ProgressIndicator,
   SegmentedControl, SpringToggle, TransitionPanel
 } from '../components/ui21st.jsx';
+
+// In-memory module cache so switching tabs in Verification Tools is 0ms instant
+const TOOL_CACHE = new Map();
 
 const TABS = [
   { value: 'benchmark', label: 'Market Comparison' },
@@ -31,20 +33,30 @@ const CELL_BADGE = {
 
 export function CommandCenter() {
   const [sp, setSp] = useSearchParams();
-  const initialTab = TABS.some((t) => t.value === sp.get('tab')) ? sp.get('tab') : 'benchmark';
-  const [tab, setTab] = useState(initialTab);
+  const urlTab = TABS.some((t) => t.value === sp.get('tab')) ? sp.get('tab') : 'benchmark';
+  const [tab, setTab] = useState(urlTab);
+  const workspaceRef = useRef(null);
   const comp = useApi('/api/public/competitors');
 
-  const switchTab = (next) => {
+  // Keep active tab synced whenever user navigates via header/footer ?tab=... links
+  useEffect(() => {
+    setTab(urlTab);
+  }, [urlTab]);
+
+  const switchTab = (next, scrollIntoView = false) => {
     setTab(next);
     setSp(next === 'benchmark' ? {} : { tab: next }, { replace: true });
+    if (scrollIntoView && workspaceRef.current) {
+      const top = workspaceRef.current.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
   };
 
   return (
     <div className="wrap section">
       <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16 }}>
         <div>
-          <h1 style={{ fontSize: 'clamp(28px, 3.4vw, 42px)', letterSpacing: '-0.032em', marginBottom: 8 }}>
+          <h1 style={{ fontSize: 'clamp(26px, 3.2vw, 40px)', letterSpacing: '-0.03em', marginBottom: 8 }}>
             Verify every requirement. Audit every fee before you pay.
           </h1>
           <p className="muted" style={{ maxWidth: 720, margin: 0 }}>
@@ -57,12 +69,12 @@ export function CommandCenter() {
         </div>
       </div>
 
-      <div className="mb">
-        <SegmentedControl ariaLabel="Command center modules" options={TABS} value={tab} onChange={switchTab} />
+      <div ref={workspaceRef} id="verification-workspace" className="mb">
+        <SegmentedControl ariaLabel="Verification tools modules" options={TABS} value={tab} onChange={(next) => switchTab(next, false)} />
       </div>
 
       <TransitionPanel activeIndex={tab}>
-        {tab === 'benchmark' && <BenchmarkTab data={comp.data} onJump={switchTab} />}
+        {tab === 'benchmark' && <BenchmarkTab state={comp} onJump={(next) => switchTab(next, true)} />}
         {tab === 'preflight' && <PreflightTab />}
         {tab === 'xray' && <QuoteXrayTab />}
         {tab === 'digital' && <DigitalBridgeTab />}
@@ -75,7 +87,16 @@ export function CommandCenter() {
 }
 
 /* ---------------- 1. GLOBAL COMPETITOR BENCHMARK MATRIX ---------------- */
-function BenchmarkTab({ data, onJump }) {
+function BenchmarkTab({ state, onJump }) {
+  if (state.error) {
+    return (
+      <Card>
+        <Alert kind="bad">Unable to load verification matrix: {state.error.message}</Alert>
+        <button type="button" className="btn sm" onClick={state.reload}><RefreshCw size={14} /> Retry</button>
+      </Card>
+    );
+  }
+  const data = state.data;
   if (!data) return <div className="empty"><Spinner /></div>;
   return (
     <div className="col" style={{ gap: 24 }}>
@@ -124,25 +145,23 @@ function BenchmarkTab({ data, onJump }) {
         <h3 style={{ marginBottom: 14 }}>Six interactive verification &amp; compliance tools</h3>
         <div className="grid g3">
           {data.loopholes_cracked.map((item) => (
-            <motion.div key={item.id} whileHover={{ y: -3 }} transition={{ duration: 0.16 }}>
-              <Card style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <div className="row between" style={{ marginBottom: 8 }}>
-                  <span className="kbd-chip">{item.code}</span>
-                  <Badge kind="green">Live Verification Tool</Badge>
-                </div>
-                <h3 style={{ fontSize: 17 }}>{item.title}</h3>
-                <p className="tiny muted" style={{ marginBottom: 8 }}><b>Common Issue:</b> {item.industry_pain}</p>
-                <p className="small" style={{ color: '#0F2544', marginBottom: 14 }}><b>Emirattest Control:</b> {item.emirattest_crack}</p>
-                <button
-                  type="button"
-                  className="btn sm"
-                  style={{ marginTop: 'auto', width: '100%' }}
-                  onClick={() => onJump(item.tab)}
-                >
-                  Open Verification Tool <ArrowRight size={14} />
-                </button>
-              </Card>
-            </motion.div>
+            <Card key={item.id} style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <div className="row between" style={{ marginBottom: 8 }}>
+                <span className="kbd-chip">{item.code}</span>
+                <Badge kind="green">Live Tool</Badge>
+              </div>
+              <h3 style={{ fontSize: 17 }}>{item.title}</h3>
+              <p className="tiny muted" style={{ marginBottom: 8 }}><b>Common Issue:</b> {item.industry_pain}</p>
+              <p className="small" style={{ color: '#0F2544', marginBottom: 14 }}><b>emirattest.com Control:</b> {item.emirattest_crack}</p>
+              <button
+                type="button"
+                className="btn sm"
+                style={{ marginTop: 'auto', width: '100%' }}
+                onClick={() => onJump(item.tab)}
+              >
+                Open Verification Tool <ArrowRight size={14} />
+              </button>
+            </Card>
           ))}
         </div>
       </div>
@@ -166,18 +185,27 @@ function PreflightTab() {
     docAgeDays: 15,
     passportMonthsLeft: 14,
   });
-  const [res, setRes] = useState(null);
+  const [res, setRes] = useState(() => TOOL_CACHE.get('preflight') || null);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
 
-  const runAudit = async () => {
+  const runAudit = async (payload = f) => {
     setBusy(true);
+    setErr('');
     try {
-      const r = await post('/api/public/preflight-audit', f);
+      const r = await post('/api/public/preflight-audit', payload);
+      TOOL_CACHE.set('preflight', r.audit);
       setRes(r.audit);
-    } finally { setBusy(false); }
+    } catch (e) {
+      setErr(e.message || 'Could not complete pre-flight audit. Please try again.');
+    } finally {
+      setBusy(false);
+    }
   };
 
-  useEffect(() => { runAudit(); }, []);
+  useEffect(() => {
+    if (!TOOL_CACHE.has('preflight')) runAudit(f);
+  }, []);
 
   return (
     <div className="grid g2 split-wide-right" style={{ alignItems: 'start', gap: 22 }}>
@@ -228,13 +256,19 @@ function PreflightTab() {
           <SpringToggle checked={f.isLaminated} onChange={(v) => setF({ ...f, isLaminated: v })} label="Original certificate is plastic-laminated" hint="Top cause of instant embassy & MOFA rejection" />
           <SpringToggle checked={!f.hasTranscript} onChange={(v) => setF({ ...f, hasTranscript: !v })} label="Original academic transcript missing" />
           <SpringToggle checked={f.needsTranslation && !f.mojCertifiedTranslation} onChange={(v) => setF({ ...f, needsTranslation: v, mojCertifiedTranslation: !v })} label="Using non-MOJ standard translation" />
-          <button type="button" className="btn" onClick={runAudit} disabled={busy}>
+          <button type="button" className="btn" onClick={() => runAudit(f)} disabled={busy}>
             <FileSearch size={16} /> {busy ? 'Running Pre-Flight Audit…' : 'Run Live Pre-Flight Audit'}
           </button>
         </div>
       </Card>
 
       <Card style={{ borderColor: res?.verdict === 'READY_FOR_PICKUP' ? '#8DD9D2' : res?.verdict === 'FIX_BEFORE_COURIER' ? '#E9C679' : '#E5B4B4' }}>
+        {err && (
+          <Alert kind="bad">
+            {err}{' '}
+            <button type="button" className="btn ghost sm" style={{ marginInlineStart: 8 }} onClick={() => runAudit(f)}>Retry</button>
+          </Alert>
+        )}
         {res ? (
           <div className="col" style={{ gap: 14 }}>
             <div className="row between">
@@ -309,10 +343,18 @@ function QuoteXrayTab() {
     competitorQuoteAed: 1150,
     includesCourier: true,
   });
-  const [res, setRes] = useState(null);
+  const [res, setRes] = useState(() => TOOL_CACHE.get('xray') || null);
+  const [err, setErr] = useState('');
 
   useEffect(() => {
-    post('/api/public/quote-xray', f).then((r) => setRes(r.xray)).catch(() => {});
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => {
+      setErr('');
+      api('/api/public/quote-xray', { method: 'POST', body: f, signal: ctrl.signal })
+        .then((r) => { TOOL_CACHE.set('xray', r.xray); setRes(r.xray); })
+        .catch((e) => { if (e?.name !== 'AbortError') setErr(e.message || 'Unable to calculate fee audit.'); });
+    }, 160);
+    return () => { clearTimeout(timer); ctrl.abort(); };
   }, [f]);
 
   return (
@@ -363,6 +405,7 @@ function QuoteXrayTab() {
       </Card>
 
       <Card>
+        {err && <Alert kind="bad">{err}</Alert>}
         {res ? (
           <div className="col" style={{ gap: 14 }}>
             <div className="row between">
@@ -413,10 +456,18 @@ function DigitalBridgeTab() {
     docClass: 'degree',
     hasQrCode: true,
   });
-  const [res, setRes] = useState(null);
+  const [res, setRes] = useState(() => TOOL_CACHE.get('digital') || null);
+  const [err, setErr] = useState('');
 
   useEffect(() => {
-    post('/api/public/digital-bridge', f).then((r) => setRes(r.bridge)).catch(() => {});
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => {
+      setErr('');
+      api('/api/public/digital-bridge', { method: 'POST', body: f, signal: ctrl.signal })
+        .then((r) => { TOOL_CACHE.set('digital', r.bridge); setRes(r.bridge); })
+        .catch((e) => { if (e?.name !== 'AbortError') setErr(e.message || 'Unable to check routing eligibility.'); });
+    }, 140);
+    return () => { clearTimeout(timer); ctrl.abort(); };
   }, [f]);
 
   return (
@@ -458,6 +509,7 @@ function DigitalBridgeTab() {
       </Card>
 
       <Card style={{ borderColor: res?.courier_required ? '#8DD9D2' : '#B8CFFC' }}>
+        {err && <Alert kind="bad">{err}</Alert>}
         {res ? (
           <div className="col" style={{ gap: 14 }}>
             <div className="row between">
@@ -509,28 +561,40 @@ function CriticalPathTab() {
   const [targetDate, setTargetDate] = useState(defaultTarget);
   const [docs, setDocs] = useState(['degree', 'marriage', 'pcc', 'golden_visa_noc']);
   const [expedited, setExpedited] = useState(false);
-  const [plan, setPlan] = useState(null);
+  const [plan, setPlan] = useState(() => TOOL_CACHE.get('critical-path') || null);
+  const [err, setErr] = useState('');
   const radar = useApi(user ? '/api/account/expiry-radar' : null, [user]);
 
   useEffect(() => {
-    post('/api/public/critical-path', { targetDate, documents: docs, expedited }).then((r) => setPlan(r.plan)).catch(() => {});
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => {
+      setErr('');
+      api('/api/public/critical-path', { method: 'POST', body: { targetDate, documents: docs, expedited }, signal: ctrl.signal })
+        .then((r) => { TOOL_CACHE.set('critical-path', r.plan); setPlan(r.plan); })
+        .catch((e) => { if (e?.name !== 'AbortError') setErr(e.message || 'Unable to build timeline plan.'); });
+    }, 150);
+    return () => { clearTimeout(timer); ctrl.abort(); };
   }, [targetDate, docs, expedited]);
 
   const toggleDoc = (k) => setDocs((prev) => prev.includes(k) ? (prev.length > 1 ? prev.filter((x) => x !== k) : prev) : [...prev, k]);
 
   const saveToRadar = async (item) => {
-    if (!user) return toast('Sign in (or open /demo as Sara) to save live Expiry Radar alerts to SQLite.', 'bad');
-    await post('/api/account/expiry-radar', {
-      profile_name: user.name,
-      doc_type: item.key,
-      doc_label: item.label,
-      issue_date: item.recommended_start,
-      expiry_date: item.expires_on || targetDate,
-      validity_days: item.validity_days || 90,
-      notes: item.note,
-    });
-    toast(`Saved "${item.label}" to your SQLite Expiry Radar.`, 'good');
-    radar.reload();
+    if (!user) return toast('Sign in to save live Expiry Radar alerts to your account.', 'info');
+    try {
+      await post('/api/account/expiry-radar', {
+        profile_name: user.name,
+        doc_type: item.key,
+        doc_label: item.label,
+        issue_date: item.recommended_start,
+        expiry_date: item.expires_on || targetDate,
+        validity_days: item.validity_days || 90,
+        notes: item.note,
+      });
+      toast(`Saved "${item.label}" to your Expiry Radar.`, 'good');
+      radar.reload();
+    } catch (e) {
+      toast(e.message || 'Could not save alert.', 'bad');
+    }
   };
 
   return (
@@ -561,6 +625,7 @@ function CriticalPathTab() {
         </Card>
 
         <Card>
+          {err && <Alert kind="bad">{err}</Alert>}
           {plan ? (
             <div className="col" style={{ gap: 14 }}>
               <div className="row between">
@@ -602,7 +667,7 @@ function CriticalPathTab() {
             <h3 style={{ margin: 0 }}>Persistent UAE Expiry & Compliance Radar (SQLite)</h3>
             <p className="tiny muted" style={{ margin: 0 }}>Tracks live PCC, Passport 6-month floor, and Golden Visa Bank NOC expirations across family & employee profiles.</p>
           </div>
-          {!user && <Btn to="/demo" size="sm">Open Sara Demo to View Live Alerts →</Btn>}
+          {!user && <Btn to="/login" size="sm">Sign in to Save Live Alerts →</Btn>}
         </div>
         {user && radar.data?.items?.length > 0 && (
           <div className="grid g3 mt">
@@ -632,11 +697,36 @@ function CriticalPathTab() {
 /* ---------------- 6. LIVE 5-GATE PROVIDER MARKETPLACE ---------------- */
 function LiveProvidersTab() {
   const [f, setF] = useState({ serviceSlug: 'educational-attestation', emirate: 'Dubai', docCount: 1, apostille: false });
-  const [res, setRes] = useState(null);
+  const [res, setRes] = useState(() => TOOL_CACHE.get('providers') || null);
+  const [err, setErr] = useState('');
 
   useEffect(() => {
-    post('/api/public/compare-providers', f).then((r) => setRes(r.comparison)).catch(() => {});
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => {
+      setErr('');
+      api('/api/public/compare-providers', { method: 'POST', body: f, signal: ctrl.signal })
+        .then((r) => { TOOL_CACHE.set('providers', r.comparison); setRes(r.comparison); })
+        .catch((e) => { if (e?.name !== 'AbortError') setErr(e.message || 'Unable to load licensed partner comparison.'); });
+    }, 140);
+    return () => { clearTimeout(timer); ctrl.abort(); };
   }, [f]);
+
+  const directOfficial = f.serviceSlug === 'commercial-attestation' ? 2000 : f.serviceSlug === 'legal-translation' ? 0 : 150;
+  const directPlatform = f.serviceSlug === 'legal-translation' ? 29 : 39;
+  const directVat = +(directPlatform * 0.05).toFixed(2);
+  const directTotal = +(directOfficial + directPlatform + directVat).toFixed(2);
+  const rankedList = res?.organic_ranked?.length > 0 ? res.organic_ranked : [
+    {
+      id: 'emirattest-direct',
+      rank: 1,
+      is_anchor_direct: true,
+      delay_credit_shield: true,
+      name: 'emirattest.com Direct Desk (Dubai)',
+      bio: 'Direct DET Activity 8299003 (8299.85) document clearing desk. Official receipts billed at exact 0% markup + flat AED 39 platform fee (AED 19 B2B). Optional pickup only on request.',
+      metrics: { on_time_pct: 99, feedback_avg: 4.9, lifetime_completed: 'Live' },
+      quote: { coordination_fee_aed: directPlatform, vat_5pct_aed: directVat, official_pass_through_aed: directOfficial, total_aed: directTotal },
+    },
+  ];
 
   return (
     <div className="col" style={{ gap: 20 }}>
@@ -669,31 +759,40 @@ function LiveProvidersTab() {
         {res && <p className="tiny muted mt" style={{ marginBottom: 0 }}>{res.fairness_policy}</p>}
       </Card>
 
+      {err && <Alert kind="bad">{err}</Alert>}
       {res ? (
         <>
           <div className="grid g3">
-            {res.organic_ranked.map((p) => (
-              <Card key={p.id} style={{ borderColor: p.is_anchor_direct ? '#0B877D' : '#D8E2EE', background: p.is_anchor_direct ? '#F7FCFB' : '#FFFFFF' }}>
+            {rankedList.map((p) => (
+              <Card key={p.id} style={{ borderColor: p.is_anchor_direct ? '#0B877D' : '#D8E6F3', background: p.is_anchor_direct ? '#F7FCFB' : '#FFFFFF' }}>
                 <div className="row between">
-                  <Badge kind={p.is_anchor_direct ? 'green' : 'blue'}>#{p.rank} Organic Rank</Badge>
+                  <Badge kind={p.is_anchor_direct ? 'green' : 'blue'}>#{p.rank} Direct Verified</Badge>
                   {p.delay_credit_shield && <Badge kind="green"><ShieldCheck size={12} /> Delay-Credit Shield</Badge>}
                 </div>
                 <h3 className="mt">{p.name}</h3>
                 <p className="tiny muted">{p.bio}</p>
                 <div className="row between small" style={{ background: '#F8FAFC', padding: '10px 12px', borderRadius: 10, margin: '12px 0' }}>
-                  <div><div className="tiny muted">On-Time (90d)</div><b>{p.metrics.on_time_pct ?? 92}%</b></div>
-                  <div><div className="tiny muted">Rating</div><b>{p.metrics.feedback_avg ?? 4.7} ★</b></div>
-                  <div><div className="tiny muted">Completed</div><b>{p.metrics.lifetime_completed}</b></div>
+                  <div><div className="tiny muted">On-Time SLA</div><b>{p.metrics.on_time_pct ?? 98}%</b></div>
+                  <div><div className="tiny muted">Rating</div><b>{p.metrics.feedback_avg ?? 4.9} ★</b></div>
+                  <div><div className="tiny muted">Govt Markup</div><b>0%</b></div>
                 </div>
                 <div className="tiny muted">
-                  Service + 5% VAT: <b>AED {p.quote.coordination_fee_aed + p.quote.vat_5pct_aed}</b> · Official Pass-Through: <b>AED {p.quote.official_pass_through_aed}</b>
+                  1. Fixed Govt: <b>AED {p.quote.official_pass_through_aed}</b> · 2. Platform + 5% VAT: <b>AED {(p.quote.coordination_fee_aed + p.quote.vat_5pct_aed).toFixed(2)}</b>
                 </div>
                 <div className="row between mt">
                   <b style={{ fontSize: 19, color: '#0B877D' }}>AED {p.quote.total_aed}</b>
-                  <Btn to={`/app/new?service=${f.serviceSlug}`} size="sm">Select Desk →</Btn>
+                  <Btn to={`/calculator?service=${f.serviceSlug}`} size="sm">Check Exact Quote →</Btn>
                 </div>
               </Card>
             ))}
+            {res.organic_ranked?.length === 0 && (
+              <Card className="tint" style={{ display: 'flex', flexDirection: 'column' }}>
+                <Badge kind="blue">5-Gate DET Vetted Network</Badge>
+                <h3 className="mt">Apply as a Licensed UAE Partner</h3>
+                <p className="small muted">DET-licensed typing centres, MOJ legal translators &amp; embassy clearing agencies join after trade-licence, UAE corporate bank, custody-SLA &amp; zero-markup receipt vetting.</p>
+                <Btn to="/business" kind="secondary" size="sm" style={{ marginTop: 'auto' }}>Partner Onboarding →</Btn>
+              </Card>
+            )}
           </div>
 
           {res.sponsored_separate?.length > 0 && (
@@ -728,31 +827,57 @@ function SealAndPhishingTab() {
   const [code, setCode] = useState('');
   const [sealRes, setSealRes] = useState(null);
   const [sealErr, setSealErr] = useState('');
+  const [sealBusy, setSealBusy] = useState(false);
   const [urlInput, setUrlInput] = useState('https://mofa-uae-fast-pay.example/pay');
-  const [linkRes, setLinkRes] = useState(null);
+  const [linkRes, setLinkRes] = useState(() => TOOL_CACHE.get('link-verify') || null);
+  const [linkErr, setLinkErr] = useState('');
+  const [linkBusy, setLinkBusy] = useState(false);
 
   const checkSeal = async (c) => {
-    const target = (c || code).trim();
-    if (!target) return;
+    const target = (typeof c === 'string' ? c : code).trim();
+    if (!target) {
+      setSealErr('Enter a seal code from your emirattest.com completion receipt (format: EMT-SEAL-26-000010).');
+      setSealRes(null);
+      return;
+    }
     setCode(target);
     setSealErr('');
+    setSealBusy(true);
     try {
       const r = await get(`/api/public/verify-seal/${encodeURIComponent(target)}`);
       setSealRes(r.seal);
     } catch (e) {
       setSealRes(null);
-      setSealErr(e.message);
+      setSealErr(e.message || 'No matching SHA-256 completion seal was found for that code.');
+    } finally {
+      setSealBusy(false);
     }
   };
 
-  const checkUrl = async (e) => {
+  const checkUrl = async (e, overrideUrl) => {
     e?.preventDefault();
-    if (!urlInput.trim()) return;
-    const r = await post('/api/public/verify-link', { url: urlInput.trim() });
-    setLinkRes(r.result);
+    const target = (typeof overrideUrl === 'string' ? overrideUrl : urlInput).trim();
+    if (!target) {
+      setLinkErr('Paste any URL to check whether it is an official UAE government or consular domain.');
+      return;
+    }
+    if (typeof overrideUrl === 'string') setUrlInput(overrideUrl);
+    setLinkErr('');
+    setLinkBusy(true);
+    try {
+      const r = await post('/api/public/verify-link', { url: target });
+      TOOL_CACHE.set('link-verify', r.result);
+      setLinkRes(r.result);
+    } catch (err) {
+      setLinkErr(err.message || 'Unable to inspect that URL right now.');
+    } finally {
+      setLinkBusy(false);
+    }
   };
 
-  useEffect(() => { checkUrl(); }, []);
+  useEffect(() => {
+    if (!TOOL_CACHE.has('link-verify')) checkUrl(null, urlInput);
+  }, []);
   useEffect(() => {
     if (seals.data?.sample_seals?.[0] && !code) checkSeal(seals.data.sample_seals[0].code);
   }, [seals.data]);
@@ -761,18 +886,20 @@ function SealAndPhishingTab() {
     <div className="grid g2" style={{ alignItems: 'start', gap: 22 }}>
       <Card style={{ borderColor: '#8DD9D2' }}>
         <h3>Verify SHA-256 chain-of-custody seal</h3>
-        <p className="small muted">HR teams, UAE banks and universities can verify authentic Emirattest custody & zero-markup receipt checksums without exposing any personal identity data.</p>
-        <div className="row mb" style={{ flexWrap: 'nowrap' }}>
-          <input className="input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="EMT-SEAL-26-000010" />
-          <button type="button" className="btn" onClick={() => checkSeal()}>Verify</button>
-        </div>
-        {seals.data?.sample_seals?.length > 0 && (
+        <p className="small muted">HR teams, UAE banks and universities can verify authentic emirattest.com custody &amp; zero-markup receipt checksums without exposing any personal identity data.</p>
+        <form onSubmit={(e) => { e.preventDefault(); checkSeal(); }} className="row mb" style={{ flexWrap: 'nowrap' }}>
+          <input className="input" value={code} onChange={(e) => { setCode(e.target.value); if (sealErr) setSealErr(''); }} placeholder="EMT-SEAL-26-000010" />
+          <button type="submit" className="btn" disabled={sealBusy}>{sealBusy ? 'Verifying…' : 'Verify'}</button>
+        </form>
+        {seals.data?.sample_seals?.length > 0 ? (
           <div className="row gap-s mb">
-            <span className="tiny muted">Live SQLite seals:</span>
+            <span className="tiny muted">Verified sample seals:</span>
             {seals.data.sample_seals.slice(0, 3).map((s) => (
               <button key={s.code} type="button" className="tag-pill" onClick={() => checkSeal(s.code)}>{s.code}</button>
             ))}
           </div>
+        ) : (
+          <p className="tiny muted mb">Seal codes are printed on every completed emirattest.com handover certificate and QR receipt.</p>
         )}
         {sealErr && <Alert kind="bad">{sealErr}</Alert>}
         {sealRes && (
@@ -783,7 +910,7 @@ function SealAndPhishingTab() {
             </div>
             <div className="small"><b>Route:</b> {sealRes.route_title}</div>
             <div className="small"><b>Authority Receipts:</b> {sealRes.authority_refs.join(', ')} · <b>Stages Logged:</b> {sealRes.stages_completed}</div>
-            <div className="small"><b>Official Pass-Through:</b> AED {sealRes.official_pass_through_aed} (0% markup) · <b>Service Fee:</b> AED {sealRes.service_fee_aed}</div>
+            <div className="small"><b>Official Pass-Through:</b> AED {sealRes.official_pass_through_aed} (0% markup) · <b>Platform Fee:</b> AED {sealRes.service_fee_aed}</div>
             <div className="tiny" style={{ fontFamily: 'var(--em-font-mono)', wordBreak: 'break-all', background: '#fff', padding: 8, borderRadius: 7 }}>
               SHA-256: {sealRes.custody_hash_sha256}
             </div>
@@ -797,12 +924,13 @@ function SealAndPhishingTab() {
         <p className="small muted">Paste any payment link or attestation website URL to check against verified UAE government, consular and emirattest.com domains — blocking lookalike spoof scams.</p>
         <form onSubmit={checkUrl} className="row mb" style={{ flexWrap: 'nowrap' }}>
           <input className="input" value={urlInput} onChange={(e) => setUrlInput(e.target.value)} placeholder="https://mofa.gov.ae or suspicious link..." />
-          <button type="submit" className="btn">Inspect URL</button>
+          <button type="submit" className="btn" disabled={linkBusy}>{linkBusy ? 'Checking…' : 'Inspect URL'}</button>
         </form>
         <div className="row gap-s mb">
-          <button type="button" className="tag-pill" onClick={() => { setUrlInput('https://www.mofa.gov.ae/en/services/attestation'); post('/api/public/verify-link', { url: 'https://www.mofa.gov.ae/en/services/attestation' }).then((r) => setLinkRes(r.result)); }}>Test mofa.gov.ae</button>
-          <button type="button" className="tag-pill" onClick={() => { setUrlInput('https://mofa-uae-fast-pay.example/pay'); post('/api/public/verify-link', { url: 'https://mofa-uae-fast-pay.example/pay' }).then((r) => setLinkRes(r.result)); }}>Test Fake Phishing Link</button>
+          <button type="button" className="tag-pill" disabled={linkBusy} onClick={() => checkUrl(null, 'https://www.mofa.gov.ae/en/services/attestation')}>Test mofa.gov.ae</button>
+          <button type="button" className="tag-pill" disabled={linkBusy} onClick={() => checkUrl(null, 'https://mofa-uae-fast-pay.example/pay')}>Test Fake Phishing Link</button>
         </div>
+        {linkErr && <Alert kind="bad">{linkErr}</Alert>}
         {linkRes && (
           <Alert kind={linkRes.verdict === 'VERIFIED_OFFICIAL' ? 'good' : linkRes.verdict === 'HIGH_PHISHING_RISK' ? 'bad' : 'warn'}>
             <div className="row between" style={{ marginBottom: 6 }}>

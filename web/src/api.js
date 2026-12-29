@@ -11,18 +11,49 @@ export class ApiError extends Error {
   constructor(status, message, data) { super(message); this.status = status; this.data = data; }
 }
 
-export async function api(path, { method = 'GET', body, raw, headers = {}, signal } = {}) {
+const GET_CACHE = new Map();
+const IN_FLIGHT = new Map();
+const CACHEABLE_PREFIXES = ['/api/public/config', '/api/public/services', '/api/public/categories', '/api/public/competitors', '/api/public/routes', '/api/public/intelligence'];
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+function isCacheableGet(path, method) {
+  return method === 'GET' && CACHEABLE_PREFIXES.some((p) => path.startsWith(p));
+}
+
+export function getCachedSync(path) {
+  const hit = GET_CACHE.get(path);
+  if (hit && Date.now() - hit.ts < CACHE_TTL_MS) return hit.data;
+  return null;
+}
+
+export async function api(path, { method = 'GET', body, raw, headers = {}, signal, bypassCache = false } = {}) {
+  if (!bypassCache && isCacheableGet(path, method)) {
+    const cached = getCachedSync(path);
+    if (cached !== null) return cached;
+    if (IN_FLIGHT.has(path)) return IN_FLIGHT.get(path);
+  }
+
   const h = { 'X-Requested-With': 'emirattest', 'X-Channel': isNative() ? 'app' : 'web', ...headers };
   const tok = getToken();
   if (tok) h.Authorization = `Bearer ${tok}`;
   let payload;
   if (raw !== undefined) { h['Content-Type'] = 'application/octet-stream'; payload = raw; }
   else if (body !== undefined) { h['Content-Type'] = 'application/json'; payload = JSON.stringify(body); }
-  const res = await fetch(`${API_BASE()}${path}`, { method, headers: h, body: payload, credentials: 'include', signal });
-  const ct = res.headers.get('content-type') || '';
-  const data = ct.includes('json') ? await res.json().catch(() => ({})) : await res.text();
-  if (!res.ok && res.status !== 202 && res.status !== 207) throw new ApiError(res.status, data?.error || res.statusText, data);
-  return data;
+
+  const run = (async () => {
+    const res = await fetch(`${API_BASE()}${path}`, { method, headers: h, body: payload, credentials: 'include', signal });
+    const ct = res.headers.get('content-type') || '';
+    const data = ct.includes('json') ? await res.json().catch(() => ({})) : await res.text();
+    if (!res.ok && res.status !== 202 && res.status !== 207) throw new ApiError(res.status, data?.error || res.statusText, data);
+    if (isCacheableGet(path, method)) GET_CACHE.set(path, { ts: Date.now(), data });
+    return data;
+  })();
+
+  if (!bypassCache && isCacheableGet(path, method)) {
+    IN_FLIGHT.set(path, run);
+    run.finally(() => IN_FLIGHT.delete(path));
+  }
+  return run;
 }
 export const get = (p) => api(p);
 export const post = (p, body) => api(p, { method: 'POST', body: body ?? {} });

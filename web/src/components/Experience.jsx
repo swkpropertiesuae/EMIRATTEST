@@ -276,7 +276,7 @@ export function ExperienceHome() {
           <div className="simple-visual-strip">
             {VISUAL_STRIPS.map((v) => (
               <Link key={v.title} to={v.to} className="simple-visual-card">
-                <img src={v.photo} alt={v.title} width="800" height="450" loading="eager" decoding="async" />
+                <img src={v.photo} alt={v.title} width="800" height="450" loading="lazy" decoding="async" />
                 <div className="simple-visual-scrim" />
                 <div className="simple-visual-caption">
                   <b>{v.title}</b>

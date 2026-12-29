@@ -41,7 +41,17 @@ export const useI18n = () => useContext(Ctx);
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(() => { try { return localStorage.getItem('emt_lang') || (navigator.language?.startsWith('ar') ? 'ar' : 'en'); } catch { return 'en'; } });
   const setLang = (l) => { setLangState(l); try { localStorage.setItem('emt_lang', l); } catch { /* ignore */ } };
-  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; }, [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (lang === 'ar' && !document.getElementById('emt-ar-font')) {
+      const link = document.createElement('link');
+      link.id = 'emt-ar-font';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap';
+      document.head.appendChild(link);
+    }
+  }, [lang]);
   const value = useMemo(() => ({ lang, setLang, dir: lang === 'ar' ? 'rtl' : 'ltr', t: (k) => D[lang][k] ?? D.en[k] ?? k, pick: (o, base) => (lang === 'ar' && o?.[`${base}_ar`]) || o?.[`${base}_en`] || o?.[base] }), [lang]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

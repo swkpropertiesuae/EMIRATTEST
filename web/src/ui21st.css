@@ -311,24 +311,40 @@ html, body {
   position: relative;
   border: 0;
   background: transparent;
-  padding: 7px 14px;
-  border-radius: 7px;
-  font-size: 12.5px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: var(--em-font-body);
+  font-size: 13px;
   font-weight: 600;
   color: var(--em-slate);
   cursor: pointer;
   white-space: nowrap;
-  z-index: 1;
-  transition: color .15s;
+  flex-shrink: 0;
+  transition: background .14s ease, color .14s ease, box-shadow .14s ease;
 }
-.seg-btn.active { color: var(--em-navy); }
-.seg-pill {
-  position: absolute;
-  inset: 0;
-  border-radius: 7px;
+.seg-btn:hover:not(.active) {
+  color: var(--em-navy);
+  background: rgba(255, 255, 255, 0.55);
+}
+.seg-btn.active {
+  color: var(--em-navy);
   background: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-  z-index: 0;
+  box-shadow: 0 1px 4px rgba(15, 37, 68, 0.10);
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0.2; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel-fade-in {
+  animation: panelFadeIn 0.14s ease-out both;
+}
+@keyframes dropdownPop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mega-panel, .notif-dropdown-panel {
+  animation: dropdownPop 0.12s ease-out both;
 }
 
 .spring-toggle {
@@ -657,25 +673,21 @@ html, body {
   transform-origin: right center;
 }
 
-/* Unified Corporate Action Button (.ts-action-btn — matches .btn & Android 12px geometry 100%) */
+/* Unified Corporate Action Button (.ts-action-btn — crisp solid hover, zero sticky inverted touch state) */
 .ts-action-btn {
   --ts-fill: #0B877D;
+  --ts-hover: #086961;
   --ts-label: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   position: relative;
-  isolation: isolate;
   min-height: 46px;
   padding: 0;
-  border: 0;
+  border: 1.5px solid transparent;
   border-radius: var(--em-btn-radius, 12px);
   background-color: var(--ts-fill);
-  background-image: radial-gradient(closest-side, var(--ts-label) 100%, transparent 100%);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 0% 0%;
   color: var(--ts-label) !important;
   font-family: var(--em-font-body);
   font-size: 14.5px;
@@ -683,41 +695,45 @@ html, body {
   letter-spacing: -0.005em;
   text-decoration: none !important;
   cursor: pointer;
-  transition: background-size 240ms cubic-bezier(.36, .1, .17, 1), transform .12s, box-shadow .16s;
-}
-.ts-action-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1.5px var(--ts-fill);
-  pointer-events: none;
+  transition: background-color 150ms ease, transform 110ms ease, box-shadow 160ms ease, filter 150ms ease;
 }
 .ts-action-btn > span {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 11px 22px;
-  background-color: var(--ts-label);
-  background-image: radial-gradient(closest-side, var(--ts-fill) 100%, transparent 100%);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: inherit;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: inherit;
 }
 .ts-action-btn:hover {
-  background-size: 150% 150%;
+  background-color: var(--ts-hover);
+  box-shadow: 0 6px 18px rgba(11, 135, 125, 0.24);
+  transform: translateY(-1px);
+}
+.ts-action-btn:active {
+  transform: translateY(0);
+}
+.ts-action-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  transform: none;
 }
 .ts-action-btn.navy {
   --ts-fill: #0F2544;
+  --ts-hover: #163664;
   --ts-label: #FFFFFF;
+}
+.ts-action-btn.navy:hover {
+  box-shadow: 0 6px 18px rgba(15, 37, 68, 0.26);
 }
 .ts-action-btn.cobalt {
   --ts-fill: #0481C4;
+  --ts-hover: #0369A1;
   --ts-label: #FFFFFF;
 }
 .ts-action-btn.on-dark {
   --ts-fill: #2DD4BF;
+  --ts-hover: #14B8A6;
   --ts-label: #0B1E3D;
 }
 .ts-outline-btn {

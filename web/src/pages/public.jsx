@@ -1,5 +1,5 @@
 import { ExperienceHome, PageIntroduction } from '../components/Experience.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -14,7 +14,9 @@ import { CommandPalette, ShortcutKey } from '../components/ui21st.jsx';
 import { CommercialAnnouncementBar, PdplCookieBanner, PublicNotificationBell } from '../components/CommercialChrome.jsx';
 import { ScrollProgressBar } from '../components/CompetitorPlus.jsx';
 import { StoreDownloadBadges } from '../components/AppStoreBadges.jsx';
-import { LegalSuite } from './LegalSuite.jsx';
+import { prefetchForRoute } from '../prefetch.js';
+
+const LegalSuite = lazy(() => import('./LegalSuite.jsx').then((m) => ({ default: m.LegalSuite })));
 
 const MEGA_MENUS = {
   attestation: {
@@ -67,7 +69,7 @@ export function PublicLayout() {
     setOpen(false);
     setOpenMega(null);
     window.scrollTo(0, 0);
-  }, [loc.pathname]);
+  }, [loc.pathname, loc.search]);
 
   useEffect(() => {
     const onDoc = (e) => {
@@ -109,47 +111,47 @@ export function PublicLayout() {
                     type="button"
                     className="topbar-dropdown-trigger"
                     aria-expanded={isOpen}
+                    onMouseEnter={() => menu.items.forEach((it) => it.to && prefetchForRoute(it.to))}
+                    onFocus={() => menu.items.forEach((it) => it.to && prefetchForRoute(it.to))}
                     onClick={() => setOpenMega(isOpen ? null : key)}
                   >
                     {menu.label}
                     <ChevronDown size={14} style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform .18s' }} />
                   </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        className="mega-panel"
-                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.16 }}
-                      >
-                        <div className="mega-grid">
-                          {menu.items.map((item) => {
-                            const ItemIcon = item.icon;
-                            const inner = (
-                              <>
-                                <div className="mega-item-icon"><ItemIcon size={17} /></div>
-                                <div><b>{item.title}</b><span>{item.desc}</span></div>
-                              </>
-                            );
-                            return item.href ? (
-                              <a key={item.title} href={item.href} target="_blank" rel="noreferrer" className="mega-item" onClick={() => setOpenMega(null)}>
-                                {inner}
-                              </a>
-                            ) : (
-                              <Link key={item.title} to={item.to} className="mega-item" onClick={() => setOpenMega(null)}>
-                                {inner}
-                              </Link>
-                            );
-                          })}
-                        </div>
-                        <div className="mega-footer">
-                          <span>{menu.footer}</span>
-                          <Link to="/services" onClick={() => setOpenMega(null)} style={{ fontWeight: 700 }}>Full service directory →</Link>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && (
+                    <div className="mega-panel" role="menu">
+                      <div className="mega-grid">
+                        {menu.items.map((item) => {
+                          const ItemIcon = item.icon;
+                          const inner = (
+                            <>
+                              <div className="mega-item-icon"><ItemIcon size={17} /></div>
+                              <div><b>{item.title}</b><span>{item.desc}</span></div>
+                            </>
+                          );
+                          return item.href ? (
+                            <a key={item.title} href={item.href} target="_blank" rel="noreferrer" className="mega-item" onClick={() => { setOpenMega(null); setOpen(false); }}>
+                              {inner}
+                            </a>
+                          ) : (
+                            <Link
+                              key={item.title}
+                              to={item.to}
+                              className="mega-item"
+                              onMouseEnter={() => prefetchForRoute(item.to)}
+                              onClick={() => { setOpenMega(null); setOpen(false); }}
+                            >
+                              {inner}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                      <div className="mega-footer">
+                        <span>{menu.footer}</span>
+                        <Link to="/services" onClick={() => { setOpenMega(null); setOpen(false); }} style={{ fontWeight: 700 }}>Full service directory →</Link>
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -189,8 +191,8 @@ export function PublicLayout() {
               </>
             ) : (
               <>
-                <Link to="/login" state={{ returnTo: loc.pathname + loc.search }} className="btn secondary sm hide-xs">{t('signin')}</Link>
-                <Link to="/register" state={{ returnTo: loc.pathname + loc.search }} className="btn sm hide-xs">{t('signup')}</Link>
+                <Link to="/login" state={{ returnTo: loc.pathname + loc.search }} onMouseEnter={() => prefetchForRoute('/login')} className="btn secondary sm hide-xs">{t('signin')}</Link>
+                <Link to="/register" state={{ returnTo: loc.pathname + loc.search }} onMouseEnter={() => prefetchForRoute('/register')} className="btn sm hide-xs">{t('signup')}</Link>
               </>
             )}
             <button
@@ -211,7 +213,9 @@ export function PublicLayout() {
 
       <main id="main-content">
         <PageIntroduction path={loc.pathname} />
-        <Outlet />
+        <Suspense fallback={<div style={{ minHeight: '42vh', display: 'grid', placeItems: 'center', padding: 32 }}><Spinner /></div>}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <Footer />

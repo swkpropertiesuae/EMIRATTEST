@@ -1,6 +1,6 @@
 // Minimal service worker: caches the app shell and static assets so the installed app and the field-agent tool open offline.
 // API calls are never cached (case data must be live); the agent app queues events locally and syncs them later.
-const CACHE = 'emirattest-shell-v20';
+const CACHE = 'emirattest-shell-v21';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/brand/logo-light.webp', '/brand/logo-dark.webp', '/favicon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -11,9 +11,19 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put('/index.html', copy)); return r; }).catch(() => caches.match('/index.html')));
     return;
   }
-  // Network-first for images/brand so visual updates reflect immediately, with offline cache fallback
-  if (url.pathname.startsWith('/images/') || url.pathname.startsWith('/brand/')) {
-    e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return r; }).catch(() => caches.match(e.request)));
+  // Cache-first for content-hashed immutable Vite bundles (/assets/*)
+  if (url.pathname.startsWith('/assets/')) {
+    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return r; })));
+    return;
+  }
+  // Stale-while-revalidate for brand/images/icons so renders are 0ms instant while staying fresh
+  if (url.pathname.startsWith('/images/') || url.pathname.startsWith('/brand/') || url.pathname.startsWith('/icons/')) {
+    e.respondWith(
+      caches.match(e.request).then((hit) => {
+        const net = fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return r; }).catch(() => hit);
+        return hit || net;
+      })
+    );
     return;
   }
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return r; })));

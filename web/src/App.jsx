@@ -5,11 +5,11 @@ import { AuthProvider, Protected, useAuth, homeFor } from './auth.jsx';
 import { I18nProvider, useI18n } from './i18n.jsx';
 import { Spinner, ToastProvider } from './ui.jsx';
 import { PublicLayout, Home, Services, ServiceDetail, Calculator, Requirements, Business, TrackPublic, Trust, Legal } from './pages/public.jsx';
-import { CountriesPage } from './components/CompetitorPlus.jsx';
-import { AndroidApkDownloadPage } from './components/AppStoreBadges.jsx';
 import { SeoHead } from './components/SeoHead.jsx';
 
 // Route-level code splitting for fast mobile & desktop First Contentful Paint
+const CountriesPage = lazy(() => import('./components/CompetitorPlus.jsx').then((m) => ({ default: m.CountriesPage })));
+const AndroidApkDownloadPage = lazy(() => import('./components/AppStoreBadges.jsx').then((m) => ({ default: m.AndroidApkDownloadPage })));
 const CommandCenter = lazy(() => import('./pages/CommandCenter.jsx').then((m) => ({ default: m.CommandCenter })));
 const MobileApp = lazy(() => import('./pages/MobileApp.jsx').then((m) => ({ default: m.MobileApp })));
 const EmirattestOS = lazy(() => import('./pages/EmirattestOS.jsx').then((m) => ({ default: m.EmirattestOS })));

@@ -157,65 +157,57 @@ export function PublicNotificationBell({ open: controlledOpen, onToggle }) {
         )}
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="notif-dropdown-panel"
-            initial={{ opacity: 0, y: 8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.98 }}
-            transition={{ duration: 0.14 }}
-          >
-            <div className="row between" style={{ padding: '12px 14px', borderBottom: '1px solid var(--em-border)', background: '#F8FAFC' }}>
-              <b style={{ fontSize: 13 }}>UAE Regulatory &amp; Service Alerts</b>
-              {unread > 0 ? (
-                <button type="button" className="tiny" style={{ border: 0, background: 'transparent', color: '#0B877D', fontWeight: 700, cursor: 'pointer' }} onClick={markAllRead}>
-                  Mark all read
-                </button>
-              ) : (
-                <span className="tiny muted">Up to date</span>
-              )}
-            </div>
-            <div style={{ maxHeight: 340, overflowY: 'auto' }}>
-              {REGULATORY_NOTIFICATIONS.map((n) => {
-                const isUnread = !readIds.includes(n.id);
-                return (
-                  <Link
-                    key={n.id}
-                    to={n.to}
-                    onClick={() => {
-                      if (isUnread) {
-                        const next = [...readIds, n.id];
-                        setReadIds(next);
-                        try { localStorage.setItem('emt_notif_read', JSON.stringify(next)); } catch { /* ignore */ }
-                      }
-                      setOpen(false);
-                    }}
-                    style={{
-                      display: 'block',
-                      padding: '12px 14px',
-                      borderBottom: '1px solid #F1F5F9',
-                      textDecoration: 'none',
-                      color: 'inherit',
-                      background: isUnread ? '#F0FDFA' : '#FFFFFF',
-                    }}
-                  >
-                    <div className="row between" style={{ marginBottom: 3 }}>
-                      <b style={{ fontSize: 12.5, color: '#0F2544' }}>{n.title}</b>
-                      <span className="badge green" style={{ fontSize: 10 }}>{n.tag}</span>
-                    </div>
-                    <p className="tiny muted" style={{ margin: 0, lineHeight: 1.5 }}>{n.body}</p>
-                  </Link>
-                );
-              })}
-            </div>
-            <div className="row between" style={{ padding: '9px 14px', background: '#F8FAFC', fontSize: 11.5 }}>
-              <Link to="/requirements" onClick={() => setOpen(false)} style={{ fontWeight: 700 }}>Route Registry →</Link>
-              <Link to="/legal/disclaimer" onClick={() => setOpen(false)} className="muted">Compliance Notice</Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div className="notif-dropdown-panel">
+          <div className="row between" style={{ padding: '12px 14px', borderBottom: '1px solid var(--em-border)', background: '#F8FAFC' }}>
+            <b style={{ fontSize: 13 }}>UAE Regulatory &amp; Service Alerts</b>
+            {unread > 0 ? (
+              <button type="button" className="tiny" style={{ border: 0, background: 'transparent', color: '#0B877D', fontWeight: 700, cursor: 'pointer' }} onClick={markAllRead}>
+                Mark all read
+              </button>
+            ) : (
+              <span className="tiny muted">Up to date</span>
+            )}
+          </div>
+          <div style={{ maxHeight: 340, overflowY: 'auto' }}>
+            {REGULATORY_NOTIFICATIONS.map((n) => {
+              const isUnread = !readIds.includes(n.id);
+              return (
+                <Link
+                  key={n.id}
+                  to={n.to}
+                  onClick={() => {
+                    if (isUnread) {
+                      const next = [...readIds, n.id];
+                      setReadIds(next);
+                      try { localStorage.setItem('emt_notif_read', JSON.stringify(next)); } catch { /* ignore */ }
+                    }
+                    setOpen(false);
+                  }}
+                  style={{
+                    display: 'block',
+                    padding: '12px 14px',
+                    borderBottom: '1px solid #F1F5F9',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    background: isUnread ? '#F0FDFA' : '#FFFFFF',
+                  }}
+                >
+                  <div className="row between" style={{ marginBottom: 3 }}>
+                    <b style={{ fontSize: 12.5, color: '#0F2544' }}>{n.title}</b>
+                    <span className="badge green" style={{ fontSize: 10 }}>{n.tag}</span>
+                  </div>
+                  <p className="tiny muted" style={{ margin: 0, lineHeight: 1.5 }}>{n.body}</p>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="row between" style={{ padding: '9px 14px', background: '#F8FAFC', fontSize: 11.5 }}>
+            <Link to="/requirements" onClick={() => setOpen(false)} style={{ fontWeight: 700 }}>Route Registry →</Link>
+            <Link to="/legal/disclaimer" onClick={() => setOpen(false)} className="muted">Compliance Notice</Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

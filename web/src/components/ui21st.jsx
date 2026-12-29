@@ -46,26 +46,17 @@ export function AnimatedNumber({ value, prefix = '', suffix = '', decimals = 0 }
   return <span style={{ fontVariantNumeric: 'tabular-nums' }}>{prefix}{formatted}{suffix}</span>;
 }
 
-/* 3. 21st.dev Transition Panel (@ibelick pattern — mode="wait" prevents ghost overlap) */
+/* 3. Instant Non-Blocking Transition Panel (Zero mode="wait" freeze on rapid clicks) */
 export function TransitionPanel({ activeIndex, children }) {
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={activeIndex}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -4 }}
-        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div key={activeIndex} className="panel-fade-in">
+      {children}
+    </div>
   );
 }
 
-/* 4. 21st.dev Segmented Controls (Spring layoutId Pill) */
+/* 4. Instant Segmented Controls (Zero layoutId spring lock inside scrollable tab strips) */
 export function SegmentedControl({ options, value, onChange, ariaLabel = 'Switch view' }) {
-  const uid = useId();
   return (
     <div className="seg-control" role="tablist" aria-label={ariaLabel}>
       {options.map((opt) => {
@@ -79,14 +70,7 @@ export function SegmentedControl({ options, value, onChange, ariaLabel = 'Switch
             className={`seg-btn ${active ? 'active' : ''}`}
             onClick={() => onChange(opt.value)}
           >
-            {active && (
-              <motion.span
-                layoutId={`seg-${uid}`}
-                className="seg-pill"
-                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-              />
-            )}
-            <span style={{ position: 'relative', zIndex: 1 }}>{opt.label}</span>
+            {opt.label}
           </button>
         );
       })}
