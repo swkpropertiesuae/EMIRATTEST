@@ -12,7 +12,7 @@ export const ANDROID_APK_URL = '/downloads/emirattest-v2.0.0.apk';
 export const ANDROID_APK_FILENAME = 'emirattest-v2.0.0.apk';
 export const ANDROID_APK_VERSION = 'v2.0.0';
 export const ANDROID_APK_SIZE = '1.59 MB';
-export const ANDROID_APK_SHA256 = '85F0FD0DFF35A53C2A1B0F6F68C0F96272EF8D92976C784C8742D89B4CD47A48';
+export const ANDROID_APK_SHA256 = '0DEA536B7C614EAB06AFE73201324AD7FD89136B69D79A0ED62A3968E1C2E7AE';
 
 /* Authentic 4-Color Google Play Vector Icon */
 export function PlayStoreIcon({ size = 24 }) {
@@ -344,19 +344,6 @@ export function AndroidApkDownloadPage() {
 
   return (
     <div className="wrap section" style={{ maxWidth: 960 }}>
-      <div className="row between mb" style={{ alignItems: 'center' }}>
-        <button
-          type="button"
-          className="auth-back-btn"
-          onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))}
-        >
-          <ArrowLeft size={15} /> Back
-        </button>
-        <Link to="/mobile" style={{ fontSize: 13.5, fontWeight: 700, color: '#0481C4' }}>
-          Try Interactive Web Safe Scan →
-        </Link>
-      </div>
-
       <div className="apk-page-shell">
         <div className="apk-modal-ribbon" />
         <div className="apk-page-grid">
@@ -374,7 +361,7 @@ export function AndroidApkDownloadPage() {
             </div>
 
             <p className="muted" style={{ fontSize: 15, lineHeight: 1.6, marginBottom: 20 }}>
-              Built for Day-1 simplicity: tap real flags for 18 countries, check <b>1. Fixed exact government fees + 2. AED 39 platform fee</b>, scan certificates in zero-storage RAM (`0 bytes saved`), and track live UAE MOFA status.
+              Built for Day-1 simplicity: tap real flags for 18 countries, check <b>1. Fixed exact government fees + 2. AED 39 platform fee</b>, scan certificates in zero-storage RAM (0 bytes saved), and track live UAE MOFA status.
             </p>
 
             <div className="apk-specs-row" style={{ marginBottom: 20 }}>

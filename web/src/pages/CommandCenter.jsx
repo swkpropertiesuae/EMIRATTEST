@@ -180,7 +180,7 @@ function PreflightTab() {
   useEffect(() => { runAudit(); }, []);
 
   return (
-    <div className="grid g2" style={{ alignItems: 'start', gridTemplateColumns: '1fr 1.15fr', gap: 22 }}>
+    <div className="grid g2 split-wide-right" style={{ alignItems: 'start', gap: 22 }}>
       <Card>
         <span className="eyebrow" style={{ marginBottom: 6 }}>STAGE 01 · PRE-SUBMISSION REJECTION AUDIT</span>
         <h3>Name Transliteration &amp; Physical Condition Check</h3>
@@ -316,7 +316,7 @@ function QuoteXrayTab() {
   }, [f]);
 
   return (
-    <div className="grid g2" style={{ alignItems: 'start', gridTemplateColumns: '1fr 1.2fr', gap: 22 }}>
+    <div className="grid g2 split-wide-right" style={{ alignItems: 'start', gap: 22 }}>
       <Card>
         <span className="eyebrow" style={{ marginBottom: 6 }}>STAGE 02 · FEE TRANSPARENCY AUDIT</span>
         <h3>Third-Party Quote Breakdown &amp; Margin Checker</h3>
@@ -420,7 +420,7 @@ function DigitalBridgeTab() {
   }, [f]);
 
   return (
-    <div className="grid g2" style={{ alignItems: 'start', gridTemplateColumns: '1fr 1.2fr', gap: 22 }}>
+    <div className="grid g2 split-wide-right" style={{ alignItems: 'start', gap: 22 }}>
       <Card>
         <span className="eyebrow" style={{ marginBottom: 6 }}>STAGE 03 · DIGITAL &amp; APOSTILLE ROUTING</span>
         <h3>Digital vs. Physical Legalisation Eligibility</h3>
@@ -535,7 +535,7 @@ function CriticalPathTab() {
 
   return (
     <div className="col" style={{ gap: 22 }}>
-      <div className="grid g2" style={{ alignItems: 'start', gridTemplateColumns: '1fr 1.35fr', gap: 22 }}>
+      <div className="grid g2 split-wide-right" style={{ alignItems: 'start', gap: 22 }}>
         <Card>
           <span className="eyebrow" style={{ marginBottom: 6 }}>STAGE 04 · VALIDITY WINDOW &amp; TIMELINE PLANNER</span>
           <h3>Critical-Path Multi-Document Sequencer</h3>

@@ -231,26 +231,16 @@ export function ExperienceHome() {
               <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 10 }}>
                 {ar ? 'تصديق الخارجية الإماراتية والسفارات · دبي والإمارات' : 'UAE MOFA & CERTIFICATE ATTESTATION · DUBAI TO WORLDWIDE'}
               </span>
-              <motion.h1
-                className="horizon-title"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              >
+              <h1 className="horizon-title">
                 {ar ? (
                   <>تصديق شهاداتك في الإمارات.<br /><span>ببساطة ووضوح كامل.</span></>
                 ) : (
                   <>UAE MOFA Attestation.<br /><span>Simple. Transparent. Direct.</span></>
                 )}
-              </motion.h1>
+              </h1>
             </div>
 
-            <motion.div
-              className="horizon-narrative"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div className="horizon-narrative">
               <p className="horizon-lead">
                 {ar
                   ? 'ادفع بندين فقط: 1. الرسوم الحكومية الثابتة (0% زيادة) + 2. رسوم منصة إيميراتست 39 درهماً. الاستلام والتوصيل اختياري فقط عند طلبك.'
@@ -264,7 +254,7 @@ export function ExperienceHome() {
                   {ar ? 'احسب الرسوم' : 'Full Fee Calculator'}
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* 3 Crisp Highlights ONLY */}
@@ -528,7 +518,7 @@ export function ExperienceHome() {
                   </p>
                 </div>
               </div>
-              <div className="col" style={{ gap: 10, alignItems: 'flex-end' }}>
+              <div className="col app-banner-actions" style={{ gap: 10 }}>
                 <StoreDownloadBadges variant="dark" compact />
                 <div className="row gap-s">
                   <Link to="/mobile" style={{ fontSize: 12.5, fontWeight: 700, color: '#5EEAD4' }}>

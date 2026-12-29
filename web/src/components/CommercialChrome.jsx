@@ -160,22 +160,11 @@ export function PublicNotificationBell({ open: controlledOpen, onToggle }) {
       <AnimatePresence>
         {open && (
           <motion.div
+            className="notif-dropdown-panel"
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.14 }}
-            style={{
-              position: 'absolute',
-              top: 'calc(100% + 10px)',
-              insetInlineEnd: 0,
-              width: 'min(360px, 92vw)',
-              background: '#FFFFFF',
-              border: '1px solid var(--em-border)',
-              borderRadius: 12,
-              boxShadow: '0 20px 48px rgba(15, 23, 42, 0.16)',
-              zIndex: 140,
-              overflow: 'hidden',
-            }}
           >
             <div className="row between" style={{ padding: '12px 14px', borderBottom: '1px solid var(--em-border)', background: '#F8FAFC' }}>
               <b style={{ fontSize: 13 }}>UAE Regulatory &amp; Service Alerts</b>
@@ -280,20 +269,28 @@ export function PdplCookieBanner() {
             boxShadow: '0 20px 50px rgba(15, 23, 42, 0.28)',
           }}
         >
-          <div className="row between" style={{ marginBottom: 6 }}>
-            <div className="row gap-s">
-              <Cookie size={15} color="#5EEAD4" />
-              <b style={{ fontSize: 13, color: '#FFFFFF' }}>Privacy &amp; Cookie Consent (UAE PDPL 45/2021)</b>
+          <div className="row between" style={{ marginBottom: 4, flexWrap: 'nowrap' }}>
+            <div className="row gap-s" style={{ flexWrap: 'nowrap' }}>
+              <Cookie size={14} color="#5EEAD4" style={{ flexShrink: 0 }} />
+              <b style={{ fontSize: 12.5, color: '#FFFFFF' }}>Privacy &amp; Cookies (UAE PDPL)</b>
             </div>
+            <button
+              type="button"
+              onClick={essentialOnly}
+              aria-label="Use essential cookies only and close"
+              style={{ background: 'transparent', border: 0, color: '#94A3B8', cursor: 'pointer', padding: 2, display: 'inline-flex' }}
+            >
+              <X size={15} />
+            </button>
           </div>
-          <p className="tiny" style={{ color: '#CBD5E1', margin: '0 0 12px', lineHeight: 1.55 }}>
-            Essential session cookies keep emirattest.com secure. Optional analytics and document expiry alerts remain off unless you opt in. Private document scans store 0 bytes.{' '}
+          <p className="tiny" style={{ color: '#CBD5E1', margin: '0 0 10px', lineHeight: 1.45 }}>
+            Essential cookies keep emirattest.com secure; scans store 0 bytes.{' '}
             <Link to="/legal/privacy" style={{ color: '#5EEAD4', textDecoration: 'underline' }}>Privacy Policy</Link>
           </p>
-          <div className="row gap-s" style={{ justifyContent: 'flex-end' }}>
-            <button type="button" className="btn ghost-dark sm" onClick={() => setModalOpen(true)}>Preferences</button>
-            <button type="button" className="btn ghost-dark sm" onClick={essentialOnly}>Essential Only</button>
-            <button type="button" className="btn sm" onClick={acceptAll}>Accept Recommended</button>
+          <div className="pdpl-cookie-actions">
+            <button type="button" className="btn ghost-dark sm" onClick={() => setModalOpen(true)}>Options</button>
+            <button type="button" className="btn ghost-dark sm" onClick={essentialOnly}>Essential</button>
+            <button type="button" className="btn sm pdpl-accept-btn" onClick={acceptAll}>Accept</button>
           </div>
         </motion.div>
       )}

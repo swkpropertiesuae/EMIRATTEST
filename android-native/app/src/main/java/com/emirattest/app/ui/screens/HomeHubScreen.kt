@@ -412,7 +412,7 @@ private fun SimpleHomeTab(
                                 Text("Fixed exact govt charges", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = InkPrimary)
                                 Text(activeTrack.govtLabel, fontSize = 11.5.sp, color = InkSecondary, lineHeight = 15.sp)
                             }
-                            Text("AED ${activeTrack.govtAed}", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = CeruleanBlue)
+                            Text("AED ${activeTrack.govtAed}", fontWeight = FontWeight.ExtraBold, fontSize = 14.5.sp, color = CeruleanBlue, maxLines = 1, softWrap = false)
                         }
                     }
 
@@ -428,7 +428,7 @@ private fun SimpleHomeTab(
                                     color = InkSecondary
                                 )
                             }
-                            Text("AED $platformAed", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = EmirattestTeal)
+                            Text("AED $platformAed", fontWeight = FontWeight.ExtraBold, fontSize = 14.5.sp, color = EmirattestTeal, maxLines = 1, softWrap = false)
                         }
                     }
 

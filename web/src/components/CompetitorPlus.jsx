@@ -115,18 +115,11 @@ export function ScrollProgressBar() {
   return <motion.div aria-hidden="true" className="scroll-progress-bar" style={{ scaleX }} />;
 }
 
-export function RevealSection({ children, className = '', delay = 0, id }) {
+export function RevealSection({ children, className = '', id }) {
   return (
-    <motion.div
-      id={id}
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div id={id} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -314,11 +307,8 @@ export function HeroMinimumCalculator({ ar = false }) {
   const grandTotal = +(minTotal + optionalCourierTwoWay).toFixed(2);
 
   return (
-    <motion.div
+    <div
       className="hero-min-calc framer-glass-card"
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Minimum charge transparent calculator"
     >
       <div className="hero-min-calc-ribbon" aria-hidden="true" />
@@ -474,7 +464,7 @@ export function HeroMinimumCalculator({ ar = false }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -1735,19 +1725,6 @@ export function CountriesPage() {
 
   return (
     <div className="wrap section">
-      <div className="row between mb" style={{ alignItems: 'center' }}>
-        <button
-          type="button"
-          className="auth-back-btn"
-          onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))}
-        >
-          <ArrowLeft size={15} /> Back
-        </button>
-        <Link to="/calculator" className="small" style={{ fontWeight: 700, color: '#0481C4' }}>
-          Open 1 + 2 Minimum Charge Calculator →
-        </Link>
-      </div>
-
       <RevealSection>
         <CountryCorridorHub externalCode={initialCode} />
       </RevealSection>

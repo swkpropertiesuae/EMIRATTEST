@@ -116,31 +116,31 @@ export function MobileApp() {
 
   return (
     <div className="wrap section">
-      <div className="row between mb" style={{ alignItems: 'flex-end', gap: 18 }}>
+      <div className="mobile-hero-header mb">
         <div>
-          <h1 style={{ fontSize: 'clamp(26px, 3.2vw, 40px)', letterSpacing: '-0.032em', marginBottom: 8 }}>
-            Mobile Safe Vault &amp; UAE Field Cockpit.
-          </h1>
-          <p className="muted" style={{ maxWidth: 700, margin: 0 }}>
-            Built for iOS, Android, and instant mobile web. Scan certificates in volatile <b>AES-256-GCM RAM (0 bytes stored)</b> to compare Emirattest Direct vs. licensed agents, or switch to Staff Mode for sealed pickups and GPS shift check-ins.
+          <h2 style={{ fontSize: 'clamp(20px, 2.5vw, 28px)', letterSpacing: '-0.025em', marginBottom: 6 }}>
+            Scan your certificate privately — 0 bytes saved.
+          </h2>
+          <p className="muted small" style={{ maxWidth: 640, margin: 0 }}>
+            Files are encrypted in volatile <b>AES-256-GCM RAM</b>, checked for exact steps &amp; <b>1. Fixed Govt + 2. AED 39 Platform</b> pricing, and wiped immediately.
           </p>
         </div>
-        <div className="col" style={{ alignItems: 'flex-end', gap: 10 }}>
+        <div className="mobile-hero-controls">
           <SegmentedControl
             ariaLabel="Switch Mobile App Persona"
             value={appMode}
             onChange={switchMode}
             options={[
-              { value: 'client', label: 'Client App (Safe Vault)' },
-              { value: 'staff', label: 'Staff & PRO Runner App' },
+              { value: 'client', label: 'Client Safe Vault' },
+              { value: 'staff', label: 'Staff & Runner' },
             ]}
           />
           <StoreDownloadBadges variant="light" compact />
           <div className="row gap-s">
             <button type="button" className="btn secondary sm" onClick={installPwa}>
-              <Download size={14} /> Add PWA to Home Screen
+              <Download size={14} /> Add PWA
             </button>
-            <Btn to="/whatsapp-demo" size="sm"><MessageCircle size={15} /> WhatsApp Safe Scan ↗</Btn>
+            <Btn to="/whatsapp-demo" size="sm"><MessageCircle size={15} /> WhatsApp Desk ↗</Btn>
           </div>
         </div>
       </div>
@@ -553,7 +553,7 @@ export function MobileApp() {
                   <Badge kind="green">0 Bytes Stored on Disk / DB</Badge>
                 </div>
                 <p className="small mt" style={{ marginBottom: 10 }}>{result.vault_receipt.privacy_guarantee}</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+                <div className="grid g3 wipe-stats-grid">
                   <div className="card flat" style={{ padding: 10 }}>
                     <div className="tiny muted">Certificate Stored</div>
                     <b style={{ color: '#0D7377' }}>FALSE (0 Writes)</b>

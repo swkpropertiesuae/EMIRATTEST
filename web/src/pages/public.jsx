@@ -163,7 +163,7 @@ export function PublicLayout() {
             )}
           </nav>
 
-          <div className="row" style={{ marginInlineStart: 'auto', flexWrap: 'nowrap', gap: 7 }}>
+          <div className="row topbar-actions-row" style={{ marginInlineStart: 'auto', flexWrap: 'nowrap', gap: 6 }}>
             <button type="button" className="cmd-trigger" onClick={() => { setOpenMega(null); setOpen(false); setCmdOpen(true); }} aria-label="Quick search">
               <Search size={14} color="#1B4FD8" />
               <span className="cmd-label">Search</span>
@@ -175,11 +175,12 @@ export function PublicLayout() {
             />
             <button
               type="button"
-              className="btn ghost sm"
+              className="btn ghost sm lang-switch-btn"
               onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
               aria-label="Switch language"
             >
-              {lang === 'en' ? 'العربية' : 'English'}
+              <span className="lang-full">{lang === 'en' ? 'العربية' : 'English'}</span>
+              <span className="lang-short">{lang === 'en' ? 'AR' : 'EN'}</span>
             </button>
             {user ? (
               <>
@@ -210,14 +211,7 @@ export function PublicLayout() {
 
       <main id="main-content">
         <PageIntroduction path={loc.pathname} />
-        <motion.div
-          key={loc.pathname}
-          initial={{ opacity: 0.01, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Outlet />
-        </motion.div>
+        <Outlet />
       </main>
 
       <Footer />
@@ -449,7 +443,7 @@ export function ServiceDetail() {
   return (
     <div className="wrap section">
       <Link to="/services" className="small">← All services</Link>
-      <div className="grid g2 mt" style={{ alignItems: 'start', gridTemplateColumns: '1.4fr 1fr' }}>
+      <div className="grid g2 mt split-wide-left" style={{ alignItems: 'start' }}>
         <div>
           <div className="icon-box"><Icon name={s.icon} /></div>
           <h1>{pick(s, 'name')}</h1>
@@ -562,7 +556,7 @@ export function Calculator() {
         </div>
       </div>
       <Alert kind="warn"><b>{t('estimate').toUpperCase()}.</b> {t('calc_note')}</Alert>
-      <div className="grid g2" style={{ gridTemplateColumns: '1fr 1.25fr', alignItems: 'start' }}>
+      <div className="grid g2 split-wide-right" style={{ alignItems: 'start' }}>
         <Card>
           <Field label={t('service')}><Select value={f.serviceSlug} onChange={(e) => set('serviceSlug', e.target.value)}>{priced?.map((s) => <option key={s.slug} value={s.slug}>{pick(s, 'name')}</option>)}</Select></Field>
           <Field label={t('docs')}><Input type="number" min="1" max="50" value={f.docCount} onChange={(e) => set('docCount', Number(e.target.value))} /></Field>

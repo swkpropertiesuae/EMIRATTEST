@@ -1838,12 +1838,13 @@ html, body {
   gap: 8px;
 }
 .hero-min-summary .ts-outline-btn {
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.10) !important;
 }
 .hero-min-summary .ts-outline-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: #FFFFFF !important;
 }
 .cinema-rail-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -3643,4 +3644,297 @@ html, body {
   .apk-page-grid { padding: 18px; }
   .apk-hash-code { max-width: 210px; }
   .store-badge-btn { width: 100%; justify-content: space-between; }
+}
+
+
+/* ============================================================================
+   100% CONSISTENT MOBILE RESPONSIVE SYSTEM (320px -> 900px ZERO OVERFLOW / ZERO GLITCH)
+   ============================================================================ */
+html, body, #root, main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.row > *, .col > *, .grid > *, .wrap > * { min-width: 0; }
+
+.split-wide-left { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.split-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+
+.lang-short { display: none; }
+.notif-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  width: min(360px, 92vw);
+  background: #FFFFFF;
+  border: 1px solid var(--em-border);
+  border-radius: 12px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
+  z-index: 140;
+  overflow: hidden;
+}
+.pdpl-cookie-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mobile-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.mobile-hero-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 100%;
+}
+.app-banner-actions { align-items: flex-end; }
+
+@media (max-width: 960px) {
+  .grid.g2, .grid.g3, .split-wide-left, .split-wide-right {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .mobile-hero-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mobile-hero-controls {
+    align-items: stretch;
+    width: 100%;
+  }
+  .app-banner-actions {
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Crisp Mobile Topbar — all 5 elements fit comfortably inside 320px-375px */
+  .topbar-corp .inner {
+    min-height: 58px !important;
+    gap: 6px !important;
+    padding-inline: 12px !important;
+  }
+  .topbar-corp .logo {
+    min-width: 0 !important;
+    margin-inline-end: 2px !important;
+  }
+  .topbar-corp .logo img {
+    height: 28px !important;
+    max-width: 112px !important;
+  }
+  .topbar-corp .topbar-nav-row.open {
+    top: 61px !important;
+    max-height: calc(100vh - 61px) !important;
+  }
+  .topbar-corp .topbar-nav-link,
+  .topbar-corp .topbar-dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .topbar-actions-row {
+    gap: 4px !important;
+  }
+  .topbar-corp .cmd-trigger {
+    min-height: 34px;
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .topbar-corp .lang-switch-btn {
+    min-height: 34px !important;
+    padding: 0 9px !important;
+    font-size: 12px !important;
+  }
+  .lang-full { display: none; }
+  .lang-short { display: inline; font-weight: 700; }
+  .topbar-corp .burger {
+    min-height: 34px !important;
+    width: 36px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  /* Native-feeling edge-to-edge card on real smartphones (no double phone bezel!) */
+  .mobile-device-frame {
+    border: 1px solid #CFE3F5 !important;
+    border-radius: 16px !important;
+    min-height: auto !important;
+    max-width: 100% !important;
+    box-shadow: 0 10px 28px rgba(15, 37, 68, 0.08) !important;
+  }
+  .page-introduction {
+    padding: 20px 0 !important;
+  }
+  .page-introduction h2 {
+    font-size: clamp(1.38rem, 6vw, 1.85rem) !important;
+    line-height: 1.15;
+  }
+  .page-introduction p {
+    font-size: 13.5px !important;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding-inline: 14px !important; }
+  .eyebrow, .colorful-eyebrow {
+    font-size: 10.5px !important;
+    letter-spacing: 0.06em !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+    display: block !important;
+  }
+  .horizon-hero { padding: 20px 0 32px !important; }
+  .horizon-title {
+    font-size: clamp(1.72rem, 7.6vw, 2.2rem) !important;
+    line-height: 1.09 !important;
+  }
+  .horizon-lead { font-size: 14.5px !important; line-height: 1.55 !important; }
+  .horizon-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .horizon-actions > * { width: 100%; }
+  .horizon-facts { margin-top: 16px; padding: 12px 0 14px; gap: 10px; }
+  .horizon-facts-items { gap: 8px; width: 100%; }
+  .fact-chip {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2px 6px !important;
+    width: 100% !important;
+    border-radius: 10px !important;
+    padding: 8px 11px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Single-row horizontal snap-scroll for Hero Calculator Track Pills on mobile */
+  .hero-min-calc {
+    margin-top: 16px !important;
+    margin-bottom: 18px !important;
+    padding: 16px 14px !important;
+    border-radius: 15px !important;
+  }
+  .hero-track-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 5px !important;
+    padding: 4px !important;
+  }
+  .hero-track-pills::-webkit-scrollbar { display: none; }
+  .hero-track-pill {
+    flex: 0 0 auto !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+  }
+  .hero-min-row {
+    grid-template-columns: 26px minmax(0, 1fr) !important;
+    padding: 11px 12px !important;
+  }
+  .hero-min-row-val {
+    grid-column: 2 !important;
+    justify-self: start !important;
+    font-size: 16px !important;
+    margin-top: 2px;
+  }
+  .hero-min-summary { padding: 16px !important; }
+  .hero-min-total { font-size: 1.95rem !important; }
+
+  /* Full-width Clean Store Badges & Banners on Mobile */
+  .store-badges-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .store-badge-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: flex-start !important;
+    padding: 10px 12px !important;
+  }
+  .store-badge-copy { flex: 1; min-width: 0; }
+  .store-badge-pill { margin-inline-start: auto; }
+  .app-download-banner { padding: 16px !important; }
+  .footer-store-strip { padding: 16px !important; margin-top: 24px !important; }
+
+  /* Single-column spacious Footer on Phones */
+  .footer { padding: 38px 0 84px !important; }
+  .footer .grid.g4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  /* Notification Dropdown Fixed Cleanly Inside Mobile Screen */
+  .notif-dropdown-panel {
+    position: fixed !important;
+    top: 64px !important;
+    inset-inline: 10px !important;
+    width: auto !important;
+  }
+
+  /* Clean Non-Clipping Compact UAE PDPL Cookie Bar on Mobile */
+  .pdpl-cookie-box {
+    bottom: 10px !important;
+    inset-inline: 10px !important;
+    width: auto !important;
+    padding: 11px 13px !important;
+    border-radius: 14px !important;
+  }
+  .pdpl-cookie-actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .pdpl-cookie-actions .btn {
+    width: 100%;
+    padding: 6px 6px !important;
+    font-size: 12px !important;
+    min-height: 34px !important;
+  }
+  .pdpl-cookie-actions .pdpl-accept-btn {
+    grid-column: auto !important;
+  }
+
+  /* APK Modal Compact Mobile Specs (keeps primary Download button above the fold!) */
+  .apk-modal-card { border-radius: 16px !important; }
+  .apk-modal-head { padding: 14px 16px !important; }
+  .apk-modal-body { padding: 16px !important; }
+  .apk-specs-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .apk-spec-pill { padding: 8px 7px !important; text-align: center; }
+  .apk-spec-pill b { font-size: 11.5px !important; }
+  .apk-primary-dl-btn { padding: 13px 14px !important; gap: 10px !important; }
+  .apk-primary-dl-btn b { font-size: 14px !important; }
+  .ios-notify-form .row { flex-wrap: wrap !important; }
+  .ios-notify-form .ts-action-btn { width: 100%; }
+
+  /* 3-Column Compact Country Flag Grid on Phones (6 clean rows instead of 9 tall rows) */
+  .flag-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .flag-picker-tile {
+    padding: 8px 9px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Buttons & Inputs Prevent Any Horizontal Clipping */
+  .btn { white-space: normal; text-align: center; }
+  .ts-action-btn > span { padding: 11px 18px; }
 }
