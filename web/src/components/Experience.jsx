@@ -349,7 +349,7 @@ export function ExperienceHome() {
                     key={svc.title}
                     to={svc.to}
                     className="simple-service-card"
-                    style={{ borderTop: `3.5px solid ${svc.color}` }}
+                    style={{ borderColor: '#D8E6F3' }}
                   >
                     <div className="row between" style={{ alignItems: 'center', marginBottom: 12 }}>
                       <span className="simple-svc-icon" style={{ background: svc.bg, color: svc.color }}>
@@ -394,7 +394,7 @@ export function ExperienceHome() {
           <div className="flag-picker-grid" role="tablist" aria-label="Select country corridor">
             {COUNTRY_CORRIDORS.map((c) => {
               const isAct = c.code === selectedCode;
-              const shortName = c.name.replace(' → UAE', '').replace('Outbound → Hague Apostille Worldwide', 'Hague Apostille');
+              const shortName = c.name.replace(' → UAE', '').replace('UAE MOFA & Hague Apostille', 'UAE MOFA');
               return (
                 <button
                   key={c.code}
@@ -417,8 +417,8 @@ export function ExperienceHome() {
               <div className="row between" style={{ alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 16 }}>
                 <div className="row gap-s" style={{ alignItems: 'center' }}>
                   <CorridorFlagPair
-                    originCode={activeCountry.code === 'AP' ? 'ae' : activeCountry.code.toLowerCase()}
-                    destCode={activeCountry.code === 'AP' ? 'ap' : 'ae'}
+                    originCode={activeCountry.code.toLowerCase()}
+                    destCode={activeCountry.code === 'AE' ? 'ap' : 'ae'}
                     size="sm"
                   />
                   <div>
@@ -602,7 +602,7 @@ export function ExperienceHome() {
               <span className="eyebrow colorful-eyebrow" style={{ marginBottom: 6 }}>DUBAI DESK · 4-HOUR REPLY</span>
               <h2 style={{ fontSize: 23, color: '#0F2544', marginBottom: 6 }}>Need help with your document?</h2>
               <p className="muted" style={{ fontSize: 14, lineHeight: 1.55, marginBottom: 18 }}>
-                Tell us your country and certificate. Independent private facilitator (DET 8299.85 framework). We never ask for passwords or UAE Pass OTPs.
+                Tell us your country and certificate. Independent private facilitator (DET Activity 8299003 / 8299.85 framework). We never ask for passwords or UAE Pass OTPs.
               </p>
               <form onSubmit={submitCallback} className="col" style={{ gap: 12 }}>
                 <div className="field" style={{ marginBottom: 0 }}>
@@ -641,11 +641,11 @@ export function ExperienceHome() {
 const INTROS = {
   '/services': ['UAE Attestation & Legal Services', '1. Fixed exact government fees (0% markup) + 2. AED 39 platform charge. MOJ translation AED 29/page.'],
   '/calculator': ['Minimum Charge Calculator', '1. Fixed exact government charges + 2. emirattest.com platform fee. Optional pickup only on request.'],
-  '/countries': ['Country & Document Guides (18+ Countries)', 'Exact home-country authorities, UAE MOFA steps, 12 document playbooks, MOHESR equivalency & rejection radar.'],
+  '/countries': ['Country & Document Guides (18 Countries)', 'Exact home-country authorities, UAE MOFA steps, 12 document playbooks, MOHESR equivalency & rejection radar.'],
   '/requirements': ['Document Requirements Registry', 'Verified UAE diplomatic legalisation and worldwide Hague Apostille chains.'],
   '/command-center': ['Verification Tools', 'Rejection pre-check, third-party quote audit, digital MOFA routing & SHA-256 custody seal check.'],
   '/mobile': ['Android App & Zero-Storage Safe Scan', 'Scan certificates in volatile RAM (0 bytes saved) for exact steps and 1 + 2 pricing.'],
-  '/download-android': ['Download emirattest Android App (APK v2.0.0)', 'Direct signed Android APK (1.59 MB) with 18 real country flags, 1 + 2 fee checker & free zero-storage scan.'],
+  '/download-android': ['Download emirattest Android App (APK v2.0.0)', 'Direct signed Android APK (1.82 MB) with 18 real country flags, 1 + 2 fee checker & free zero-storage scan.'],
   '/business': ['Corporate HR & B2B Desk', 'AED 19 B2B platform fee, bulk CSV onboarding, isolated employee links & monthly UAE VAT billing.'],
   '/track': ['Track Your Order', 'Check live embassy, MOFA & handover status using your reference number.'],
   '/trust': ['UAE Trust & PDPL Governance', 'Dubai DET Activity 8299003 (8299.85), CBUAE split-payment compliance & UAE PDPL 45/2021.'],

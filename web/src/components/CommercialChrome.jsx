@@ -143,7 +143,7 @@ export function PublicNotificationBell({ open: controlledOpen, onToggle }) {
               minWidth: 15,
               height: 15,
               borderRadius: 999,
-              background: '#0D7377',
+              background: '#0B877D',
               color: '#fff',
               fontSize: 9.5,
               fontWeight: 700,
@@ -169,7 +169,7 @@ export function PublicNotificationBell({ open: controlledOpen, onToggle }) {
             <div className="row between" style={{ padding: '12px 14px', borderBottom: '1px solid var(--em-border)', background: '#F8FAFC' }}>
               <b style={{ fontSize: 13 }}>UAE Regulatory &amp; Service Alerts</b>
               {unread > 0 ? (
-                <button type="button" className="tiny" style={{ border: 0, background: 'transparent', color: '#0D7377', fontWeight: 700, cursor: 'pointer' }} onClick={markAllRead}>
+                <button type="button" className="tiny" style={{ border: 0, background: 'transparent', color: '#0B877D', fontWeight: 700, cursor: 'pointer' }} onClick={markAllRead}>
                   Mark all read
                 </button>
               ) : (
@@ -201,7 +201,7 @@ export function PublicNotificationBell({ open: controlledOpen, onToggle }) {
                     }}
                   >
                     <div className="row between" style={{ marginBottom: 3 }}>
-                      <b style={{ fontSize: 12.5, color: '#0F172A' }}>{n.title}</b>
+                      <b style={{ fontSize: 12.5, color: '#0F2544' }}>{n.title}</b>
                       <span className="badge green" style={{ fontSize: 10 }}>{n.tag}</span>
                     </div>
                     <p className="tiny muted" style={{ margin: 0, lineHeight: 1.5 }}>{n.body}</p>
@@ -261,7 +261,7 @@ export function PdplCookieBanner() {
             insetInlineStart: 18,
             zIndex: 85,
             width: 'min(490px, calc(100vw - 36px))',
-            background: '#0F172A',
+            background: '#0F2544',
             color: '#F1F5F9',
             border: '1px solid rgba(148, 163, 184, 0.24)',
             borderRadius: 12,
@@ -317,7 +317,7 @@ export function PdplCookieBanner() {
             >
               <div className="row between mb">
                 <div className="row gap-s">
-                  <ShieldCheck size={18} color="#0D7377" />
+                  <ShieldCheck size={18} color="#0B877D" />
                   <b style={{ fontSize: 16 }}>UAE PDPL Consent Preferences</b>
                 </div>
                 <button type="button" className="btn ghost sm" onClick={() => setModalOpen(false)} aria-label="Close"><X size={15} /></button>

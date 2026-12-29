@@ -175,7 +175,7 @@ export function EmirattestOS() {
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {user?.name}
                 </div>
-                <div style={{ fontSize: 10.5, color: '#94A3B8', textTransform: 'uppercase' }}>{user?.role} · DET 8299.85</div>
+                <div style={{ fontSize: 10.5, color: '#94A3B8', textTransform: 'uppercase' }}>{user?.role} · DET 8299003 (8299.85)</div>
               </div>
               <button
                 type="button"
@@ -210,7 +210,7 @@ export function EmirattestOS() {
           </div>
           <div className="row gap-s os-topbar-actions">
             <button type="button" className="btn ghost sm" onClick={doCheckIn} disabled={busy}>
-              <MapPin size={14} color="#0D7377" /> Quick Shift Check-In
+              <MapPin size={14} color="#0B877D" /> Quick Shift Check-In
             </button>
             <button type="button" className="btn ghost sm" onClick={reloadAll}>
               <RefreshCw size={14} /> Refresh
@@ -233,14 +233,14 @@ export function EmirattestOS() {
                   {/* 8 KPI Strip */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))', gap: 14 }}>
                     {[
-                      ['Active Cases', k.active_cases, `${k.total_cases} lifetime in ledger`, '#0D7377'],
+                      ['Active Cases', k.active_cases, `${k.total_cases} lifetime in ledger`, '#0B877D'],
                       ['Originals in Custody', k.originals_in_custody, 'Tamper-evident sealed bags', '#0F4C81'],
-                      ['Active Counter Runs', k.counter_runs_active, 'MOFA · Embassy · Amer · Global', '#0D7377'],
-                      ['Recognised Revenue', `AED ${Number(k.recognised_revenue_aed || 0).toLocaleString()}`, `Deferred AED ${Number(k.deferred_fees_aed || 0).toLocaleString()}`, '#0D7377'],
-                      ['Govt Pass-Through Float', `AED ${Number(k.pass_through_govt_float_aed || 0).toLocaleString()}`, '0% commission held for authorities', '#0F172A'],
-                      ['5% UAE VAT Payable', `AED ${Number(k.vat_payable_aed || 0).toLocaleString()}`, 'Strictly on Emirattest service fees', '#0F172A'],
-                      ['SHA-256 Seals Issued', k.seals_issued, `${k.preflight_audits_logged} pre-submission audits logged`, '#0D7377'],
-                      ['30-Day Expiry / WA Handoffs', `${k.expiry_alerts_30d} / ${k.whatsapp_handoffs}`, `${k.open_dsrs} open UAE PDPL DSRs`, k.rejected_or_recovery > 0 ? '#B91C1C' : '#0D7377'],
+                      ['Active Counter Runs', k.counter_runs_active, 'MOFA · Embassy · Amer · Global', '#0B877D'],
+                      ['Recognised Revenue', `AED ${Number(k.recognised_revenue_aed || 0).toLocaleString()}`, `Deferred AED ${Number(k.deferred_fees_aed || 0).toLocaleString()}`, '#0B877D'],
+                      ['Govt Pass-Through Float', `AED ${Number(k.pass_through_govt_float_aed || 0).toLocaleString()}`, '0% commission held for authorities', '#0F2544'],
+                      ['5% UAE VAT Payable', `AED ${Number(k.vat_payable_aed || 0).toLocaleString()}`, 'Strictly on Emirattest service fees', '#0F2544'],
+                      ['SHA-256 Seals Issued', k.seals_issued, `${k.preflight_audits_logged} pre-submission audits logged`, '#0B877D'],
+                      ['30-Day Expiry / WA Handoffs', `${k.expiry_alerts_30d} / ${k.whatsapp_handoffs}`, `${k.open_dsrs} open UAE PDPL DSRs`, k.rejected_or_recovery > 0 ? '#B91C1C' : '#0B877D'],
                     ].map(([label, val, sub, color]) => (
                       <Card key={label} style={{ padding: 16 }}>
                         <div className="tiny muted" style={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div>
@@ -572,7 +572,7 @@ export function EmirattestOS() {
                       <Card key={em.emirate} style={{ padding: 14 }}>
                         <div className="row between">
                           <b style={{ fontSize: 14 }}>{em.emirate}</b>
-                          <MapPin size={14} color="#0D7377" />
+                          <MapPin size={14} color="#0B877D" />
                         </div>
                         <div className="tiny muted mt">{em.runners} runner(s) · {em.open_tasks} pickup/drop tasks</div>
                         <div className="tiny" style={{ color: '#09565A', fontWeight: 700 }}>{em.counter_runs} active counter run(s)</div>

@@ -39,7 +39,11 @@ import com.emirattest.app.data.CountryCorridor
 import com.emirattest.app.data.EmirattestCatalog
 import com.emirattest.app.data.QuickCalcTrack
 import com.emirattest.app.ui.components.BrandHairline
+import com.emirattest.app.ui.components.EmirattestButton
+import com.emirattest.app.ui.components.EmirattestButtonTone
+import com.emirattest.app.ui.components.EmirattestOutlineButton
 import com.emirattest.app.ui.components.SquircleIconBadge
+import com.emirattest.app.ui.components.emirattestInputColors
 import com.emirattest.app.ui.theme.*
 import com.emirattest.app.viewmodel.AppUiState
 import com.emirattest.app.viewmodel.EmirattestViewModel
@@ -497,6 +501,7 @@ private fun SimpleHomeTab(
                                     Text(
                                         String.format(Locale.US, "AED %,.2f", grandTotal),
                                         color = Color.White,
+                                        fontFamily = BricolageGrotesqueFamily,
                                         fontSize = 26.sp,
                                         fontWeight = FontWeight.ExtraBold
                                     )
@@ -509,22 +514,18 @@ private fun SimpleHomeTab(
                             }
                             Text(activeTrack.summaryNote, color = Color.White.copy(alpha = 0.78f), fontSize = 11.5.sp)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                                Button(
+                                EmirattestButton(
+                                    text = "Start Attestation",
                                     onClick = onOpenCall,
                                     modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(12.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldBright, contentColor = Color(0xFF062238))
-                                ) {
-                                    Text("Start Attestation", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                }
-                                OutlinedButton(
+                                    tone = EmirattestButtonTone.VibrantOnDark
+                                )
+                                EmirattestOutlineButton(
+                                    text = "Free Scan",
                                     onClick = onGoScan,
                                     modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(12.dp),
-                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                                ) {
-                                    Text("Free Scan", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                                }
+                                    onDark = true
+                                )
                             }
                         }
                     }
@@ -532,21 +533,21 @@ private fun SimpleHomeTab(
             }
         }
 
-        // 3. Exact 4-Step Visual Workflow (1 -> 2 -> 3 -> 4)
+        // 3. Exact 4-Step Visual Workflow (Matches emirattest.com Web Verbatim)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("How It Works · 4 Simple Steps", fontSize = 16.5.sp, fontWeight = FontWeight.Bold, color = InkPrimary)
+                Text("Attested in 4 Clear Steps", fontFamily = BricolageGrotesqueFamily, fontSize = 17.5.sp, fontWeight = FontWeight.Bold, color = InkPrimary)
                 val steps = listOf(
-                    Triple("01", "Pick Country & Document", "See exact fixed govt fees + AED 39 upfront") to CeruleanBlue,
-                    Triple("02", "Free Zero-Storage Scan", "Check lamination, spelling & paperless rules") to AmberGold,
-                    Triple("03", "Embassy & UAE MOFA", "Track every stamp live on App & WhatsApp") to RoyalPurple,
-                    Triple("04", "Attested & Ready", "Digital QR, Dubai desk, or optional delivery") to EmirattestTeal
+                    Triple("01", "Choose Country & Document", "See exact fixed govt fees (0% markup) + AED 39 upfront") to CeruleanBlue,
+                    Triple("02", "Free Safe Scan & Pre-Check", "Scan in RAM (0 bytes saved) to catch rules before paying") to AmberGold,
+                    Triple("03", "Embassy & UAE MOFA Filing", "Home authorities, UAE Embassy & UAE MOFA tracked live") to RoyalPurple,
+                    Triple("04", "Verified & Ready to Use", "Digital MOFA QR, Dubai desk, or optional delivery + SHA-256") to EmirattestTeal
                 )
                 steps.forEach { (info, color) ->
                     Surface(
                         color = SurfaceWhite,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().border(1.dp, SoftBorder, RoundedCornerShape(14.dp))
+                        shape = RoundedCornerShape(CardRadius),
+                        modifier = Modifier.fillMaxWidth().border(1.dp, SoftBorder, RoundedCornerShape(CardRadius))
                     ) {
                         Row(
                             modifier = Modifier.padding(12.dp),
@@ -557,7 +558,7 @@ private fun SimpleHomeTab(
                                 modifier = Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(color),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(info.first, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 12.5.sp)
+                                Text(info.first, color = Color.White, fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp)
                             }
                             Column(Modifier.weight(1f)) {
                                 Text(info.second, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = InkPrimary)
@@ -569,10 +570,10 @@ private fun SimpleHomeTab(
             }
         }
 
-        // 4. 6 Popular Document Types
+        // 4. 6 Popular Document Types (Matches emirattest.com Web Verbatim)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Popular Documents", fontSize = 16.5.sp, fontWeight = FontWeight.Bold, color = InkPrimary)
+                Text("Popular Documents", fontFamily = BricolageGrotesqueFamily, fontSize = 17.5.sp, fontWeight = FontWeight.Bold, color = InkPrimary)
                 EmirattestCatalog.popularDocs.forEach { doc ->
                     val style = docStyle(doc.id)
                     Surface(
@@ -640,7 +641,7 @@ private fun SimpleSafeScanTab(
     onRunSample: () -> Unit,
     onProceed: () -> Unit
 ) {
-    val quickOrigins = listOf("India", "United Kingdom", "United States", "Philippines", "Pakistan", "Canada", "Australia", "Germany", "Egypt")
+    val quickOrigins = EmirattestCatalog.corridors.map { it.scanOriginName }
     val docTypes = listOf("educational" to "Degree", "personal" to "Marriage / Birth / PCC", "commercial" to "Commercial / POA")
 
     LazyColumn(
@@ -716,31 +717,25 @@ private fun SimpleSafeScanTab(
                         label = { Text("3. What do you need it for?") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(ButtonRadius),
+                        colors = emirattestInputColors()
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                        Button(
+                        EmirattestButton(
+                            text = "Scan / Upload",
                             onClick = onPickFile,
                             enabled = !state.scanLoading,
-                            modifier = Modifier.weight(1.2f),
-                            shape = RoundedCornerShape(13.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = CeruleanBlue),
-                            contentPadding = PaddingValues(vertical = 13.dp)
-                        ) {
-                            Icon(Icons.Rounded.UploadFile, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Scan / Upload", fontWeight = FontWeight.Bold)
-                        }
-                        OutlinedButton(
+                            tone = EmirattestButtonTone.Teal,
+                            leadingIcon = Icons.Rounded.UploadFile,
+                            modifier = Modifier.weight(1.2f)
+                        )
+                        EmirattestOutlineButton(
+                            text = if (state.scanLoading) "Checking..." else "Try Sample",
                             onClick = onRunSample,
                             enabled = !state.scanLoading,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(13.dp),
-                            contentPadding = PaddingValues(vertical = 13.dp)
-                        ) {
-                            Text(if (state.scanLoading) "Checking..." else "Try Sample", fontWeight = FontWeight.SemiBold)
-                        }
+                            modifier = Modifier.weight(1f)
+                        )
                     }
 
                     if (state.scanLoading) {
@@ -756,7 +751,7 @@ private fun SimpleSafeScanTab(
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text("✓ 0 Bytes Saved · RAM Wipe Verified", fontWeight = FontWeight.Bold, color = EmirattestTeal, fontSize = 14.sp)
                         Text("${res.encryption} · ${res.bytesZeroed} bytes zeroed", fontSize = 12.sp, color = InkPrimary)
-                        Text("Proof SHA-256: ${res.wipeProofSha256.take(26)}…", fontSize = 11.sp, color = InkSecondary)
+                        Text("Proof SHA-256: ${res.wipeProofSha256.take(26)}…", fontFamily = JetBrainsMonoFamily, fontSize = 11.sp, color = InkSecondary)
                     }
                 }
             }
@@ -804,20 +799,20 @@ private fun SimpleSafeScanTab(
 
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    OutlinedButton(
+                    EmirattestOutlineButton(
+                        text = "Just Learning (Free)",
                         onClick = { vm.setScanDecision("educational") },
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(13.dp)
-                    ) { Text("Just Learning (Free)", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold) }
-                    Button(
+                        modifier = Modifier.weight(1f)
+                    )
+                    EmirattestButton(
+                        text = "Proceed (AED 39)",
                         onClick = {
                             vm.setScanDecision("proceed")
                             onProceed()
                         },
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(13.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = EmirattestTeal)
-                    ) { Text("Proceed (AED 39)", fontSize = 12.5.sp, fontWeight = FontWeight.Bold) }
+                        tone = EmirattestButtonTone.Teal,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
             }
         }
@@ -936,18 +931,17 @@ private fun SimpleCountriesTab(
                     }
 
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                        Button(
+                        EmirattestOutlineButton(
+                            text = "Free Scan",
                             onClick = { onStartCountryScan(selected) },
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = CeruleanBlue)
-                        ) { Text("Free Scan", fontWeight = FontWeight.Bold) }
-                        Button(
+                            modifier = Modifier.weight(1f)
+                        )
+                        EmirattestButton(
+                            text = "Start Now",
                             onClick = onBookDesk,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = EmirattestTeal)
-                        ) { Text("Start Now", fontWeight = FontWeight.Bold) }
+                            tone = EmirattestButtonTone.Teal,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
@@ -999,13 +993,13 @@ private fun SimpleTrackAndDeskTab(
                             shape = RoundedCornerShape(12.dp)
                         )
                     }
-                    Button(
+                    EmirattestButton(
+                        text = "Check Live Status",
                         onClick = { vm.trackPublicCase(caseRef, last4) },
                         enabled = !state.busyAction && caseRef.isNotBlank() && last4.length == 4,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = CeruleanBlue)
-                    ) { Text("Check Live Status", fontWeight = FontWeight.Bold) }
+                        tone = EmirattestButtonTone.Teal,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                     state.trackResult?.let { tr ->
                         Surface(color = TealSoft, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                             Text(
@@ -1062,12 +1056,13 @@ private fun SimpleTrackAndDeskTab(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp)
                     )
-                    Button(
+                    EmirattestButton(
+                        text = "Verify Custody Seal",
                         onClick = { vm.verifyCustodySeal(sealCode) },
                         enabled = !state.busyAction && sealCode.isNotBlank(),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = EmirattestTeal)
-                    ) { Text("Verify Custody Seal") }
+                        tone = EmirattestButtonTone.Teal,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                     state.sealResult?.let { sl ->
                         Text("Valid · ${sl.caseRef} · ${sl.routeTitle}", fontSize = 12.5.sp, color = EmirattestTeal, fontWeight = FontWeight.SemiBold)
                     }
@@ -1080,14 +1075,16 @@ private fun SimpleTrackAndDeskTab(
                         label = { Text("Check Official UAE / Embassy URL") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(ButtonRadius),
+                        colors = emirattestInputColors()
                     )
-                    Button(
+                    EmirattestButton(
+                        text = "Check Link Safety",
                         onClick = { vm.verifyOfficialLink(urlCheck) },
                         enabled = !state.busyAction && urlCheck.isNotBlank(),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = MidnightNavy)
-                    ) { Text("Check Link Safety") }
+                        tone = EmirattestButtonTone.Navy,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                     state.linkResult?.let { lk ->
                         val good = lk.verdict == "VERIFIED_OFFICIAL"
                         Text(
@@ -1102,15 +1099,12 @@ private fun SimpleTrackAndDeskTab(
         }
 
         item {
-            OutlinedButton(
+            EmirattestOutlineButton(
+                text = "Settings, Language & UAE PDPL Legal Suite",
                 onClick = onOpenSettings,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Icon(Icons.Rounded.Settings, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("Settings, Language & UAE PDPL Legal Suite", fontWeight = FontWeight.SemiBold)
-            }
+                leadingIcon = Icons.Rounded.Settings,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
@@ -1137,7 +1131,7 @@ private fun NumberPill(num: String, color: Color) {
         modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).background(color),
         contentAlignment = Alignment.Center
     ) {
-        Text(num, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 11.5.sp)
+        Text(num, color = Color.White, fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.5.sp)
     }
 }
 

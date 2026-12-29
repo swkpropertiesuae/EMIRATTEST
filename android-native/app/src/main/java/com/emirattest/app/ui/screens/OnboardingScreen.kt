@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.sp
 import com.emirattest.app.R
 import com.emirattest.app.ui.components.BottomWavePanel
 import com.emirattest.app.ui.components.BrandHairline
+import com.emirattest.app.ui.components.EmirattestButton
+import com.emirattest.app.ui.components.EmirattestButtonTone
 import com.emirattest.app.ui.theme.*
 
 /**
@@ -135,7 +137,7 @@ fun OnboardingScreen(
         BottomWavePanel(
             curveHeight = 40.dp,
             aboveColor = Color(0xFFECFEFC),
-            containerColor = MidnightNavy
+            containerColor = MidnightNavyDeep
         ) {
             Column(
                 modifier = Modifier
@@ -144,11 +146,12 @@ fun OnboardingScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = if (arabicMode) "تصديق شهاداتك في الإمارات.\nببساطة ووضوح كامل." else "UAE MOFA Attestation.\nSimple & Transparent.",
+                    text = if (arabicMode) "تصديق شهاداتك في الإمارات.\nببساطة ووضوح كامل." else "UAE MOFA Attestation.\nSimple. Transparent. Direct.",
                     color = Color.White,
-                    fontSize = 24.sp,
+                    fontFamily = BricolageGrotesqueFamily,
+                    fontSize = 23.sp,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = 30.sp,
+                    lineHeight = 29.sp,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(8.dp))
@@ -156,37 +159,22 @@ fun OnboardingScreen(
                     text = if (arabicMode) {
                         "اختر الدولة والمستند واعرف الخطوات والتكلفة الرسمية الدقيقة في ثوانٍ."
                     } else {
-                        "Pick your country & document, see exact official steps and fees in seconds, and track live."
+                        "Clear degrees, marriage, birth, PCC, POAs & MOJ translations in 4 simple steps. Pay only 1. Fixed govt + 2. AED 39."
                     },
-                    color = Color.White.copy(alpha = 0.76f),
+                    color = Color.White.copy(alpha = 0.78f),
                     fontSize = 13.5.sp,
                     lineHeight = 19.sp,
                     textAlign = TextAlign.Center
                 )
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(20.dp))
 
-                Button(
+                EmirattestButton(
+                    text = if (arabicMode) "ابدأ الآن" else "Get Started",
                     onClick = onStart,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = EmeraldBright,
-                        contentColor = Color(0xFF062238)
-                    ),
-                    contentPadding = PaddingValues(vertical = 15.dp)
-                ) {
-                    Text(
-                        text = if (arabicMode) "ابدأ الآن" else "Get Started",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(19.dp)
-                    )
-                }
+                    tone = EmirattestButtonTone.VibrantOnDark,
+                    trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward
+                )
 
                 Spacer(Modifier.height(12.dp))
                 Row(
@@ -195,8 +183,8 @@ fun OnboardingScreen(
                 ) {
                     Icon(Icons.Rounded.Shield, contentDescription = null, tint = Color(0xFF5EEAD4), modifier = Modifier.size(14.dp))
                     Text(
-                        "DET 8299.85 Framework · UAE PDPL 45/2021 · 18+ Countries",
-                        color = Color.White.copy(alpha = 0.56f),
+                        "DET Activity 8299003 (8299.85) · UAE PDPL 45/2021 · 18 Countries",
+                        color = Color.White.copy(alpha = 0.62f),
                         fontSize = 11.sp
                     )
                 }

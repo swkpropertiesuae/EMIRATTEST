@@ -24,7 +24,7 @@ const MEGA_MENUS = {
       { title: 'Civil & Family Records', desc: 'Birth, marriage & PCC · 0% govt markup + AED 39 Direct', to: '/services/personal-attestation', icon: Stamp },
       { title: 'Corporate POAs & Trade Docs', desc: 'MOFA POA AED 2,000 · eDAS AED 150 + AED 19 B2B platform fee', to: '/services/commercial-attestation', icon: Building2 },
       { title: 'MOJ Legal Translation & Apostille', desc: 'Sworn MOJ Arabic⇄English from AED 29/page · Worldwide Hague routing', to: '/services/legal-translation', icon: Globe2 },
-      { title: 'Country & Corridor Guides (18+)', desc: 'India (SDM/Delhi Unified), UK, USA, Canada, Australia, Germany, EU & more', to: '/countries', icon: Globe2 },
+      { title: 'Country & Corridor Guides (18 Countries)', desc: 'India (SDM/Delhi Unified), UK, USA, Canada, Australia, Germany, EU & UAE MOFA', to: '/countries', icon: Globe2 },
       { title: 'Document Process Playbook & MOHESR', desc: '12 document types, paperless MOFA rule & MOHESR PSV vs MOE equivalency', to: '/countries#documents', icon: FileCheck2 },
     ],
     footer: '1. Fixed Exact Govt Fees (0% markup) + 2. AED 39 emirattest.com Platform Charge',
@@ -257,7 +257,7 @@ function Footer() {
             <h4>Services</h4>
             <div className="col gap-s small">
               <Link to="/services?category=attestation">Attestation &amp; legal translation</Link>
-              <Link to="/countries">Country &amp; Corridor Guides (18+)</Link>
+              <Link to="/countries">Country &amp; Corridor Guides (18 Countries)</Link>
               <Link to="/countries#documents">12 Document Process Playbooks</Link>
               <Link to="/countries#mohesr">MOHESR Degree Recognition</Link>
               <Link to="/services?category=pro">PRO, residency &amp; Golden Visa</Link>
@@ -268,7 +268,7 @@ function Footer() {
           <div>
             <h4>Platform &amp; Apps</h4>
             <div className="col gap-s small">
-              <Link to="/mobile">Mobile App (iOS &amp; Android) · Safe Scan</Link>
+              <Link to="/mobile">Android App (APK v2.0.0) &amp; Safe Scan</Link>
               <Link to="/command-center">Verification &amp; Transparency Suite</Link>
               <Link to="/track">Track an Order</Link>
               <Link to="/business">Corporate &amp; HR Workspace</Link>
@@ -297,7 +297,7 @@ function Footer() {
               Get emirattest on your phone — ready on Day 1.
             </b>
             <span className="tiny" style={{ color: '#94A3B8' }}>
-              Direct signed Android APK (v2.0.0 · 1.59 MB) available now · Apple App Store (iStore) coming soon.
+              Direct signed Android APK (v2.0.0 · 1.82 MB) available now · Apple App Store (iStore) coming soon.
             </span>
           </div>
           <StoreDownloadBadges variant="dark" />
@@ -805,11 +805,11 @@ export function Trust() {
         <img src="/images/trust-vault.webp" alt="Matte obsidian and emerald archival security box on travertine stone" width="1200" height="800" loading="lazy" decoding="async" />
         <div className="editorial-banner-caption">
           <h1 style={{ color: '#fff', margin: '0 0 4px', fontSize: 'clamp(24px, 3vw, 34px)' }}>Trust, accountability &amp; UAE compliance</h1>
-          <p style={{ color: '#CBD5E1', margin: 0, fontSize: 13.5 }}>DET Activity 8299.85 framework · CBUAE Circular 15/2021 · UAE PDPL Decree-Law 45/2021</p>
+          <p style={{ color: '#CBD5E1', margin: 0, fontSize: 13.5 }}>DET Activity 8299003 (8299.85) framework · CBUAE Circular 15/2021 · UAE PDPL Decree-Law 45/2021</p>
         </div>
       </div>
       {[
-        ['Who we are (Independent Private Facilitator)', 'emirattest.com is an independent private facilitator and service coordinator (DET Activity 8299.85 Documents Clearing Services framework). Official attestations, immigration decisions, licences, insurance cover and banking decisions remain exclusively with the responsible authorities or authorised providers. We never use government emblems, falcons, flags or implied endorsements.'],
+        ['Who we are (Independent Private Facilitator)', 'emirattest.com is an independent private facilitator and service coordinator (DET Activity 8299003 / 8299.85 Documents Clearing Services framework). Official attestations, immigration decisions, licences, insurance cover and banking decisions remain exclusively with the responsible authorities or authorised providers. We never use government emblems, falcons, flags or implied endorsements.'],
         ['CBUAE Circular 15/2021 & Zero Hidden Markup', 'Authority and courier charges are separated as pass-through actual costs with 0% commission. Held milestone disbursements route via CBUAE-licensed split-payment PSP infrastructure. Every variation requires explicit approval before additional spend.'],
         ['UAE Digital Commerce Law (Decree-Law 14/2023)', 'Zero hidden card or digital payment surcharges, fully itemised quotes prior to commitment, clear refund reason and processing windows, and a named resolution path for every exception.'],
         ['UAE PDPL (Decree-Law 45/2021) & Security', 'Documents are stored privately with expiring signed URLs and immutable hash-chained audit logs. Storage, renewal reminders, partner referrals and marketing are separate opt-in toggles. You can export or request deletion anytime. We never ask for passwords or UAE Pass OTPs.'],

@@ -33,8 +33,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.emirattest.app.R
+import com.emirattest.app.ui.components.EmirattestButton
+import com.emirattest.app.ui.components.EmirattestButtonTone
+import com.emirattest.app.ui.components.EmirattestOutlineButton
 import com.emirattest.app.ui.components.SquircleIconBadge
 import com.emirattest.app.ui.components.TopWaveHeader
+import com.emirattest.app.ui.components.emirattestInputColors
 import com.emirattest.app.ui.theme.*
 import com.emirattest.app.viewmodel.AppUiState
 import com.emirattest.app.viewmodel.EmirattestViewModel
@@ -119,16 +123,17 @@ fun ProfileScreen(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Direct Desk", color = Color.White.copy(alpha = 0.62f), fontSize = 12.sp)
+                        Text("Platform Fee", color = Color.White.copy(alpha = 0.65f), fontSize = 12.sp)
                         Spacer(Modifier.height(4.dp))
-                        Text("AED 39", color = CoralAction, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Text("AED 39", color = Color(0xFF38BDF8), fontFamily = BricolageGrotesqueFamily, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(if (state.session != null) "Active Cases" else "Govt Markup", color = Color.White.copy(alpha = 0.62f), fontSize = 12.sp)
+                        Text(if (state.session != null) "Active Cases" else "Govt Markup", color = Color.White.copy(alpha = 0.65f), fontSize = 12.sp)
                         Spacer(Modifier.height(4.dp))
                         Text(
                             if (state.session != null) "${state.userCases.size}" else "0%",
                             color = Color(0xFF5EEAD4),
+                            fontFamily = BricolageGrotesqueFamily,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -165,32 +170,26 @@ fun ProfileScreen(
                                     FilterChip(selected = staffEmirate == em, onClick = { staffEmirate = em }, label = { Text(em) })
                                 }
                             }
-                            Button(
+                            EmirattestButton(
+                                text = "Log Field Runner Check-In ($staffEmirate)",
                                 onClick = { vm.staffGpsCheckIn(staffEmirate, "field_gps") },
                                 enabled = !state.busyAction,
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = EmirattestTeal),
+                                tone = EmirattestButtonTone.Teal,
+                                leadingIcon = Icons.Rounded.MyLocation,
                                 modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Icon(Icons.Rounded.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Log Field Runner Check-In ($staffEmirate)")
-                            }
+                            )
                         }
                     }
                 }
 
-                OutlinedButton(
+                EmirattestOutlineButton(
+                    text = "Sign Out",
                     onClick = vm::logout,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = CoralAction)
-                ) {
-                    Text("Sign Out", fontWeight = FontWeight.Bold)
-                }
+                    modifier = Modifier.fillMaxWidth()
+                )
             } else {
                 // Live Sign In / Create Account Card wired to https://emirattest.com/api/auth/*
-                Surface(color = SurfaceWhite, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+                Surface(color = SurfaceWhite, shape = RoundedCornerShape(CardRadius), modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                             FilterChip(
@@ -214,7 +213,8 @@ fun ProfileScreen(
                                 label = { Text("Full name") },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(ButtonRadius),
+                                colors = emirattestInputColors()
                             )
                             OutlinedTextField(
                                 value = phone,
@@ -222,7 +222,8 @@ fun ProfileScreen(
                                 label = { Text("UAE phone or WhatsApp") },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(ButtonRadius),
+                                colors = emirattestInputColors()
                             )
                         }
                         OutlinedTextField(
@@ -231,7 +232,8 @@ fun ProfileScreen(
                             label = { Text("Email address") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(ButtonRadius),
+                            colors = emirattestInputColors()
                         )
                         OutlinedTextField(
                             value = password,
@@ -240,24 +242,19 @@ fun ProfileScreen(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(ButtonRadius),
+                            colors = emirattestInputColors()
                         )
-                        Button(
+                        EmirattestButton(
+                            text = if (state.busyAction) "Connecting..." else if (authTab == 0) "Sign in to emirattest.com" else "Create free account",
                             onClick = {
                                 if (authTab == 0) vm.login(email, password)
                                 else vm.register(name, email, password, phone)
                             },
                             enabled = !state.busyAction && email.isNotBlank() && password.length >= 6,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = CoralAction),
-                            contentPadding = PaddingValues(vertical = 14.dp)
-                        ) {
-                            Text(
-                                if (state.busyAction) "Connecting..." else if (authTab == 0) "Sign in to emirattest.com" else "Create free account",
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                            tone = EmirattestButtonTone.Teal,
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     }
                 }
             }
@@ -279,7 +276,7 @@ private fun ProfileInfoRow(label: String, value: String, tag: String) {
                 Spacer(Modifier.height(2.dp))
                 Text(value, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = InkPrimary)
             }
-            Text(tag, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = CoralAction)
+            Text(tag, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = EmirattestTeal)
         }
     }
 }
@@ -327,7 +324,7 @@ fun SettingsScreen(
             SettingsRow(Icons.Rounded.Gavel, "Legal & UAE Policies", "Terms of Service, UAE PDPL 45/2021, Refund Policy") {
                 openUrl("https://emirattest.com/legal/privacy")
             }
-            SettingsRow(Icons.Rounded.Verified, "Non-Government Facilitator Notice", "DET Activity 8299.85 · CBUAE Circular 15/2021") {
+            SettingsRow(Icons.Rounded.Verified, "Non-Government Facilitator Notice", "DET Activity 8299003 (8299.85) · CBUAE Circular 15/2021") {
                 openUrl("https://emirattest.com/legal/disclaimer")
             }
 
@@ -404,7 +401,7 @@ fun DeskCallScreen(
     val context = LocalContext.current
     var name by remember { mutableStateOf(state.session?.name ?: "") }
     var phone by remember { mutableStateOf(state.session?.phone ?: "+9715") }
-    var topic by remember { mutableStateOf("UAE MOFA attestation & doorstep pickup") }
+    var topic by remember { mutableStateOf("UAE MOFA attestation enquiry") }
 
     val pulseTransition = rememberInfiniteTransition(label = "callPulse")
     val ringScale by pulseTransition.animateFloat(
@@ -436,33 +433,33 @@ fun DeskCallScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Concentric Soft Coral Pulse Rings matching Screen 8 in uploaded reference
+        // Concentric Soft Cerulean-Teal Pulse Rings matching Brand Palette
         Box(modifier = Modifier.size(190.dp), contentAlignment = Alignment.Center) {
             Box(
                 modifier = Modifier
                     .size(180.dp)
                     .scale(ringScale)
                     .clip(CircleShape)
-                    .background(CoralAction.copy(alpha = 0.08f))
+                    .background(CeruleanBlue.copy(alpha = 0.10f))
             )
             Box(
                 modifier = Modifier
                     .size(138.dp)
                     .scale(ringScale * 0.97f)
                     .clip(CircleShape)
-                    .background(CoralAction.copy(alpha = 0.14f))
+                    .background(EmirattestTeal.copy(alpha = 0.16f))
             )
             Surface(
                 modifier = Modifier
                     .size(92.dp)
-                    .shadow(12.dp, RoundedCornerShape(26.dp)),
-                shape = RoundedCornerShape(26.dp),
+                    .shadow(12.dp, RoundedCornerShape(24.dp)),
+                shape = RoundedCornerShape(24.dp),
                 color = SurfaceWhite
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(16.dp)) {
                     Image(
                         painter = painterResource(id = R.drawable.emirattest_mark),
-                        contentDescription = "Emirattest Dubai Desk",
+                        contentDescription = "emirattest.com Dubai Desk",
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )
@@ -471,7 +468,7 @@ fun DeskCallScreen(
         }
 
         Spacer(Modifier.height(12.dp))
-        Text("Dubai Attestation Desk", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = InkPrimary)
+        Text("Dubai Attestation Desk", fontFamily = BricolageGrotesqueFamily, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = InkPrimary)
         Text(
             "4-Business-Hour SLA · Mon–Fri 09:00–18:00 UAE GST",
             fontSize = 13.sp,
@@ -483,16 +480,17 @@ fun DeskCallScreen(
         Spacer(Modifier.height(22.dp))
 
         // Direct Callback Form wired live to POST https://emirattest.com/api/public/callback
-        Surface(color = SurfaceWhite, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+        Surface(color = SurfaceWhite, shape = RoundedCornerShape(CardRadius), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Request Priority Callback", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = InkPrimary)
+                Text("Request Priority Callback", fontFamily = BricolageGrotesqueFamily, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = InkPrimary)
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
                     label = { Text("Your name") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(ButtonRadius),
+                    colors = emirattestInputColors()
                 )
                 OutlinedTextField(
                     value = phone,
@@ -500,65 +498,60 @@ fun DeskCallScreen(
                     label = { Text("UAE phone or WhatsApp") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(ButtonRadius),
+                    colors = emirattestInputColors()
                 )
                 OutlinedTextField(
                     value = topic,
                     onValueChange = { topic = it },
-                    label = { Text("Document & destination") },
+                    label = { Text("Country & document") },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(ButtonRadius),
+                    colors = emirattestInputColors()
                 )
                 state.statusBanner?.let { ok ->
                     Text(ok, color = EmirattestTeal, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 }
+                Spacer(Modifier.height(4.dp))
+                EmirattestButton(
+                    text = if (state.busyAction) "Sending..." else "Request Free Callback",
+                    onClick = {
+                        if (name.isNotBlank() && phone.isNotBlank()) {
+                            vm.submitCallback(name, phone, topic)
+                        }
+                    },
+                    enabled = !state.busyAction && name.isNotBlank() && phone.isNotBlank(),
+                    tone = EmirattestButtonTone.Teal,
+                    leadingIcon = Icons.Rounded.Call,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(20.dp))
 
-        // Exact 3 Circular Bottom Action Buttons from Reference Call Screen
+        // Unified Action Shortcuts (WhatsApp Desk + Live Bilingual Chat)
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Left: Dark Midnight Navy (WhatsApp Desk)
-            IconButton(
+            EmirattestOutlineButton(
+                text = "WhatsApp Desk",
                 onClick = {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://emirattest.com/whatsapp-demo"))) }
                 },
-                modifier = Modifier.size(58.dp).clip(CircleShape).background(MidnightNavy)
-            ) {
-                Icon(Icons.AutoMirrored.Rounded.Chat, contentDescription = "WhatsApp Desk", tint = Color.White, modifier = Modifier.size(24.dp))
-            }
-
-            // Center: Larger Vibrant Coral CTA (Submit Live Callback)
-            IconButton(
-                onClick = {
-                    if (name.isNotBlank() && phone.isNotBlank()) {
-                        vm.submitCallback(name, phone, topic)
-                    }
-                },
-                enabled = !state.busyAction,
-                modifier = Modifier
-                    .size(72.dp)
-                    .shadow(12.dp, CircleShape, ambientColor = CoralAction, spotColor = CoralAction)
-                    .clip(CircleShape)
-                    .background(CoralAction)
-            ) {
-                Icon(Icons.Rounded.Call, contentDescription = "Schedule Callback", tint = Color.White, modifier = Modifier.size(30.dp))
-            }
-
-            // Right: Soft Coral (Switch to Live AI Chat)
-            IconButton(
+                leadingIcon = Icons.AutoMirrored.Rounded.Chat,
+                modifier = Modifier.weight(1f)
+            )
+            EmirattestButton(
+                text = "Live Chat",
                 onClick = onOpenChat,
-                modifier = Modifier.size(58.dp).clip(CircleShape).background(CoralAction.copy(alpha = 0.82f))
-            ) {
-                Icon(Icons.Rounded.SupportAgent, contentDescription = "Live Chat", tint = Color.White, modifier = Modifier.size(24.dp))
-            }
+                tone = EmirattestButtonTone.Navy,
+                leadingIcon = Icons.Rounded.SupportAgent,
+                modifier = Modifier.weight(1f)
+            )
         }
         Spacer(Modifier.height(10.dp))
-        Text("Tap center button to send callback · Left for WhatsApp · Right for Live Chat", fontSize = 11.sp, color = InkMuted, textAlign = TextAlign.Center)
+        Text("DET Activity 8299003 (8299.85) · Zero passwords or UAE Pass OTPs ever requested", fontSize = 11.sp, color = InkMuted, textAlign = TextAlign.Center)
     }
 }

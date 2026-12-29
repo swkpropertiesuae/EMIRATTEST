@@ -147,9 +147,9 @@ export function MobileApp() {
 
       {/* Main Responsive Mobile App + Desktop Command Layout */}
       <div className="mobile-app-layout">
-        {/* LEFT: Interactive Native Mobile Shell (iOS & Android Capacitor 6) */}
+        {/* LEFT: Interactive Mobile Safe Scan & Staff Cockpit */}
         <div className="mobile-device-frame">
-          {/* Mobile Native Top Bar */}
+          {/* Mobile Top Bar */}
           <div
             style={{
               background: appMode === 'staff' ? '#0F2544' : '#0B877D',
@@ -165,10 +165,10 @@ export function MobileApp() {
               <img src="/brand/logo-mark.png" alt="emirattest" style={{ width: 26, height: 26, borderRadius: 6, background: '#fff', padding: 2, flexShrink: 0 }} />
               <div style={{ minWidth: 0 }}>
                 <b style={{ fontSize: 13, display: 'block', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {appMode === 'staff' ? 'emirattest PRO' : 'emirattest Mobile'}
+                  {appMode === 'staff' ? 'emirattest PRO' : 'emirattest.com'}
                 </b>
                 <span style={{ fontSize: 10, opacity: 0.85, display: 'block', whiteSpace: 'nowrap' }}>
-                  iOS &amp; Android Native
+                  Android APK v2.0.0 · iStore Coming Soon
                 </span>
               </div>
             </div>
@@ -184,7 +184,7 @@ export function MobileApp() {
               <form onSubmit={runZeroStorageScan} className="col" style={{ gap: 12 }}>
                 <div
                   style={{
-                    background: '#0F172A',
+                    background: '#0F2544',
                     color: '#fff',
                     borderRadius: 14,
                     padding: 16,
@@ -219,10 +219,14 @@ export function MobileApp() {
 
                 <CustomSelect
                   id="mob-orig"
-                  label="Issuing Country"
+                  label="Issuing Country (18 Countries)"
                   value={originCountry}
                   onChange={setOriginCountry}
-                  options={['India', 'Pakistan', 'Philippines', 'United Kingdom', 'United States', 'Egypt', 'United Arab Emirates']}
+                  options={[
+                    'India', 'United Kingdom', 'United States', 'Philippines', 'Pakistan',
+                    'Canada', 'Australia', 'Germany', 'France', 'Spain', 'Italy', 'Denmark',
+                    'Singapore', 'Russia', 'Egypt', 'Lebanon', 'South Africa', 'United Arab Emirates'
+                  ]}
                 />
                 <div className="grid g2">
                   <CustomSelect
@@ -305,10 +309,10 @@ export function MobileApp() {
                       </div>
                     </div>
 
-                    <div className="card flat" style={{ padding: 12, borderColor: '#0D7377' }}>
+                    <div className="card flat" style={{ padding: 12, borderColor: '#0B877D' }}>
                       <div className="row between">
                         <b style={{ fontSize: 13 }}>{result.quotes.emirattest_direct.provider_name}</b>
-                        <b style={{ color: '#0D7377' }}>AED {result.quotes.emirattest_direct.total_aed}</b>
+                        <b style={{ color: '#0B877D' }}>AED {result.quotes.emirattest_direct.total_aed}</b>
                       </div>
                       <div className="tiny muted mt">
                         <b>1. Fixed Govt:</b> AED {result.quotes.emirattest_direct.official_authority_charges_aed} · <b>2. Platform + VAT:</b> AED {(Number(result.quotes.emirattest_direct.service_charge_aed || 0) + Number(result.quotes.emirattest_direct.vat_5pct_aed || 0)).toFixed(2)} · <i>3. Optional pickup if requested: AED {result.quotes.emirattest_direct.courier_two_way_aed}</i>
@@ -348,8 +352,8 @@ export function MobileApp() {
                   <Btn to="/whatsapp-demo" size="sm" style={{ width: '100%' }}>Open Bilingual WhatsApp Assistant ↗</Btn>
                 </Card>
                 <Card className="flat">
-                  <h4 style={{ marginBottom: 6 }}>Native iOS App Store &amp; Google Play Store</h4>
-                  <p className="tiny muted">Configured via Capacitor 6 (<span className="code">com.emirattest.app</span>) with native camera scan, push alerts, haptic verification, and iOS/Android App Privacy Zero-Storage compliance.</p>
+                  <h4 style={{ marginBottom: 6 }}>Native Android APK v2.0.0 &amp; iStore Coming Soon</h4>
+                  <p className="tiny muted">Official signed Android APK (<span className="code">com.emirattest.app</span>, 1.82 MB) available now with real flags for 18 countries, 1 + 2 fee checker &amp; zero-storage Safe Scan. Apple App Store (iStore) coming soon.</p>
                 </Card>
               </div>
             )}
@@ -359,7 +363,7 @@ export function MobileApp() {
               <div className="col" style={{ gap: 12 }}>
                 {!isStaffUser ? (
                   <Card className="flat" style={{ textAlign: 'center', padding: 20 }}>
-                    <Lock size={28} color="#0D7377" style={{ marginBottom: 8 }} />
+                    <Lock size={28} color="#0B877D" style={{ marginBottom: 8 }} />
                     <h4 style={{ marginBottom: 6 }}>Emirattest Staff &amp; Field Runner Sign-In</h4>
                     <p className="tiny muted">
                       Operational pickup manifests, sealed pouch IDs, embassy counter queues and GPS shift attendance are strictly restricted to authenticated Emirattest staff, field runners, and vetted partners.
@@ -464,7 +468,7 @@ export function MobileApp() {
                   gap: 3,
                   fontSize: 11,
                   fontWeight: 700,
-                  color: activeMobileTab === k ? '#0D7377' : '#475569',
+                  color: activeMobileTab === k ? '#0B877D' : '#475569',
                   cursor: 'pointer',
                 }}
               >
@@ -515,9 +519,9 @@ export function MobileApp() {
               <h2>Zero certificate storage. Complete pricing transparency.</h2>
               <div className="grid g2 mt" style={{ gap: 14 }}>
                 {[
-                  ['1. Encrypted Ephemeral RAM Only', 'Your scanned file is encrypted with a one-time AES-256-GCM key in volatile RAM, analyzed for document format and route, and explicitly zero-filled (`buffer.fill(0)`) before the HTTP response finishes. Zero bytes ever touch disk or SQLite.'],
-                  ['2. Exact Process For Your Requirement', 'Specify your issuing country, global destination (UAE Diplomatic legalisation or Hague Apostille) and purpose to receive the exact authority sequence and direct official links.'],
-                  ['3. Emirattest Direct & Licensed Agents', 'Compare side-by-side itemised costs from Emirattest Direct AND licensed clearing agents — separating Official Authority Charges (0% markup), Service/Agent Fees, Platform Protection Fee, 5% VAT, and Two-Way Courier.'],
+                  ['1. Encrypted Ephemeral RAM Only', 'Your scanned file is encrypted with a one-time AES-256-GCM key in volatile RAM, analyzed for document format and route, and explicitly zero-filled before the HTTP response finishes. Zero bytes ever touch disk or SQLite.'],
+                  ['2. Exact Process For Your Requirement', 'Specify your issuing country (18 supported countries), destination (UAE Diplomatic legalisation or Hague Apostille) and purpose to receive the exact authority sequence and direct official links.'],
+                  ['3. emirattest.com Direct (AED 39) & Registered Agents', 'Compare side-by-side itemised costs from emirattest.com Direct AND registered clearing agents — separating 1. Fixed Exact Government Fees (0% markup) + 2. Platform Fee & 5% VAT, with 3. Optional Pickup & Delivery only if requested.'],
                   ['4. Educational / DIY OR Proceed Freely', 'Choose "Educational / DIY Purpose Only" to print your checklist and leave with zero account or payment — OR click "Proceed" with your preferred registered agent under CBUAE split-escrow.'],
                 ].map(([h, p]) => (
                   <Card key={h} className="flat tint">
@@ -527,11 +531,11 @@ export function MobileApp() {
                 ))}
               </div>
 
-              {/* App Store & Google Play Store Readiness Strip */}
-              <div className="row between mt2" style={{ padding: '14px 16px', background: '#F8FAFC', borderRadius: 12, border: '1px solid #E2E8F0', gap: 12 }}>
+              {/* Android APK & iStore Status Strip */}
+              <div className="row between mt2" style={{ padding: '14px 16px', background: '#F3F8FE', borderRadius: 12, border: '1px solid #D8E6F3', gap: 12 }}>
                 <div>
-                  <b style={{ fontSize: 13.5, display: 'block' }}>Apple App Store (iOS) &amp; Google Play Store (Android) Native Build Ready</b>
-                  <span className="tiny muted">Capacitor 6 native shell (`com.emirattest.app`) with Camera, Push Notifications, Haptics &amp; Zero-Storage Privacy Nutrition Labels.</span>
+                  <b style={{ fontSize: 13.5, display: 'block' }}>Android APK v2.0.0 Available Now · Apple App Store (iStore) Coming Soon</b>
+                  <span className="tiny muted">Official signed Kotlin Android app (<span className="code">com.emirattest.app</span>, 1.82 MB) with 18 real country flags, 1 + 2 fee checker &amp; zero-storage Safe Scan.</span>
                 </div>
                 <button type="button" className="btn lg" onClick={runZeroStorageScan} disabled={scanning}>
                   <ScanLine size={17} /> Run safe check
@@ -544,7 +548,7 @@ export function MobileApp() {
               <Card style={{ borderColor: '#8DD9D2', background: '#F0FBF9' }}>
                 <div className="row between">
                   <div className="row gap-s">
-                    <ShieldCheck size={22} color="#0D7377" />
+                    <ShieldCheck size={22} color="#0B877D" />
                     <div>
                       <h3 style={{ margin: 0, fontSize: 18 }}>Zero-Storage Encrypted Wipe Certificate</h3>
                       <div className="tiny muted">{result.vault_receipt.encryption} · {result.vault_receipt.file_signature_check}</div>
@@ -556,7 +560,7 @@ export function MobileApp() {
                 <div className="grid g3 wipe-stats-grid">
                   <div className="card flat" style={{ padding: 10 }}>
                     <div className="tiny muted">Certificate Stored</div>
-                    <b style={{ color: '#0D7377' }}>FALSE (0 Writes)</b>
+                    <b style={{ color: '#0B877D' }}>FALSE (0 Writes)</b>
                   </div>
                   <div className="card flat" style={{ padding: 10 }}>
                     <div className="tiny muted">RAM Bytes Zeroed</div>
@@ -626,7 +630,7 @@ export function MobileApp() {
                         <td className="num"><b>AED 0</b></td>
                         <td className="num">AED {result.quotes.emirattest_direct.vat_5pct_aed}</td>
                         <td className="num">AED {result.quotes.emirattest_direct.courier_two_way_aed}</td>
-                        <td className="num"><b style={{ color: '#0D7377', fontSize: 15 }}>AED {result.quotes.emirattest_direct.total_aed}</b></td>
+                        <td className="num"><b style={{ color: '#0B877D', fontSize: 15 }}>AED {result.quotes.emirattest_direct.total_aed}</b></td>
                         <td>
                           <button type="button" className={`btn sm ${selectedProvider === 'direct' ? '' : 'ghost'}`} onClick={() => setSelectedProvider('direct')}>
                             {selectedProvider === 'direct' ? 'Selected ✓' : 'Choose'}
@@ -664,7 +668,7 @@ export function MobileApp() {
                 <div
                   className="row between mt2"
                   style={{
-                    background: '#0F172A',
+                    background: '#0F2544',
                     color: '#fff',
                     padding: '18px 20px',
                     borderRadius: 14,

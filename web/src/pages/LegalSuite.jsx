@@ -84,7 +84,7 @@ export function LegalSuite() {
                       fontSize: 13.5,
                       fontWeight: on ? 700 : 600,
                       background: on ? '#F0FDFA' : 'transparent',
-                      color: on ? '#09565A' : '#0F172A',
+                      color: on ? '#09565A' : '#0F2544',
                       border: `1px solid ${on ? '#99F6E4' : 'transparent'}`,
                     }}
                   >
@@ -100,12 +100,12 @@ export function LegalSuite() {
             <img src="/images/trust-vault.webp" alt="UAE PDPL archival security vault box" width="1200" height="800" loading="lazy" decoding="async" style={{ width: '100%', height: 120, objectFit: 'cover', display: 'block' }} />
             <div style={{ padding: 14 }}>
             <div className="row gap-s" style={{ marginBottom: 6 }}>
-              <Building2 size={15} color="#0D7377" />
+              <Building2 size={15} color="#0B877D" />
               <b style={{ fontSize: 12.5 }}>Operator Identification</b>
             </div>
             <div className="tiny muted" style={{ lineHeight: 1.65 }}>
               <b>Platform:</b> Emirattest.com<br />
-              <b>Activity Classification:</b> Documents Clearing Services (DET Activity Code 8299.85)<br />
+              <b>Activity Classification:</b> Documents Clearing Services (DET Activity 8299003 / 8299.85)<br />
               <b>Jurisdiction:</b> Dubai, United Arab Emirates<br />
               <b>Privacy & DPO Desk:</b> privacy@emirattest.com<br />
               <b>Legal & Compliance:</b> legal@emirattest.com
@@ -310,7 +310,7 @@ export function LegalSuite() {
             <Card style={{ padding: 30 }}>
               <h2 style={{ marginTop: 0 }}>Cookie Policy & UAE PDPL Consent Manager</h2>
               <p>
-                Emirattest uses strictly necessary cookies to maintain authenticated sessions, CSRF protection, language selection (`en`/`ar`), and cart/estimator continuity. Optional analytics, expiry reminders, and communications are <b>disabled by default</b> until you explicitly opt in under UAE PDPL (Decree-Law 45/2021).
+                emirattest.com uses strictly necessary cookies to maintain authenticated sessions, CSRF protection, language selection (<span className="code">en</span>/<span className="code">ar</span>), and cart/estimator continuity. Optional analytics, expiry reminders, and communications are <b>disabled by default</b> until you explicitly opt in under UAE PDPL (Decree-Law 45/2021).
               </p>
 
               <div className="col mt2" style={{ gap: 14 }}>
@@ -318,7 +318,7 @@ export function LegalSuite() {
                   <div className="row between">
                     <div>
                       <b>Strictly Necessary & Security Cookies</b>
-                      <div className="tiny muted">Session authentication (`httpOnly`), language toggle, anti-CSRF protection, and PDPL consent state. Always active.</div>
+                      <div className="tiny muted">Session authentication (<span className="code">httpOnly</span>), language toggle, anti-CSRF protection, and PDPL consent state. Always active.</div>
                     </div>
                     <Badge kind="green">Always Active</Badge>
                   </div>

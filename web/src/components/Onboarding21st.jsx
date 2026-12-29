@@ -76,10 +76,10 @@ export function LivePreviewWizardForm({ ar = false }) {
   return (
     <aside className="wizard-card" aria-label="Interactive document route and cost estimator">
       <div className="row between" style={{ marginBottom: 10 }}>
-        <b style={{ fontSize: 13.5, color: '#0F172A' }}>
+        <b style={{ fontSize: 13.5, color: '#0F2544' }}>
           {ar ? 'تقدير المسار والرسوم الفوري' : 'Route & Fee Estimator'}
         </b>
-        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#0D7377' }}>{stepLabels[step]}</span>
+        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#0B877D' }}>{stepLabels[step]}</span>
       </div>
 
       <div className="wizard-step-dots" role="tablist" aria-label="Estimator steps">
@@ -108,13 +108,13 @@ export function LivePreviewWizardForm({ ar = false }) {
               options={CORRIDOR_OPTIONS.map((c) => ({ value: c.value, label: c.label }))}
             />
             <div>
-              <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0F172A' }}>
+              <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0F2544' }}>
                 {ar ? 'نوع المستند' : 'Document category'}
               </div>
               <RadioGroupCards name="Document category" value={serviceSlug} onChange={setServiceSlug} options={SERVICE_OPTIONS} />
             </div>
             <div className="tiny muted" style={{ background: '#F8FAFC', padding: '9px 11px', borderRadius: 8, border: '1px solid #E2E8F0' }}>
-              <b style={{ color: '#0F172A' }}>Required Sequence:</b> {selectedOrigin.note}
+              <b style={{ color: '#0F2544' }}>Required Sequence:</b> {selectedOrigin.note}
             </div>
           </div>
         )}
@@ -168,22 +168,22 @@ export function LivePreviewWizardForm({ ar = false }) {
                   <span className="badge">Indicative Estimate</span>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                  <div style={{ background: '#F8FAFC', padding: '10px 12px', borderRadius: 8, border: '1px solid #E2E8F0' }}>
-                    <div className="tiny muted">Coordination + 5% VAT</div>
-                    <div style={{ fontSize: 17, fontWeight: 800, color: '#0D7377' }}>
-                      <AnimatedNumber value={est.subtotal_fee + est.vat} prefix="AED " decimals={2} />
+                  <div style={{ background: '#F0F9FF', padding: '10px 12px', borderRadius: 10, border: '1px solid #BAE6FD' }}>
+                    <div className="tiny muted">1. Fixed Govt Fees (0% markup)</div>
+                    <div style={{ fontSize: 17, fontWeight: 800, color: '#0481C4' }}>
+                      <AnimatedNumber value={est.pass_through_total} prefix="AED " decimals={2} />
                     </div>
                   </div>
-                  <div style={{ background: '#F8FAFC', padding: '10px 12px', borderRadius: 8, border: '1px solid #E2E8F0' }}>
-                    <div className="tiny muted">Authority &amp; Courier (0% markup)</div>
-                    <div style={{ fontSize: 17, fontWeight: 800, color: '#0F172A' }}>
-                      <AnimatedNumber value={est.pass_through_total} prefix="AED " decimals={2} />
+                  <div style={{ background: '#ECFEFC', padding: '10px 12px', borderRadius: 10, border: '1px solid #99F6E4' }}>
+                    <div className="tiny muted">2. Platform Fee + 5% VAT</div>
+                    <div style={{ fontSize: 17, fontWeight: 800, color: '#0B877D' }}>
+                      <AnimatedNumber value={est.subtotal_fee + est.vat} prefix="AED " decimals={2} />
                     </div>
                   </div>
                 </div>
                 {est.authority_estimate_days && (
                   <div className="tiny muted row gap-s">
-                    <Clock size={13} color="#0D7377" />
+                    <Clock size={13} color="#0B877D" />
                     <span>Estimated processing window: <b>{est.authority_estimate_days.min}–{est.authority_estimate_days.max} working days</b></span>
                   </div>
                 )}
@@ -304,7 +304,7 @@ export function ExecutionPipelineShowcase() {
             onClick={() => setActive(idx)}
           >
             <div className="pipeline-step-num">STAGE {st.num}</div>
-            <b style={{ display: 'block', fontSize: 15, color: '#0F172A' }}>{st.short}</b>
+            <b style={{ display: 'block', fontSize: 15, color: '#0F2544' }}>{st.short}</b>
             <span className="tiny muted" style={{ display: 'block', marginTop: 3 }}>{st.title}</span>
           </button>
         ))}
@@ -314,19 +314,19 @@ export function ExecutionPipelineShowcase() {
         <div className="card" style={{ padding: 26, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <TransitionPanel activeIndex={active}>
             <div>
-              <div className="tiny" style={{ fontFamily: 'var(--em-font-mono)', fontWeight: 700, color: '#0D7377', marginBottom: 8 }}>
+              <div className="tiny" style={{ fontFamily: 'var(--em-font-mono)', fontWeight: 700, color: '#0B877D', marginBottom: 8 }}>
                 EXECUTION STAGE {stage.num} OF 04 · {stage.short.toUpperCase()}
               </div>
-              <h3 style={{ fontSize: 22, letterSpacing: '-0.025em', marginBottom: 10, color: '#0F172A' }}>{stage.title}</h3>
+              <h3 style={{ fontSize: 22, letterSpacing: '-0.025em', marginBottom: 10, color: '#0F2544' }}>{stage.title}</h3>
               <p className="muted" style={{ fontSize: 14.5, lineHeight: 1.72, marginBottom: 18 }}>{stage.body}</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: '10px 12px' }}>
                   <div className="tiny muted">Stage Output</div>
-                  <b style={{ fontSize: 12.5, color: '#0F172A' }}>{stage.deliverable}</b>
+                  <b style={{ fontSize: 12.5, color: '#0F2544' }}>{stage.deliverable}</b>
                 </div>
                 <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: '10px 12px' }}>
                   <div className="tiny muted">Service Standard</div>
-                  <b style={{ fontSize: 12.5, color: '#0D7377' }}>{stage.sla}</b>
+                  <b style={{ fontSize: 12.5, color: '#0B877D' }}>{stage.sla}</b>
                 </div>
               </div>
             </div>
@@ -344,7 +344,7 @@ export function ExecutionPipelineShowcase() {
         <div className="card" style={{ padding: 26 }}>
           <div className="row between" style={{ marginBottom: 10 }}>
             <div>
-              <div className="tiny" style={{ fontWeight: 700, color: '#0D7377', letterSpacing: '.08em', textTransform: 'uppercase' }}>Pre-Collection Readiness</div>
+              <div className="tiny" style={{ fontWeight: 700, color: '#0B877D', letterSpacing: '.08em', textTransform: 'uppercase' }}>Pre-Collection Readiness</div>
               <h3 style={{ margin: '4px 0 0', fontSize: 18 }}>Verify before courier pickup</h3>
             </div>
             <span className="badge green">{doneCount} / {CHECKLIST_DEFAULT.length} ready</span>
@@ -371,10 +371,10 @@ export function ExecutionPipelineShowcase() {
                     type="checkbox"
                     checked={on}
                     onChange={() => setChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
-                    style={{ marginTop: 3, width: 16, height: 16, accentColor: '#0D7377' }}
+                    style={{ marginTop: 3, width: 16, height: 16, accentColor: '#0B877D' }}
                   />
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>{item.label}</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: '#0F2544' }}>{item.label}</div>
                     <div className="tiny muted">{item.note}</div>
                   </div>
                 </label>
@@ -627,7 +627,7 @@ export function InteractiveChainBuilder({ intelligence }) {
    ============================================================================ */
 export function GovernanceComplianceCard({ compliance }) {
   const items = compliance || [
-    { code: 'DET-8299.85', title: 'Documents Clearing Services Framework' },
+    { code: 'DET-8299003', title: 'Documents Clearing Services Framework (8299.85)' },
     { code: 'CBUAE-RPSCS', title: 'CBUAE Circular 15/2021 Split-Payment Escrow' },
     { code: 'LAW-14-2023', title: 'UAE Digital Commerce Law — Zero Hidden Surcharges' },
     { code: 'PDPL-45-2021', title: 'UAE PDPL Encrypted Document Vault' },
@@ -637,15 +637,15 @@ export function GovernanceComplianceCard({ compliance }) {
     <div className="governance-card">
       <div className="row between" style={{ marginBottom: 12 }}>
         <div className="row gap-s">
-          <BadgeCheck size={19} color="#0D7377" />
-          <b style={{ fontSize: 15, color: '#0F172A' }}>UAE Statutory Governance &amp; Accountability</b>
+          <BadgeCheck size={19} color="#0B877D" />
+          <b style={{ fontSize: 15, color: '#0F2544' }}>UAE Statutory Governance &amp; Accountability</b>
         </div>
         <span className="badge green">Private Facilitator</span>
       </div>
       <div className="col" style={{ gap: 8 }}>
         {items.map((it) => (
           <div key={it.code} className="row between" style={{ padding: '8px 10px', borderRadius: 8, background: '#F8FAFC', border: '1px solid #E2E8F0', gap: 8, flexWrap: 'nowrap' }}>
-            <div style={{ fontSize: 12.5, fontWeight: 600, color: '#0F172A' }}>{it.title}</div>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: '#0F2544' }}>{it.title}</div>
             <span className="kbd-chip" style={{ flexShrink: 0 }}>{it.code}</span>
           </div>
         ))}
@@ -668,14 +668,14 @@ export function CardStatusListTracker() {
   return (
     <div className="status-list-card">
       <div className="row between" style={{ marginBottom: 8 }}>
-        <b style={{ fontSize: 14, color: '#0F172A' }}>Chain-of-Custody Audit Trail</b>
+        <b style={{ fontSize: 14, color: '#0F2544' }}>Chain-of-Custody Audit Trail</b>
         <span className="badge">Dual-Party Proof</span>
       </div>
       {SAMPLE_CUSTODY.map((row) => (
         <div key={row.stage} className="status-list-row">
-          <FileCheck2 size={16} color={row.kind === 'green' ? '#0D7377' : row.kind === 'blue' ? '#1D4ED8' : '#B45309'} />
+          <FileCheck2 size={16} color={row.kind === 'green' ? '#0B877D' : row.kind === 'blue' ? '#1D4ED8' : '#B45309'} />
           <div className="grow">
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A' }}>{row.stage}</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#0F2544' }}>{row.stage}</div>
             <div className="tiny muted">{row.owner}</div>
           </div>
           <span className={`badge ${row.kind}`}>{row.status}</span>
@@ -751,7 +751,7 @@ export function WelcomeOnboardingModal({ open, onClose }) {
                       gap: 14,
                       padding: '12px 14px',
                       borderRadius: 10,
-                      border: `1.5px solid ${active ? '#0D7377' : '#E2E8F0'}`,
+                      border: `1.5px solid ${active ? '#0B877D' : '#E2E8F0'}`,
                       background: active ? '#F0FDFA' : '#FFFFFF',
                       textAlign: 'start',
                       cursor: 'pointer',
@@ -759,10 +759,10 @@ export function WelcomeOnboardingModal({ open, onClose }) {
                   >
                     <div className="mega-item-icon"><IconComp size={17} /></div>
                     <div className="grow">
-                      <b style={{ display: 'block', fontSize: 13.5, color: '#0F172A' }}>{t.title}</b>
+                      <b style={{ display: 'block', fontSize: 13.5, color: '#0F2544' }}>{t.title}</b>
                       <span className="tiny muted">{t.desc}</span>
                     </div>
-                    {active && <Check size={17} color="#0D7377" />}
+                    {active && <Check size={17} color="#0B877D" />}
                   </button>
                 );
               })}

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.emirattest.app.ui.components.BottomWavePanel
 import com.emirattest.app.ui.components.SquircleIconBadge
+import com.emirattest.app.ui.components.emirattestInputColors
 import com.emirattest.app.ui.theme.*
 import com.emirattest.app.viewmodel.AppUiState
 import com.emirattest.app.viewmodel.EmirattestViewModel
@@ -80,13 +81,13 @@ fun DeskChatScreen(
                 }
                 SquircleIconBadge(
                     icon = Icons.Rounded.SupportAgent,
-                    bgColor = CoralSoft,
-                    tintColor = CoralAction,
+                    bgColor = TealSoft,
+                    tintColor = EmirattestTeal,
                     size = 42.dp,
                     badgeDotColor = EmirattestTeal
                 )
                 Column(Modifier.weight(1f)) {
-                    Text("Emirattest Live Desk", fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = InkPrimary)
+                    Text("emirattest.com Live Desk", fontFamily = BricolageGrotesqueFamily, fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = InkPrimary)
                     Text("Online · Bilingual EN / AR", fontSize = 12.sp, color = EmirattestTeal, fontWeight = FontWeight.Medium)
                 }
                 IconButton(onClick = onOpenCall) {
@@ -123,12 +124,12 @@ fun DeskChatScreen(
                         Spacer(Modifier.width(8.dp))
                     }
                     Surface(
-                        color = if (msg.fromUser) CoralAction else SurfaceWhite,
+                        color = if (msg.fromUser) EmirattestTeal else SurfaceWhite,
                         shape = RoundedCornerShape(
-                            topStart = 18.dp,
-                            topEnd = 18.dp,
-                            bottomStart = if (msg.fromUser) 18.dp else 4.dp,
-                            bottomEnd = if (msg.fromUser) 4.dp else 18.dp
+                            topStart = 16.dp,
+                            topEnd = 16.dp,
+                            bottomStart = if (msg.fromUser) 16.dp else 4.dp,
+                            bottomEnd = if (msg.fromUser) 4.dp else 16.dp
                         ),
                         modifier = Modifier.widthIn(max = 280.dp)
                     ) {
@@ -189,13 +190,8 @@ fun DeskChatScreen(
                 placeholder = { Text("Write a message...", fontSize = 13.5.sp, color = InkMuted) },
                 singleLine = true,
                 modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(22.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SurfaceWhite,
-                    unfocusedContainerColor = SurfaceWhite,
-                    focusedBorderColor = CoralAction,
-                    unfocusedBorderColor = SoftBorder
-                )
+                shape = RoundedCornerShape(ButtonRadius),
+                colors = emirattestInputColors()
             )
             IconButton(
                 onClick = {
@@ -205,26 +201,26 @@ fun DeskChatScreen(
                 },
                 enabled = draft.isNotBlank() && !state.chatBusy,
                 modifier = Modifier
-                    .size(46.dp)
-                    .clip(CircleShape)
-                    .background(CoralAction)
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(ButtonRadius))
+                    .background(EmirattestTeal)
             ) {
                 Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "Send", tint = Color.White, modifier = Modifier.size(20.dp))
             }
         }
 
-        // Signature Bottom Navy S-Curve Action Dock with 4 Colorful Rounded-Square Tiles (Matches Reference!)
+        // Unified Bottom Navy S-Curve Action Dock
         BottomWavePanel(
             curveHeight = 28.dp,
             aboveColor = FrostBg,
-            containerColor = MidnightNavy
+            containerColor = MidnightNavyDeep
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                DockActionTile(Icons.Rounded.CameraAlt, "Safe Scan", CoralAction, onJumpVault)
-                DockActionTile(Icons.Rounded.Calculate, "Fees", RoyalPurple, onJumpVault)
+                DockActionTile(Icons.Rounded.CameraAlt, "Safe Scan", EmirattestTeal, onJumpVault)
+                DockActionTile(Icons.Rounded.Calculate, "Fees", CeruleanBlue, onJumpVault)
                 DockActionTile(Icons.Rounded.Person, "Account", CobaltBlue, onOpenProfile)
                 DockActionTile(Icons.Rounded.Call, "Dubai Desk", AmberGold, onOpenCall)
             }

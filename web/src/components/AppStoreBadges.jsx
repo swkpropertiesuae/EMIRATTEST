@@ -11,8 +11,8 @@ import { useAction, useToast } from '../ui.jsx';
 export const ANDROID_APK_URL = '/downloads/emirattest-v2.0.0.apk';
 export const ANDROID_APK_FILENAME = 'emirattest-v2.0.0.apk';
 export const ANDROID_APK_VERSION = 'v2.0.0';
-export const ANDROID_APK_SIZE = '1.59 MB';
-export const ANDROID_APK_SHA256 = '0DEA536B7C614EAB06AFE73201324AD7FD89136B69D79A0ED62A3968E1C2E7AE';
+export const ANDROID_APK_SIZE = '1.82 MB';
+export const ANDROID_APK_SHA256 = 'C9188B4458A8DBB65747BB9C352FE56B16E6FF760456220D9E7FD264E75A09DA';
 
 /* Authentic 4-Color Google Play Vector Icon */
 export function PlayStoreIcon({ size = 24 }) {
@@ -215,7 +215,7 @@ export function StoreDownloadModal({ mode, onSwitchMode, onClose }) {
                   className="apk-primary-dl-btn"
                   onClick={() => {
                     setDownloaded(true);
-                    toast('Downloading emirattest-v2.0.0.apk (1.59 MB)…', 'good');
+                    toast('Downloading emirattest-v2.0.0.apk (1.82 MB)…', 'good');
                   }}
                 >
                   <PlayStoreIcon size={22} />
@@ -233,7 +233,7 @@ export function StoreDownloadModal({ mode, onSwitchMode, onClose }) {
                     <div className="apk-step-box tone-1">
                       <span>01</span>
                       <b>Tap Download APK</b>
-                      <p>Downloads the signed 1.59 MB official release directly from emirattest.com.</p>
+                      <p>Downloads the signed 1.82 MB official release directly from emirattest.com.</p>
                     </div>
                     <div className="apk-step-box tone-2">
                       <span>02</span>
@@ -374,7 +374,7 @@ export function AndroidApkDownloadPage() {
               href={ANDROID_APK_URL}
               download={ANDROID_APK_FILENAME}
               className="apk-primary-dl-btn"
-              onClick={() => toast('Downloading emirattest-v2.0.0.apk (1.59 MB)…', 'good')}
+              onClick={() => toast('Downloading emirattest-v2.0.0.apk (1.82 MB)…', 'good')}
             >
               <PlayStoreIcon size={24} />
               <span>

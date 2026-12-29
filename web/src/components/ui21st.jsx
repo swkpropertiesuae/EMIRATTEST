@@ -188,7 +188,7 @@ export function RadioGroupCards({ options, value, onChange, name }) {
           >
             <div className="row between" style={{ gap: 6, flexWrap: 'nowrap' }}>
               <b>{opt.label}</b>
-              {selected && <Check size={14} color="#0D7377" />}
+              {selected && <Check size={14} color="#0B877D" />}
             </div>
             {opt.desc && <small>{opt.desc}</small>}
           </motion.button>
@@ -239,8 +239,8 @@ export function CustomSelect({ label, value, onChange, options, id }) {
           cursor: 'pointer',
           fontSize: 13.5,
           fontWeight: 600,
-          color: '#0F172A',
-          borderColor: open ? '#0D7377' : '#CBD5E1',
+          color: '#0F2544',
+          borderColor: open ? '#0B877D' : '#CBD5E1',
           boxShadow: open ? '0 0 0 3px rgba(13, 115, 119, 0.12)' : 'none',
         }}
       >
@@ -296,7 +296,7 @@ export function CustomSelect({ label, value, onChange, options, id }) {
                     border: 0,
                     borderRadius: 7,
                     background: selected ? '#F0FDFA' : 'transparent',
-                    color: selected ? '#09565A' : '#0F172A',
+                    color: selected ? '#09565A' : '#0F2544',
                     fontSize: 13,
                     fontWeight: selected ? 700 : 500,
                     textAlign: 'start',
@@ -304,7 +304,7 @@ export function CustomSelect({ label, value, onChange, options, id }) {
                   }}
                 >
                   <span>{opt.label}</span>
-                  {selected && <Check size={14} color="#0D7377" style={{ flexShrink: 0 }} />}
+                  {selected && <Check size={14} color="#0B877D" style={{ flexShrink: 0 }} />}
                 </button>
               );
             })}
@@ -527,7 +527,7 @@ export function CommandPalette({ open, onClose }) {
             transition={{ duration: 0.18 }}
           >
             <div className="cmd-head">
-              <Search size={18} color="#0D7377" />
+              <Search size={18} color="#0B877D" />
               <input
                 ref={inputRef}
                 value={q}

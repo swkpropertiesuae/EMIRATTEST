@@ -132,7 +132,7 @@ function BenchmarkTab({ data, onJump }) {
                 </div>
                 <h3 style={{ fontSize: 17 }}>{item.title}</h3>
                 <p className="tiny muted" style={{ marginBottom: 8 }}><b>Common Issue:</b> {item.industry_pain}</p>
-                <p className="small" style={{ color: '#0F172A', marginBottom: 14 }}><b>Emirattest Control:</b> {item.emirattest_crack}</p>
+                <p className="small" style={{ color: '#0F2544', marginBottom: 14 }}><b>Emirattest Control:</b> {item.emirattest_crack}</p>
                 <button
                   type="button"
                   className="btn sm"
@@ -250,14 +250,14 @@ function PreflightTab() {
             <div className="row between" style={{ background: '#F8FAFC', padding: 16, borderRadius: 12 }}>
               <div>
                 <div className="tiny muted">Pre-Submission Readiness Score</div>
-                <div style={{ fontSize: 34, fontWeight: 800, color: res.readiness_score >= 80 ? '#0D7377' : res.readiness_score >= 55 ? '#b7791f' : '#B91C1C' }}>
+                <div style={{ fontSize: 34, fontWeight: 800, color: res.readiness_score >= 80 ? '#0B877D' : res.readiness_score >= 55 ? '#b7791f' : '#B91C1C' }}>
                   <AnimatedNumber value={res.readiness_score} suffix=" / 100" />
                 </div>
               </div>
               {res.estimated_waste_prevented_aed > 0 && (
                 <div style={{ textAlign: 'end' }}>
                   <div className="tiny muted">Avoided Re-Submission Cost</div>
-                  <b style={{ fontSize: 18, color: '#0D7377' }}>~AED {res.estimated_waste_prevented_aed}</b>
+                  <b style={{ fontSize: 18, color: '#0B877D' }}>~AED {res.estimated_waste_prevented_aed}</b>
                 </div>
               )}
             </div>
@@ -384,7 +384,7 @@ function QuoteXrayTab() {
                   <tr><td>Official Government Pass-Through (0% commission)</td><td className="num"><b>AED {res.breakdown.official_govt_pass_through_aed}</b></td></tr>
                   <tr><td>Two-Way UAE Sealed Courier ({res.emirate})</td><td className="num">AED {res.breakdown.actual_courier_two_way_aed}</td></tr>
                   <tr><td>Emirattest Fixed Coordination + 5% VAT</td><td className="num">AED {res.breakdown.emirattest_service_fee_aed + res.breakdown.emirattest_vat_5pct_aed}</td></tr>
-                  <tr style={{ background: '#F0FDFA' }}><td><b>Emirattest Transparent Total</b></td><td className="num"><b style={{ color: '#0D7377' }}>AED {res.breakdown.emirattest_total_aed}</b></td></tr>
+                  <tr style={{ background: '#F0FDFA' }}><td><b>Emirattest Transparent Total</b></td><td className="num"><b style={{ color: '#0B877D' }}>AED {res.breakdown.emirattest_total_aed}</b></td></tr>
                   <tr><td>Quoted Total ({res.competitor_name})</td><td className="num"><b>AED {res.competitor_quote_aed}</b></td></tr>
                   <tr><td>Implied Intermediary Margin</td><td className="num"><b style={{ color: '#B91C1C' }}>AED {res.breakdown.implied_competitor_service_and_padding_aed} ({res.breakdown.markup_pct_over_official}%)</b></td></tr>
                 </tbody>
@@ -394,7 +394,7 @@ function QuoteXrayTab() {
               <h4 style={{ marginBottom: 6 }}>CBUAE Circular 15/2021 Split-Escrow Milestones</h4>
               {res.escrow_milestones.map((m) => (
                 <div key={m.milestone} className="tiny muted" style={{ padding: '5px 0', borderBottom: '1px solid var(--em-border)' }}>
-                  <b style={{ color: '#0F172A' }}>{m.milestone}:</b> {m.release}
+                  <b style={{ color: '#0F2544' }}>{m.milestone}:</b> {m.release}
                 </div>
               ))}
             </div>
@@ -468,7 +468,7 @@ function DigitalBridgeTab() {
             </div>
             <div className="row between" style={{ background: '#F8FAFC', padding: 14, borderRadius: 10 }}>
               <div><div className="tiny muted">Estimated Turnaround</div><b>{res.turnaround}</b></div>
-              <div style={{ textAlign: 'end' }}><div className="tiny muted">Routing Advantage</div><b style={{ color: '#0D7377', fontSize: 13 }}>{res.savings}</b></div>
+              <div style={{ textAlign: 'end' }}><div className="tiny muted">Routing Advantage</div><b style={{ color: '#0B877D', fontSize: 13 }}>{res.savings}</b></div>
             </div>
             {res.e_apostille_trap_alert && <Alert kind="bad"><b><ShieldAlert size={14} style={{ verticalAlign: -2 }} /> </b>{res.e_apostille_trap_alert}</Alert>}
             {res.dataflow_and_recognition_note && <Alert kind="info">{res.dataflow_and_recognition_note}</Alert>}
@@ -479,7 +479,7 @@ function DigitalBridgeTab() {
                   <div key={st} className="stage">
                     <span className="n">{idx + 1}</span>
                     <b style={{ fontSize: 13.5 }}>{st}</b>
-                    <CheckCircle2 size={16} color="#0D7377" />
+                    <CheckCircle2 size={16} color="#0B877D" />
                   </div>
                 ))}
               </div>
@@ -689,7 +689,7 @@ function LiveProvidersTab() {
                   Service + 5% VAT: <b>AED {p.quote.coordination_fee_aed + p.quote.vat_5pct_aed}</b> · Official Pass-Through: <b>AED {p.quote.official_pass_through_aed}</b>
                 </div>
                 <div className="row between mt">
-                  <b style={{ fontSize: 19, color: '#0D7377' }}>AED {p.quote.total_aed}</b>
+                  <b style={{ fontSize: 19, color: '#0B877D' }}>AED {p.quote.total_aed}</b>
                   <Btn to={`/app/new?service=${f.serviceSlug}`} size="sm">Select Desk →</Btn>
                 </div>
               </Card>

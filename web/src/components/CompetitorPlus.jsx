@@ -479,7 +479,7 @@ const REGION_THEME = {
   'North America & Oceania': { bg: '#0284C7', soft: '#F0F9FF', border: '#7DD3FC', text: '#0369A1', pillBg: '#0284C7' },
   'Asia-Pacific': { bg: '#059669', soft: '#ECFDF5', border: '#6EE7B7', text: '#047857', pillBg: '#059669' },
   'Middle East & Africa': { bg: '#0B877D', soft: '#ECFEFC', border: '#5EEAD4', text: '#0F766E', pillBg: '#0B877D' },
-  'Outbound Apostille': { bg: '#4F46E5', soft: '#EEF2FF', border: '#A5B4FC', text: '#4338CA', pillBg: '#4F46E5' },
+  'UAE & Outbound': { bg: '#4F46E5', soft: '#EEF2FF', border: '#A5B4FC', text: '#4338CA', pillBg: '#4F46E5' },
 };
 
 export const COUNTRY_CORRIDORS = [
@@ -576,7 +576,7 @@ export const COUNTRY_CORRIDORS = [
   {
     code: 'PH',
     name: 'Philippines → UAE',
-    region: 'South Asia',
+    region: 'Asia-Pacific',
     photo: '/images/mohesr-graduate-dubai.webp',
     timeline: '10–20 working days',
     mofaInUaeDays: '1–2 working days once in UAE',
@@ -790,38 +790,39 @@ export const COUNTRY_CORRIDORS = [
     serviceSlug: 'personal-attestation',
   },
   {
-    code: 'AP',
-    name: 'Outbound → Hague Apostille Worldwide',
-    region: 'Outbound Apostille',
+    code: 'AE',
+    name: 'UAE MOFA & Hague Apostille',
+    region: 'UAE & Outbound',
     photo: '/images/global-apostille-network.webp',
-    timeline: '3–10 working days (jurisdiction-dependent)',
-    mofaInUaeDays: 'Single-stage where Apostille accepted',
-    fixedGovtUae: 'Exact competent authority Apostille tariff (0% markup)',
-    platformFee: 'AED 39 Direct · AED 19 B2B',
+    timeline: '2 hrs (Digital) – 2 working days',
+    mofaInUaeDays: 'Same-day digital (~2 hrs) or 1–2 days paper',
+    fixedGovtUae: 'UAE MOFA AED 150 (Personal/eDAS) · AED 2,000 (Corporate POA) · 0% markup',
+    platformFee: 'AED 39 Direct (up to 5 docs) · AED 19 B2B',
     steps: [
-      'Confirm destination country is an active 1961 Hague Apostille Convention signatory',
-      'Notarisation / Local Competent Authority Authentication',
-      'Single-Stage Hague Apostille Issuance (bilateral embassy legalisation bypassed)',
-      'Optional Sworn Legal Translation if destination language differs',
+      'Verify if online-issued UAE certificate (must use digital paperless MOFA — never print)',
+      'Confirm prior UAE Embassy stamp if document was issued outside the UAE',
+      'UAE MOFA Attestation (or single-stage Outbound Hague Apostille for Hague destinations)',
+      'Optional UAE MOJ Sworn Legal Translation (AED 29 / page)',
     ],
-    rejectionTrap: 'Verify whether your destination authority accepts an electronic e-Apostille or mandates a physical paper Apostille ribbon before ordering.',
-    serviceSlug: 'educational-attestation',
+    rejectionTrap: 'UAE Paperless Rule: Do not print digital UAE birth, death, or Police Clearance (PCC) certificates for physical paper MOFA. For outbound Hague destinations, verify e-Apostille vs physical ribbon acceptance.',
+    serviceSlug: 'personal-attestation',
   },
 ];
 
-const REGIONS = ['All', 'South Asia', 'UK & Europe', 'North America & Oceania', 'Asia-Pacific', 'Middle East & Africa', 'Outbound Apostille'];
+const REGIONS = ['All', 'South Asia', 'UK & Europe', 'North America & Oceania', 'Asia-Pacific', 'Middle East & Africa', 'UAE & Outbound'];
 
 export function CountryCorridorHub({ compact = false, externalCode = null }) {
   const nav = useNavigate();
   const [region, setRegion] = useState('All');
   const [query, setQuery] = useState('');
-  const [selectedCode, setSelectedCode] = useState(externalCode || 'IN');
+  const [selectedCode, setSelectedCode] = useState(externalCode === 'AP' ? 'AE' : (externalCode || 'IN'));
 
   useEffect(() => {
-    if (externalCode && COUNTRY_CORRIDORS.some((c) => c.code === externalCode)) {
+    const normalized = externalCode === 'AP' ? 'AE' : externalCode;
+    if (normalized && COUNTRY_CORRIDORS.some((c) => c.code === normalized)) {
       setRegion('All');
       setQuery('');
-      setSelectedCode(externalCode);
+      setSelectedCode(normalized);
     }
   }, [externalCode]);
 
@@ -933,8 +934,8 @@ export function CountryCorridorHub({ compact = false, externalCode = null }) {
               <div className="country-detail-head">
                 <div className="row gap-s" style={{ alignItems: 'center', marginBottom: 8 }}>
                   <CorridorFlagPair
-                    originCode={active.code === 'AP' ? 'ae' : active.code.toLowerCase()}
-                    destCode={active.code === 'AP' ? 'ap' : 'ae'}
+                    originCode={active.code.toLowerCase()}
+                    destCode={active.code === 'AE' ? 'ap' : 'ae'}
                     size="sm"
                     dark
                   />

@@ -107,6 +107,17 @@ object EmirattestCatalog {
             summaryNote = "Digital UAE MOFA eDAS 2.0 trade attestation · no pickup needed"
         ),
         QuickCalcTrack(
+            id = "b2b",
+            shortLabel = "Corporate B2B",
+            flagRes = R.drawable.flag_ae,
+            serviceSlug = "personal-attestation",
+            govtLabel = "UAE MOFA official personal / academic stamp",
+            govtAed = 150,
+            platformDirectAed = 19,
+            platformB2bAed = 19,
+            summaryNote = "HR, typing centre & agency volume desk · fixed exact official receipts"
+        ),
+        QuickCalcTrack(
             id = "moj",
             shortLabel = "MOJ Translation",
             flagRes = R.drawable.flag_ae,
@@ -120,12 +131,12 @@ object EmirattestCatalog {
     )
 
     val popularDocs: List<SimpleDocService> = listOf(
-        SimpleDocService("degree", "Degree Certificate", "Employment & Golden Visa", "AED 150 MOFA + AED 39", "India Delhi chain: AED 350 govt + AED 39", "educational", "india-uae"),
-        SimpleDocService("family", "Marriage & Birth", "UAE Family Visa", "AED 150 MOFA + AED 39", "Digital UAE birth certs use paperless MOFA", "personal", "mofa-only"),
-        SimpleDocService("moj", "MOJ Legal Translation", "Arabic ⇄ English", "AED 29 / page", "Court & Ministry sworn · B2B AED 24/pg", "translation", "moj"),
-        SimpleDocService("poa", "Commercial & POA", "Corporate & eDAS", "AED 2,000 POA · AED 150 eDAS", "+ AED 39 Direct / AED 19 B2B fee", "commercial", "commercial"),
-        SimpleDocService("pcc", "Police Clearance (PCC)", "Paperless MOFA", "AED 150 MOFA + AED 39", "Do not print online PCCs — digital only", "personal", "mofa-only"),
-        SimpleDocService("mohesr", "MOHESR Equivalency", "University Recognition", "AED 99 Scoped Desk", "PSV AED 350 + MOHESR official fees (0% markup)", "educational", "india-uae")
+        SimpleDocService("degree", "Degree Certificate Attestation", "Employment & Golden Visa", "AED 150 MOFA + AED 39", "India full Delhi chain: AED 350 fixed govt + AED 39", "educational", "india-uae"),
+        SimpleDocService("family", "Marriage & Birth Certificate", "UAE Family & Spouse Visa", "AED 150 MOFA + AED 39", "Paperless digital UAE MOFA supported (~2 hrs)", "personal", "mofa-only"),
+        SimpleDocService("moj", "MOJ Certified Legal Translation", "Arabic ⇄ English Sworn", "AED 29 / page", "Corporate B2B volume: AED 24 / page", "translation", "moj"),
+        SimpleDocService("poa", "Commercial, POA & eDAS 2.0", "Corporate & Trade Docs", "AED 2,000 POA · AED 150 eDAS", "+ AED 39 Direct / AED 19 B2B platform fee", "commercial", "commercial"),
+        SimpleDocService("mohesr", "MOHESR Degree Equivalency", "Higher Education Recognition", "AED 99 Scoped Support", "Official PSV & MOHESR receipts at 0% markup", "educational", "india-uae"),
+        SimpleDocService("pcc", "Police Clearance (PCC) & Apostille", "Paperless & Worldwide", "AED 150 MOFA + AED 39", "Digital UAE PCC · Outbound Hague Apostille", "personal", "mofa-only")
     )
 
     val corridors: List<CountryCorridor> = listOf(
@@ -169,7 +180,7 @@ object EmirattestCatalog {
             code = "US",
             shortName = "USA",
             fullName = "United States → UAE",
-            region = "North America",
+            region = "North America & Oceania",
             flagRes = R.drawable.flag_us,
             timeline = "15–35 working days",
             fixedGovtAed = 320,
@@ -223,7 +234,7 @@ object EmirattestCatalog {
             code = "CA",
             shortName = "Canada",
             fullName = "Canada → UAE",
-            region = "North America",
+            region = "North America & Oceania",
             flagRes = R.drawable.flag_ca,
             timeline = "12–28 working days",
             fixedGovtAed = 300,
@@ -241,7 +252,7 @@ object EmirattestCatalog {
             code = "AU",
             shortName = "Australia",
             fullName = "Australia → UAE",
-            region = "Oceania",
+            region = "North America & Oceania",
             flagRes = R.drawable.flag_au,
             timeline = "10–20 working days",
             fixedGovtAed = 300,
