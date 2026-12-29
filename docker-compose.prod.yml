@@ -1,0 +1,65 @@
+# Enterprise Production Stack Mirror (Staging / On-Prem / Single-Host Docker Validation)
+# For full multi-AZ AWS production (ALB + ECS Fargate + RDS PostgreSQL + CloudFront + WAF + S3 + Sentry),
+# deploy infra/aws/terraform/.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+        VITE_SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+        VITE_SENTRY_RELEASE: ${SENTRY_RELEASE:-emirattest@1.0.0}
+    image: emirattest-app:latest
+    ports:
+      - "8787:8787"
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      DEMO_MODE: "0"
+      REQUIRE_STAFF_MFA: "1"
+      DATA_DIR: /data
+      DATABASE_URL: postgres://${POSTGRES_USER:-emirattest}:${POSTGRES_PASSWORD:-change_me_strong}@postgres:5432/${POSTGRES_DB:-emirattest}
+      CLAMD_HOST: clamav
+      CLAMD_PORT: "3310"
+      CLAMD_REQUIRED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clamav:
+        condition: service_started
+    volumes:
+      - emirattest-data:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-emirattest}
+      POSTGRES_USER: ${POSTGRES_USER:-emirattest}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong}
+    volumes:
+      - emirattest-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-emirattest} -d ${POSTGRES_DB:-emirattest}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+
+volumes:
+  emirattest-data:
+  emirattest-pgdata:

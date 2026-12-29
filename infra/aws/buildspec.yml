@@ -1,0 +1,31 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Logging in to Amazon ECR in $AWS_DEFAULT_REGION..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_REPO_URI
+      - IMAGE_TAG=$(date +%Y%m%d%H%M%S)
+  build:
+    commands:
+      - echo "Building Emirattest.com production Docker container (Node 22 LTS)..."
+      - docker build -t $ECR_REPO_URI:latest -t $ECR_REPO_URI:$IMAGE_TAG .
+      - echo "Extracting compiled Vite frontend from container..."
+      - docker create --name emt_extract $ECR_REPO_URI:latest
+      - rm -rf ./compiled_web_dist
+      - docker cp emt_extract:/app/web/dist ./compiled_web_dist
+      - docker rm emt_extract
+  post_build:
+    commands:
+      - echo "Pushing production container to Amazon ECR..."
+      - docker push $ECR_REPO_URI:latest
+      - docker push $ECR_REPO_URI:$IMAGE_TAG
+      - echo "Syncing compiled frontend to S3 Frontend Bucket..."
+      - aws s3 sync ./compiled_web_dist s3://$FRONTEND_BUCKET --delete --exclude "index.html" --exclude "sw.js" --cache-control "public,max-age=31536000,immutable"
+      - aws s3 cp ./compiled_web_dist/index.html s3://$FRONTEND_BUCKET/index.html --cache-control "no-cache,no-store,must-revalidate"
+      - aws s3 cp ./compiled_web_dist/sw.js s3://$FRONTEND_BUCKET/sw.js --cache-control "no-cache,no-store,must-revalidate"
+      - echo "Invalidating CloudFront CDN cache..."
+      - aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_ID --paths "/*"
+      - echo "Deploying ECS Fargate service (desired count ${TARGET_ECS_COUNT:-1})..."
+      - aws ecs update-service --cluster $ECS_CLUSTER --service $ECS_SERVICE --desired-count ${TARGET_ECS_COUNT:-1} --force-new-deployment --region $AWS_DEFAULT_REGION
+      - echo "Emirattest.com AWS deployment complete!"

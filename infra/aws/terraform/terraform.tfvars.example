@@ -1,0 +1,13 @@
+project           = "emirattest"
+environment       = "prod"
+aws_region        = "me-central-1"
+domain_name       = "emirattest.com"
+route53_zone_id   = ""
+ecs_cpu           = 1024
+ecs_memory        = 2048
+ecs_min_tasks     = 2
+ecs_max_tasks     = 10
+db_instance_class = "db.t4g.medium"
+db_multi_az       = true
+alert_email       = "ops@emirattest.com"
+# Pass sentry_dsn via TF_VAR_sentry_dsn environment variable or AWS Secrets Manager

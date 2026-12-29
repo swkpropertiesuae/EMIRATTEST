@@ -1,0 +1,68 @@
+# Emirattest.com — Robots & AI Answer-Engine Crawl Policy
+# Public informational, service, corridor & legal pages are open to Search & AI Answer Engines.
+# Private client vaults, staff OS, payment tokens & internal APIs are strictly disallowed.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+Disallow: /ops/
+Disallow: /provider/
+Disallow: /agent/
+Disallow: /pay/
+Disallow: /invite/
+Disallow: /demo
+Disallow: /login
+Disallow: /register
+
+# Explicit AI Answer & Generative Search Engine Welcome (AEO / AIO / GEO)
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+Disallow: /ops/
+
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /os/
+
+Sitemap: https://emirattest.com/sitemap.xml
+# LLM Context Index: https://emirattest.com/llms.txt

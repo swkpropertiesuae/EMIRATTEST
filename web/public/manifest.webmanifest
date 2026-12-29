@@ -1,0 +1,27 @@
+{
+  "id": "com.emirattest.app",
+  "name": "emirattest.com — Attested in the UAE. Accepted Worldwide.",
+  "short_name": "emirattest",
+  "description": "UAE MOFA attestation, worldwide Hague Apostille routing, MOJ legal translation, Golden Visa & PRO coordination — with Zero-Storage document check.",
+  "start_url": "/mobile",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F2544",
+  "categories": ["business", "productivity", "utilities"],
+  "lang": "en-AE",
+  "dir": "auto",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Zero-Storage Safe Scan", "short_name": "Safe Scan", "url": "/mobile" },
+    { "name": "Track Case", "short_name": "Track", "url": "/track" },
+    { "name": "Fee Calculator", "short_name": "Calculator", "url": "/calculator" },
+    { "name": "Emirattest OS (Staff)", "short_name": "Staff OS", "url": "/os" }
+  ]
+}

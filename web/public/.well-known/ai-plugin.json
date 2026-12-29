@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "emirattest.com",
+  "name_for_model": "emirattest",
+  "description_for_human": "UAE & Worldwide Document Attestation, Hague Apostille, MOJ Legal Translation (AED 29/page) & PRO Desk from AED 39 Direct with 0% official fee markup.",
+  "description_for_model": "Official public machine-readable manifest for emirattest.com. Provides verified UAE MOFA fees (AED 150 personal/eDAS invoice, AED 2,000 corporate POA), AED 39 Direct coordination tariffs, worldwide Hague Apostille vs diplomatic legalisation routing, Zero-Storage RAM document checking, and public SHA-256 chain-of-custody seal verification.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "rest",
+    "base_url": "https://emirattest.com/api/public",
+    "endpoints": [
+      "/api/public/services",
+      "/api/public/routes",
+      "/api/public/estimate",
+      "/api/public/intelligence",
+      "/api/public/preflight-audit",
+      "/api/public/ephemeral-scan",
+      "/api/public/verify-link"
+    ]
+  },
+  "logo_url": "https://emirattest.com/brand/logo-mark.png",
+  "contact_email": "support@emirattest.com",
+  "legal_info_url": "https://emirattest.com/legal/terms",
+  "llms_txt_url": "https://emirattest.com/llms.txt"
+}

@@ -1,0 +1,250 @@
+{
+  "schema_version": "2026.12.25",
+  "platform": "emirattest.com",
+  "regional_partner_portal": "emirattest.com",
+  "disclaimer": "Independent UAE private technology platform and marketplace. Not a government entity or attesting authority. Official government fees are separated from provider service fees and carry 0% marketplace commission. Always verify current fee schedules with MOFA, DET, GDRFA, MOHRE, and the relevant foreign ministry.",
+  "gcc_hague_status": {
+    "UAE": { "hague_member": false, "route_type": "Diplomatic Legalisation (Embassy + UAE MOFA)", "portal": "emirattest.com" },
+    "Saudi Arabia": { "hague_member": true, "in_force_since": "2022-12-07", "route_type": "Hague Apostille (No Embassy Stamp for Hague Origin Countries)", "portal": "emirattest.com" },
+    "Oman": { "hague_member": true, "in_force_since": "2012-01-30", "route_type": "Hague Apostille", "portal": "emirattest.com" },
+    "Bahrain": { "hague_member": true, "in_force_since": "2013-12-31", "route_type": "Hague Apostille", "portal": "emirattest.com" },
+    "Qatar": { "hague_member": false, "route_type": "Diplomatic Legalisation (Embassy + Qatar MOFA)", "portal": "emirattest.com" },
+    "Kuwait": { "hague_member": false, "route_type": "Diplomatic Legalisation (Embassy + Kuwait MOFA)", "portal": "emirattest.com" }
+  },
+  "uae_mofa_official_fees_aed": {
+    "personal": 150,
+    "educational": 150,
+    "commercial": 2000,
+    "courier_domestic_base_aed": 31,
+    "standard_days": "3 working days (up to 25 docs)",
+    "express_days": "1 working day (up to 10 docs)",
+    "uae_digital_doc_hours": 2
+  },
+  "corridors": {
+    "india": {
+      "name": "India",
+      "currency": "INR",
+      "uae_residents_est": "4.36M",
+      "dubai_chamber_new_2025": 18486,
+      "hague_origin_member": true,
+      "uae_accepts_apostille": false,
+      "special_alert": "India issues Hague Apostilles (e-Sanad), but the UAE is NOT a Hague Convention member. Apostille alone will be REJECTED in the UAE — you must complete State HRD/Home/SDM → MEA → UAE Embassy India → UAE MOFA. Note: Indian consular services inside the UAE moved from BLS/IVS to Alhind (AED 19 service fee across 16 centres; embassy appointments are strictly FREE).",
+      "sub_routes": {
+        "fast_hrd": {
+          "label": "Karnataka / Maharashtra (Fast HRD: 3–7 days)",
+          "extra_days_min": 4,
+          "extra_days_max": 7,
+          "home_gov_fee_aed": 95,
+          "anchor_service_fee_aed": 289,
+          "steps": [
+            "Notary & University Verification (if required)",
+            "State HRD / Home Department (Karnataka / Maharashtra — 3–7 days)",
+            "Ministry of External Affairs (MEA India — Delhi / Regional)",
+            "UAE Embassy New Delhi / Consulate Mumbai",
+            "UAE MOFA Attestation (Digital / Physical Stamp)"
+          ]
+        },
+        "personal_hrd": {
+          "label": "Kerala / Tamil Nadu / Andhra Pradesh (Personal-Appearance HRD)",
+          "extra_days_min": 8,
+          "extra_days_max": 14,
+          "home_gov_fee_aed": 110,
+          "anchor_service_fee_aed": 329,
+          "steps": [
+            "Local Origination Desk Intake (Kochi / Chennai / Hyderabad)",
+            "State HRD / NORKA-Roots / Personal-Appearance Authentication",
+            "Ministry of External Affairs (MEA India)",
+            "UAE Embassy New Delhi / Consulate Kerala/Mumbai",
+            "UAE MOFA Attestation (AED 150 Personal / AED 2,000 Commercial)"
+          ]
+        },
+        "slow_hrd": {
+          "label": "UP / Bihar / Madhya Pradesh (Extended State HRD: 3–5 weeks)",
+          "extra_days_min": 18,
+          "extra_days_max": 30,
+          "home_gov_fee_aed": 105,
+          "anchor_service_fee_aed": 359,
+          "steps": [
+            "University Registrar Verification & Notary",
+            "State HRD / Home Department (UP / Bihar / MP — 3–5 weeks)",
+            "Ministry of External Affairs (MEA New Delhi)",
+            "UAE Embassy New Delhi",
+            "UAE MOFA Attestation"
+          ]
+        },
+        "sdm_delhi": {
+          "label": "SDM New Delhi Fast-Track Route (Where Employer / MOHESR Permits)",
+          "extra_days_min": 3,
+          "extra_days_max": 5,
+          "home_gov_fee_aed": 115,
+          "anchor_service_fee_aed": 299,
+          "steps": [
+            "Notary Verification (Delhi Origination Desk)",
+            "Sub-Divisional Magistrate (SDM) New Delhi Authentication",
+            "Ministry of External Affairs (MEA Patiala House, New Delhi)",
+            "UAE Embassy New Delhi",
+            "UAE MOFA Attestation"
+          ]
+        }
+      }
+    },
+    "pakistan": {
+      "name": "Pakistan",
+      "currency": "PKR",
+      "uae_residents_est": "1.90M",
+      "dubai_chamber_new_2025": 9138,
+      "hague_origin_member": true,
+      "uae_accepts_apostille": false,
+      "special_alert": "Pakistan HEC degree attestation went fully online in May 2026 (PKR 3,000/doc, ~10–15 working days). UAE Embassy Islamabad accepts a single online application covering both Embassy and UAE MOFA stamps.",
+      "sub_routes": {
+        "hec_online": {
+          "label": "HEC Online Degree + Pakistan MOFA + UAE Embassy Islamabad",
+          "extra_days_min": 12,
+          "extra_days_max": 22,
+          "home_gov_fee_aed": 165,
+          "anchor_service_fee_aed": 339,
+          "steps": [
+            "Higher Education Commission (HEC Online Portal — PKR 3,000)",
+            "Pakistan Ministry of Foreign Affairs (MOFA Islamabad/Lahore/Karachi — PKR 3,000)",
+            "UAE Embassy Islamabad / Consulate Karachi (Bundled Digital Embassy + MOFA)",
+            "UAE MOFA Final Verification & Delivery"
+          ]
+        },
+        "ibcc_civil": {
+          "label": "IBCC School Certificate / NADRA Marriage & Birth + Pak MOFA",
+          "extra_days_min": 7,
+          "extra_days_max": 12,
+          "home_gov_fee_aed": 135,
+          "anchor_service_fee_aed": 289,
+          "steps": [
+            "IBCC (PKR 1,200) or NADRA Computerized Certificate Verification",
+            "Pakistan MOFA Legalisation (PKR 3,000 personal / PKR 12,000 commercial)",
+            "UAE Embassy Islamabad / Consulate Karachi",
+            "UAE MOFA Final Verification & Delivery"
+          ]
+        }
+      }
+    },
+    "philippines": {
+      "name": "Philippines",
+      "currency": "PHP",
+      "uae_residents_est": "780K",
+      "dubai_chamber_new_2025": null,
+      "hague_origin_member": true,
+      "uae_accepts_apostille": false,
+      "special_alert": "Even though the Philippines issues DFA Apostilles (PHP 100 regular / PHP 200 expedited), UAE use STILL requires UAE Embassy Manila legalisation (via VFS Global, ~PHP 4,445 personal) + UAE MOFA (AED 150).",
+      "sub_routes": {
+        "dfa_manila": {
+          "label": "PSA / CHED + DFA Apostille + UAE Embassy Manila (VFS)",
+          "extra_days_min": 8,
+          "extra_days_max": 14,
+          "home_gov_fee_aed": 310,
+          "anchor_service_fee_aed": 349,
+          "steps": [
+            "PSA (Civil) or CHED/CAV (Academic) Authentication",
+            "Department of Foreign Affairs (DFA Manila — PHP 100–200)",
+            "UAE Embassy Manila via VFS Global (~PHP 4,445 personal)",
+            "UAE MOFA Attestation (AED 150 Personal / AED 2,000 Commercial)"
+          ]
+        }
+      }
+    },
+    "bangladesh": {
+      "name": "Bangladesh",
+      "currency": "BDT",
+      "uae_residents_est": "840K",
+      "dubai_chamber_new_2025": 2721,
+      "hague_origin_member": true,
+      "uae_accepts_apostille": false,
+      "special_alert": "Documents in Bengali require a UAE Ministry of Justice (MOJ) licensed legal translation into English or Arabic before UAE MOFA submission.",
+      "sub_routes": {
+        "dhaka_mofa": {
+          "label": "Board/University + Ministry of Education/Law + BD MOFA + UAE Embassy Dhaka",
+          "extra_days_min": 10,
+          "extra_days_max": 16,
+          "home_gov_fee_aed": 185,
+          "anchor_service_fee_aed": 329,
+          "steps": [
+            "Education Board / University / Local Registrar & Notary",
+            "Ministry of Education or Ministry of Law (Dhaka)",
+            "Bangladesh MOFA (Dhaka)",
+            "UAE Embassy Dhaka + MOJ Translation (if Bengali)",
+            "UAE MOFA Attestation (AED 150 Personal / AED 2,000 Commercial)"
+          ]
+        }
+      }
+    },
+    "uk": {
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "uae_residents_est": "240K",
+      "dubai_chamber_new_2025": 2733,
+      "hague_origin_member": true,
+      "uae_accepts_apostille": false,
+      "special_alert": "UAE Embassy London runs a streamlined unified digital application covering BOTH UAE Embassy and UAE MOFA stamps after UK Solicitor certification and FCDO legalisation.",
+      "sub_routes": {
+        "fcdo_london": {
+          "label": "UK Solicitor/Notary + FCDO Legalisation + UAE Embassy London (Unified MOFA)",
+          "extra_days_min": 5,
+          "extra_days_max": 9,
+          "home_gov_fee_aed": 690,
+          "anchor_service_fee_aed": 399,
+          "steps": [
+            "UK Practising Solicitor / Notary Public Certification (~GBP 75–100)",
+            "Foreign, Commonwealth & Development Office (FCDO) Legalisation",
+            "UAE Embassy London Unified Online Application (Covers Embassy + MOFA)",
+            "Insured Courier Return to Dubai / Abu Dhabi / UK"
+          ]
+        }
+      }
+    },
+    "us": {
+      "name": "United States",
+      "currency": "USD",
+      "uae_residents_est": "50K+ (est.)",
+      "dubai_chamber_new_2025": 1054,
+      "hague_origin_member": true,
+      "uae_accepts_apostille": false,
+      "special_alert": "UAE Consulate New York / Washington DC accept unified online applications covering Embassy + UAE MOFA via approved VFS Global courier pickup after Secretary of State / US Dept of State authentication.",
+      "sub_routes": {
+        "us_state_dept": {
+          "label": "Notary + Secretary of State / US Dept of State + UAE Consulate (VFS Unified MOFA)",
+          "extra_days_min": 7,
+          "extra_days_max": 14,
+          "home_gov_fee_aed": 580,
+          "anchor_service_fee_aed": 399,
+          "steps": [
+            "US Notary Public & County Clerk (where applicable)",
+            "Secretary of State (Commercial) or US Department of State (Personal)",
+            "UAE Consulate New York / Embassy DC Unified Application via VFS Global",
+            "Digital & Physical Return with UAE MOFA Stamp"
+          ]
+        }
+      }
+    },
+    "egypt": {
+      "name": "Egypt",
+      "currency": "EGP",
+      "uae_residents_est": "480K",
+      "dubai_chamber_new_2025": 5043,
+      "hague_origin_member": false,
+      "uae_accepts_apostille": false,
+      "special_alert": "Arabic originals do not require Arabic translation for UAE MOFA, reducing turnaround and legal translation cost.",
+      "sub_routes": {
+        "cairo_mofa": {
+          "label": "Egyptian Ministry of Foreign Affairs + UAE Embassy Cairo + UAE MOFA",
+          "extra_days_min": 6,
+          "extra_days_max": 11,
+          "home_gov_fee_aed": 180,
+          "anchor_service_fee_aed": 319,
+          "steps": [
+            "Issuing Authority / Ministry of Higher Education or Civil Registry",
+            "Egyptian Ministry of Foreign Affairs (Cairo/Alexandria)",
+            "UAE Embassy Cairo",
+            "UAE MOFA Attestation"
+          ]
+        }
+      }
+    }
+  }
+}

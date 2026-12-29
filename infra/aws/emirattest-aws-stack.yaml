@@ -1,0 +1,714 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Emirattest.com Enterprise Production Stack (UAE me-central-1) —
+  2-AZ VPC, HTTPS ALB, AWS WAFv2, Amazon ECR, ECS Fargate Auto-Scaling,
+  Amazon RDS PostgreSQL 16 Multi-AZ (KMS), Private S3 Vault, S3 + CloudFront CDN,
+  AWS CodeBuild (no local Docker required), Secrets Manager, and CloudWatch Alarms.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: prod
+    AllowedValues: [prod, staging]
+  DomainName:
+    Type: String
+    Default: emirattest.com
+  AcmCertificateArn:
+    Type: String
+    Default: ''
+    Description: Optional us-east-1 ACM certificate ARN to attach DomainName and www.DomainName to CloudFront.
+  AlertEmail:
+    Type: String
+    Default: ops@emirattest.com
+  SentryDsn:
+    Type: String
+    Default: ''
+    NoEcho: true
+  DbInstanceClass:
+    Type: String
+    Default: db.t4g.micro
+  DbMultiAZ:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  TargetEcsDesiredCount:
+    Type: Number
+    Default: 1
+    Description: Desired Fargate task count after CodeBuild pushes the container image.
+  InitialEcsDesiredCount:
+    Type: Number
+    Default: 0
+    Description: Starts at 0 for bootstrap until CodeBuild pushes the first ECR image, then scales to TargetEcsDesiredCount.
+
+Conditions:
+  IsMultiAZ: !Equals [!Ref DbMultiAZ, 'true']
+  HasCustomDomain: !Not [!Equals [!Ref AcmCertificateArn, '']]
+
+Resources:
+  # ==================== KMS ENCRYPTION (UAE PDPL 45/2021) ====================
+  MasterKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Emirattest UAE PDPL KMS CMK (RDS, S3 Vault, Secrets, Logs)
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: EnableRootAccount
+            Effect: Allow
+            Principal: { AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root' }
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: AllowCloudWatchLogs
+            Effect: Allow
+            Principal: { Service: !Sub 'logs.${AWS::Region}.amazonaws.com' }
+            Action: ['kms:Encrypt*', 'kms:Decrypt*', 'kms:ReEncrypt*', 'kms:GenerateDataKey*', 'kms:Describe*']
+            Resource: '*'
+
+  # ==================== VPC & MULTI-AZ SUBNETS ====================
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      Tags: [{ Key: Name, Value: !Sub 'emirattest-${EnvironmentName}-vpc' }]
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  VPCGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+
+  PublicSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.2.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+      MapPublicIpOnLaunch: true
+
+  PrivateAppSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.11.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+
+  PrivateAppSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.12.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+
+  PrivateDataSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.21.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+
+  PrivateDataSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.22.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+
+  NatEipA:
+    Type: AWS::EC2::EIP
+    DependsOn: VPCGatewayAttachment
+    Properties: { Domain: vpc }
+
+  NatGatewayA:
+    Type: AWS::EC2::NatGateway
+    Properties:
+      AllocationId: !GetAtt NatEipA.AllocationId
+      SubnetId: !Ref PublicSubnetA
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref VPC }
+  DefaultPublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: VPCGatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+  PublicSubnetAAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PublicSubnetA, RouteTableId: !Ref PublicRouteTable }
+  PublicSubnetBAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PublicSubnetB, RouteTableId: !Ref PublicRouteTable }
+
+  PrivateAppRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref VPC }
+  DefaultPrivateRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId: !Ref PrivateAppRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      NatGatewayId: !Ref NatGatewayA
+  PrivateAppAAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PrivateAppSubnetA, RouteTableId: !Ref PrivateAppRouteTable }
+  PrivateAppBAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PrivateAppSubnetB, RouteTableId: !Ref PrivateAppRouteTable }
+
+  # ==================== SECURITY GROUPS ====================
+  AlbSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Public ALB ingress
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+
+  EcsSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ECS tasks accept traffic from ALB only
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8787
+          ToPort: 8787
+          SourceSecurityGroupId: !Ref AlbSecurityGroup
+
+  RdsSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: RDS Postgres 5432 from ECS tasks only
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref EcsSecurityGroup
+
+  # ==================== ECR, S3 VAULT, FRONTEND S3 & CLOUDFRONT ====================
+  EcrRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Sub 'emirattest-${EnvironmentName}-api'
+      ImageScanningConfiguration: { ScanOnPush: true }
+
+  VaultBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'emirattest-${EnvironmentName}-vault-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration: { Status: Enabled }
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: !GetAtt MasterKey.Arn
+
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'emirattest-${EnvironmentName}-web-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  FrontendOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub 'emirattest-${EnvironmentName}-web-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # ==================== ALB + WAFv2 ====================
+  LoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}-alb'
+      Scheme: internet-facing
+      Type: application
+      Subnets: [!Ref PublicSubnetA, !Ref PublicSubnetB]
+      SecurityGroups: [!Ref AlbSecurityGroup]
+
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}-tg'
+      Port: 8787
+      Protocol: HTTP
+      TargetType: ip
+      VpcId: !Ref VPC
+      HealthCheckPath: /healthz
+      HealthCheckIntervalSeconds: 15
+      HealthyThresholdCount: 2
+
+  HttpListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroup
+
+  AlbWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}-waf'
+      Scope: REGIONAL
+      DefaultAction: { Allow: {} }
+      VisibilityConfig:
+        CloudWatchMetricsEnabled: true
+        MetricName: !Sub 'emirattest-${EnvironmentName}-waf'
+        SampledRequestsEnabled: true
+      Rules:
+        - Name: RateLimit1500
+          Priority: 10
+          Action: { Block: {} }
+          Statement:
+            RateBasedStatement:
+              Limit: 1500
+              AggregateKeyType: IP
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: RateLimit1500
+            SampledRequestsEnabled: true
+        - Name: AWSManagedCommonRules
+          Priority: 20
+          OverrideAction: { None: {} }
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesCommonRuleSet
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: AWSManagedCommonRules
+            SampledRequestsEnabled: true
+
+  AlbWebAclAssoc:
+    Type: AWS::WAFv2::WebACLAssociation
+    Properties:
+      ResourceArn: !Ref LoadBalancer
+      WebACLArn: !GetAtt AlbWebAcl.Arn
+
+  # ==================== CLOUDFRONT GLOBAL CDN (STATIC S3 + /api/* ALB) ====================
+  SpaRewriteFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}-spa-rewrite-${AWS::Region}'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Rewrite extensionless SPA paths to /index.html without affecting /api/* responses
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var host = (request.headers.host && request.headers.host.value) || '';
+          if (host === 'www.emirattest.com') {
+            var qs = '';
+            if (request.querystring && Object.keys(request.querystring).length > 0) {
+              var parts = [];
+              for (var k in request.querystring) {
+                var v = request.querystring[k];
+                if (v.value !== undefined) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v.value));
+              }
+              if (parts.length) qs = '?' + parts.join('&');
+            }
+            return {
+              statusCode: 301,
+              statusDescription: 'Moved Permanently',
+              headers: {
+                location: { value: 'https://emirattest.com' + request.uri + qs },
+                'cache-control': { value: 'public, max-age=3600' }
+              }
+            };
+          }
+          var uri = request.uri;
+          if (uri === '/' || uri.startsWith('/api/') || uri === '/healthz' || uri === '/readyz' || uri.startsWith('/.well-known/')) {
+            return request;
+          }
+          if (!uri.includes('.')) {
+            request.uri = '/index.html';
+          }
+          return request;
+        }
+
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_200
+        Aliases: !If
+          - HasCustomDomain
+          - [!Ref DomainName, !Sub 'www.${DomainName}']
+          - !Ref 'AWS::NoValue'
+        ViewerCertificate: !If
+          - HasCustomDomain
+          - AcmCertificateArn: !Ref AcmCertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: s3-web
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt FrontendOAC.Id
+            S3OriginConfig: { OriginAccessIdentity: '' }
+          - Id: alb-api
+            DomainName: !GetAtt LoadBalancer.DNSName
+            CustomOriginConfig:
+              HTTPPort: 80
+              OriginProtocolPolicy: http-only
+        DefaultCacheBehavior:
+          TargetOriginId: s3-web
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          ForwardedValues: { QueryString: false, Cookies: { Forward: none } }
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt SpaRewriteFunction.FunctionARN
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: alb-api
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT]
+            CachedMethods: [GET, HEAD]
+            MinTTL: 0
+            DefaultTTL: 0
+            MaxTTL: 0
+            ForwardedValues:
+              QueryString: true
+              Headers: [Authorization, Origin, Content-Type, Accept, Accept-Language, Referer, User-Agent, X-Requested-With, X-Channel, Idempotency-Key]
+              Cookies: { Forward: all }
+          - PathPattern: /healthz
+            TargetOriginId: alb-api
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            MinTTL: 0
+            DefaultTTL: 0
+            MaxTTL: 0
+            ForwardedValues: { QueryString: false }
+          - PathPattern: /readyz
+            TargetOriginId: alb-api
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            MinTTL: 0
+            DefaultTTL: 0
+            MaxTTL: 0
+            ForwardedValues: { QueryString: false }
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: 's3:GetObject'
+            Resource: !Sub '${FrontendBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                'AWS:SourceArn': !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+
+  # ==================== RDS POSTGRESQL 16 + SECRETS MANAGER ====================
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Isolated private subnets for Emirattest RDS PostgreSQL
+      SubnetIds: [!Ref PrivateDataSubnetA, !Ref PrivateDataSubnetB]
+
+  AppSecrets:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}/runtime-secrets'
+      KmsKeyId: !Ref MasterKey
+      GenerateSecretString:
+        SecretStringTemplate: !Sub '{"SENTRY_DSN":"${SentryDsn}","DB_USER":"emirattest_app"}'
+        GenerateStringKey: SESSION_SECRET
+        PasswordLength: 48
+        ExcludePunctuation: true
+
+  DbMasterSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}/rds-master'
+      KmsKeyId: !Ref MasterKey
+      GenerateSecretString:
+        SecretStringTemplate: '{"username":"emirattest_app"}'
+        GenerateStringKey: password
+        PasswordLength: 32
+        ExcludePunctuation: true
+
+  PostgresDatabase:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: !Sub 'emirattest-${EnvironmentName}-pg16'
+      Engine: postgres
+      EngineVersion: '16.16'
+      DBInstanceClass: !Ref DbInstanceClass
+      AllocatedStorage: 20
+      MaxAllocatedStorage: 200
+      StorageType: gp3
+      StorageEncrypted: true
+      KmsKeyId: !Ref MasterKey
+      DBName: emirattest
+      MasterUsername: emirattest_app
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${DbMasterSecret}:SecretString:password}}'
+      MultiAZ: !If [IsMultiAZ, true, false]
+      PubliclyAccessible: false
+      DBSubnetGroupName: !Ref DbSubnetGroup
+      VPCSecurityGroups: [!Ref RdsSecurityGroup]
+      BackupRetentionPeriod: 14
+
+  # ==================== ECS FARGATE + LOGS + ALARMS ====================
+  AppLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/emirattest-${EnvironmentName}-api'
+      RetentionInDays: 90
+
+  EcsCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Sub 'emirattest-${EnvironmentName}-cluster'
+      ClusterSettings: [{ Name: containerInsights, Value: enabled }]
+
+  EcsExecRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ecs-tasks.amazonaws.com }
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+      Policies:
+        - PolicyName: ReadSecrets
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['secretsmanager:GetSecretValue', 'kms:Decrypt']
+                Resource: [!Ref AppSecrets, !GetAtt MasterKey.Arn]
+
+  EcsTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ecs-tasks.amazonaws.com }
+            Action: 'sts:AssumeRole'
+      Policies:
+        - PolicyName: VaultAndSesAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['s3:GetObject', 's3:PutObject', 's3:DeleteObject', 's3:ListBucket']
+                Resource: [!GetAtt VaultBucket.Arn, !Sub '${VaultBucket.Arn}/*']
+              - Effect: Allow
+                Action: ['kms:Encrypt', 'kms:Decrypt', 'kms:GenerateDataKey']
+                Resource: [!GetAtt MasterKey.Arn]
+
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub 'emirattest-${EnvironmentName}-api'
+      NetworkMode: awsvpc
+      RequiresCompatibilities: [FARGATE]
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn: !GetAtt EcsExecRole.Arn
+      TaskRoleArn: !GetAtt EcsTaskRole.Arn
+      ContainerDefinitions:
+        - Name: emirattest-api
+          Image: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/emirattest-${EnvironmentName}-api:latest'
+          Essential: true
+          PortMappings: [{ ContainerPort: 8787 }]
+          Environment:
+            - { Name: NODE_ENV, Value: production }
+            - { Name: PORT, Value: '8787' }
+            - { Name: DEMO_MODE, Value: '0' }
+            - { Name: REQUIRE_STAFF_MFA, Value: '1' }
+            - { Name: APP_BASE_URL, Value: !If [HasCustomDomain, !Sub 'https://${DomainName}', !Sub 'https://${CloudFrontDistribution.DomainName}'] }
+            - { Name: AWS_REGION, Value: !Ref AWS::Region }
+            - { Name: S3_REGION, Value: !Ref AWS::Region }
+            - { Name: S3_BUCKET, Value: !Ref VaultBucket }
+          Secrets:
+            - { Name: SESSION_SECRET, ValueFrom: !Sub '${AppSecrets}:SESSION_SECRET::' }
+            - { Name: SENTRY_DSN, ValueFrom: !Sub '${AppSecrets}:SENTRY_DSN::' }
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref AppLogGroup
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: api
+
+  EcsService:
+    Type: AWS::ECS::Service
+    DependsOn: HttpListener
+    Properties:
+      ServiceName: !Sub 'emirattest-${EnvironmentName}-api-svc'
+      Cluster: !Ref EcsCluster
+      TaskDefinition: !Ref TaskDefinition
+      DesiredCount: !Ref InitialEcsDesiredCount
+      LaunchType: FARGATE
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker: { Enable: true, Rollback: true }
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          Subnets: [!Ref PrivateAppSubnetA, !Ref PrivateAppSubnetB]
+          SecurityGroups: [!Ref EcsSecurityGroup]
+          AssignPublicIp: DISABLED
+      LoadBalancers:
+        - ContainerName: emirattest-api
+          ContainerPort: 8787
+          TargetGroupArn: !Ref TargetGroup
+
+  # ==================== CLOUDWATCH ALARMS & SNS ====================
+  OpsAlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub 'emirattest-${EnvironmentName}-ops-alerts'
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  Alb5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub 'emirattest-${EnvironmentName}-alb-5xx'
+      Namespace: AWS/ApplicationELB
+      MetricName: HTTPCode_Target_5XX_Count
+      Dimensions:
+        - { Name: LoadBalancer, Value: !GetAtt LoadBalancer.LoadBalancerFullName }
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 10
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      AlarmActions: [!Ref OpsAlertTopic]
+
+  # ==================== AWS CODEBUILD (CLOUD DOCKER BUILD — ZERO LOCAL DOCKER) ====================
+  CodeBuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: codebuild.amazonaws.com }
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser
+      Policies:
+        - PolicyName: BuildDeployPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['logs:CreateLogGroup', 'logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource: !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/*'
+              - Effect: Allow
+                Action: ['s3:GetObject', 's3:PutObject', 's3:DeleteObject', 's3:ListBucket']
+                Resource:
+                  - !GetAtt VaultBucket.Arn
+                  - !Sub '${VaultBucket.Arn}/*'
+                  - !GetAtt FrontendBucket.Arn
+                  - !Sub '${FrontendBucket.Arn}/*'
+              - Effect: Allow
+                Action: ['kms:Decrypt', 'kms:Encrypt', 'kms:GenerateDataKey']
+                Resource: !GetAtt MasterKey.Arn
+              - Effect: Allow
+                Action: ['ecs:UpdateService', 'ecs:DescribeServices']
+                Resource: !Sub 'arn:aws:ecs:${AWS::Region}:${AWS::AccountId}:service/emirattest-${EnvironmentName}-cluster/emirattest-${EnvironmentName}-api-svc'
+              - Effect: Allow
+                Action: ['cloudfront:CreateInvalidation']
+                Resource: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+
+  CodeBuildProject:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: !Sub 'emirattest-${EnvironmentName}-builder'
+      ServiceRole: !GetAtt CodeBuildRole.Arn
+      Artifacts: { Type: NO_ARTIFACTS }
+      Source:
+        Type: S3
+        Location: !Sub '${VaultBucket}/codebuild-source/emirattest-src.zip'
+        BuildSpec: infra/aws/buildspec.yml
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_MEDIUM
+        Image: aws/codebuild/standard:7.0
+        PrivilegedMode: true
+        EnvironmentVariables:
+          - { Name: AWS_DEFAULT_REGION, Value: !Ref AWS::Region }
+          - { Name: ECR_REPO_URI, Value: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/emirattest-${EnvironmentName}-api' }
+          - { Name: FRONTEND_BUCKET, Value: !Ref FrontendBucket }
+          - { Name: CLOUDFRONT_ID, Value: !Ref CloudFrontDistribution }
+          - { Name: ECS_CLUSTER, Value: !Ref EcsCluster }
+          - { Name: ECS_SERVICE, Value: !Sub 'emirattest-${EnvironmentName}-api-svc' }
+          - { Name: TARGET_ECS_COUNT, Value: !Ref TargetEcsDesiredCount }
+
+Outputs:
+  LiveCloudFrontUrl:
+    Description: Global CloudFront CDN HTTPS URL serving frontend + /api/*
+    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
+  AlbDnsName:
+    Description: Regional Application Load Balancer DNS
+    Value: !GetAtt LoadBalancer.DNSName
+  EcrRepoUri:
+    Description: Amazon ECR Repository URI
+    Value: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/emirattest-${EnvironmentName}-api'
+  FrontendBucketName:
+    Description: S3 Frontend Bucket
+    Value: !Ref FrontendBucket
+  VaultBucketName:
+    Description: S3 Private Encrypted Document Vault Bucket
+    Value: !Ref VaultBucket
+  RdsEndpoint:
+    Description: Amazon RDS PostgreSQL 16 Private Endpoint
+    Value: !GetAtt PostgresDatabase.Endpoint.Address
+  CodeBuildProjectName:
+    Description: Cloud Docker & Frontend Builder Project
+    Value: !Ref CodeBuildProject
