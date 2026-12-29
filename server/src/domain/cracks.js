@@ -15,7 +15,7 @@ import { addDays, todayStr } from '../lib/util.js';
 // ============================================================================
 export const GLOBAL_COMPETITORS = {
   updated_on: '2026-12-26',
-  summary: 'Live head-to-head benchmark comparing Emirattest.com against global legalisation giants, consular outsourcing monopolies, enterprise mobility SaaS, UAE corporate setup portals and legacy local agencies.',
+  summary: 'Live head-to-head benchmark comparing emirattest.com against global legalisation agencies, consular intake counters, enterprise mobility SaaS, UAE corporate setup portals and legacy local agencies.',
   competitors: [
     { id: 'emirattest', name: 'emirattest.com', tier: 'Global Direct Desk (UAE HQ)', price_model: '1. Fixed exact govt (0% markup) + 2. AED 39 Direct / AED 19 B2B', highlight: true },
     { id: 'global_agency', name: 'Global Consular Agencies', tier: 'International Legalisation', price_model: 'High multi-tier rush & admin markups' },
@@ -188,7 +188,7 @@ export function runPreflightAudit(input) {
     }
   }
 
-  // 2. Lamination / physical condition check (Top VFS & MOFA rejection cause)
+  // 2. Lamination / physical condition check (Top embassy & UAE MOFA rejection cause)
   if (isLaminated) {
     score -= 45;
     blockers.push({

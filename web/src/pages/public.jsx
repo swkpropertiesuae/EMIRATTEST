@@ -1,4 +1,4 @@
-import { ExperienceHome } from '../components/Experience.jsx';
+import { ExperienceHome, PageIntroduction } from '../components/Experience.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -208,6 +208,7 @@ export function PublicLayout() {
       {open && <div className="mobile-drawer-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />}
 
       <main id="main-content">
+        <PageIntroduction path={loc.pathname} />
         <motion.div
           key={loc.pathname}
           initial={{ opacity: 0.01, y: 8 }}
@@ -295,7 +296,7 @@ function Footer() {
         </div>
         <div className="row between small mt2" style={{ borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 18, gap: 14 }}>
           <p style={{ margin: 0, maxWidth: 820 }}>{t('footer_disclaimer')}</p>
-          <span className="tiny" style={{ color: '#8CA699', whiteSpace: 'nowrap' }}>© {new Date().getFullYear()} Emirattest.com · UAE</span>
+          <span className="tiny" style={{ color: '#8CA699', whiteSpace: 'nowrap' }}>© {new Date().getFullYear()} emirattest.com · UAE</span>
         </div>
       </div>
     </footer>
@@ -374,7 +375,7 @@ export function Services() {
   return (
     <div className="wrap section">
       <div className="editorial-banner-img">
-        <img src="/images/legal-translation.webp" alt="Emirattest 30 UAE and GCC document clearing services" width="1200" height="800" loading="lazy" decoding="async" />
+        <img src="/images/legal-translation.webp" alt="emirattest.com UAE and worldwide document attestation services" width="1200" height="800" loading="lazy" decoding="async" />
         <div className="editorial-banner-caption">
           <span className="eyebrow light" style={{ marginBottom: 4 }}>ATTESTATION · TRANSLATION · RESIDENCY · CORPORATE PRO</span>
           <h1 style={{ color: '#fff', margin: 0, fontSize: 'clamp(24px, 3vw, 38px)' }}>Service directory</h1>
@@ -490,7 +491,7 @@ export function ServiceDetail() {
                     <tr><td><b>Estimated total</b></td><td className="num"><b><Money v={e.total} /></b></td></tr>
                   </tbody>
                 </table>
-                <p className="tiny muted mt">1 document. A reviewed quotation confirms the final price. Authority and partner charges are actual costs, shown separately.</p>
+                <p className="tiny muted mt">1 document. A reviewed quotation confirms the final price. 1. Fixed exact official authority fees (0% markup) + 2. emirattest.com platform charge; optional pickup &amp; delivery only on request.</p>
               </>
             ) : (
               <p className="muted">{s.pricing_basis === 'free' ? 'This guidance is free.' : s.pricing_basis === 'custom' ? 'Contracted usage — contact our team.' : 'Priced per scope in an approved quotation.'}</p>
@@ -629,7 +630,7 @@ export function Requirements() {
         </div>
       </div>
       <p className="sub muted">
-        Free guidance from our maintained UAE & GCC route registry. Each route shows required, conditional and unnecessary stages, sources and last review date. Official digital services are always a legitimate direct option.
+        Free guidance from our maintained UAE &amp; worldwide route registry. Each route shows required, conditional and unnecessary stages, sources and last review date. Official digital services are always a legitimate direct option.
       </p>
       <div className="row mb">
         <input className="input" style={{ maxWidth: 320 }} placeholder="Search e.g. degree, marriage, invoice" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search routes" />
@@ -651,7 +652,7 @@ export function Requirements() {
                 <div className="small muted">{rt.purpose} · issued: {rt.issuing_country} · use: {rt.use_destination}</div>
               </div>
               <div className="row">
-                <Badge kind={rt.apostille_applicable ? 'blue' : ''}>{rt.apostille_applicable ? 'Apostille route (GCC/Hague)' : 'Diplomatic route'}</Badge>
+                <Badge kind={rt.apostille_applicable ? 'blue' : ''}>{rt.apostille_applicable ? 'Worldwide Hague Apostille' : 'UAE Diplomatic Route'}</Badge>
                 <Badge kind={rt.freshness.stale ? 'amber' : 'green'}>{rt.freshness.stale ? `Due for review (${rt.freshness.age_days}d)` : `Reviewed ${fdate(rt.reviewed_on)}`}</Badge>
               </div>
             </div>
@@ -737,7 +738,7 @@ export function Business() {
               </tbody>
             </table>
           </div>
-          <p className="small muted mt">Excludes separately identified authority, supplier and courier charges (0% markup) and applicable 5% VAT. Cancelling never removes access to purchased completion evidence.</p>
+          <p className="small muted mt">Excludes separately identified exact official authority charges (0% markup), optional pickup &amp; delivery if requested, and applicable 5% UAE VAT strictly on platform fees. Cancelling never removes access to purchased completion evidence.</p>
         </div>
       </section>
     </>
@@ -799,7 +800,7 @@ export function Trust() {
         </div>
       </div>
       {[
-        ['Who we are (Independent Private Facilitator)', 'Emirattest.com is an independent private facilitator and service coordinator (DET Activity 8299.85 Documents Clearing Services framework). Official attestations, immigration decisions, licences, insurance cover and banking decisions remain exclusively with the responsible authorities or authorised providers. We never use government emblems, falcons, flags or implied endorsements.'],
+        ['Who we are (Independent Private Facilitator)', 'emirattest.com is an independent private facilitator and service coordinator (DET Activity 8299.85 Documents Clearing Services framework). Official attestations, immigration decisions, licences, insurance cover and banking decisions remain exclusively with the responsible authorities or authorised providers. We never use government emblems, falcons, flags or implied endorsements.'],
         ['CBUAE Circular 15/2021 & Zero Hidden Markup', 'Authority and courier charges are separated as pass-through actual costs with 0% commission. Held milestone disbursements route via CBUAE-licensed split-payment PSP infrastructure. Every variation requires explicit approval before additional spend.'],
         ['UAE Digital Commerce Law (Decree-Law 14/2023)', 'Zero hidden card or digital payment surcharges, fully itemised quotes prior to commitment, clear refund reason and processing windows, and a named resolution path for every exception.'],
         ['UAE PDPL (Decree-Law 45/2021) & Security', 'Documents are stored privately with expiring signed URLs and immutable hash-chained audit logs. Storage, renewal reminders, partner referrals and marketing are separate opt-in toggles. You can export or request deletion anytime. We never ask for passwords or UAE Pass OTPs.'],
@@ -807,7 +808,7 @@ export function Trust() {
         ['5-Gate Provider Vetting & Sponsored Labelling', 'Every processor on emirattest.com passes trade-licence, UAE corporate bank, custody-SLA and live audit checks. Sponsored visibility is always explicitly labelled and never affects organic eligibility or ranking.'],
       ].map(([h, p]) => <Card key={h} className="mb"><h3>{h}</h3><p>{p}</p></Card>)}
       <Alert kind="info">
-        <b>UAE Regulatory Transparency:</b> Emirattest.com operates as an independent private facilitator under UAE statutory frameworks. Direct official government portals (mofa.gov.ae, icp.gov.ae, gdrfad.gov.ae) remain open to all applicants at any time. See our full{' '}
+        <b>UAE Regulatory Transparency:</b> emirattest.com operates as an independent private facilitator under UAE statutory frameworks. Direct official government portals (mofa.gov.ae, icp.gov.ae, gdrfad.gov.ae) remain open to all applicants at any time. See our full{' '}
         <Link to="/legal/terms">Terms of Service</Link>, <Link to="/legal/privacy">UAE PDPL Privacy Policy</Link>, and <Link to="/legal/refund-policy">Refund Policy</Link>.
       </Alert>
     </div>

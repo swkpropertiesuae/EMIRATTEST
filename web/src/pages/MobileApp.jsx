@@ -247,7 +247,7 @@ export function MobileApp() {
                     { value: 'educational', label: 'Educational Degree / Diploma' },
                     { value: 'personal', label: 'Personal (Marriage / Birth / PCC)' },
                     { value: 'commercial', label: 'Corporate POA / Contract (AED 2,000 MOFA) · eDAS Inv AED 150' },
-                    { value: 'translation', label: 'MOJ Certified Legal Translation (from AED 60/page)' },
+                    { value: 'translation', label: 'MOJ Certified Legal Translation (from AED 29/page)' },
                     { value: 'pro', label: 'PRO / Emirates ID / Golden Visa' },
                   ]}
                 />
@@ -595,8 +595,8 @@ export function MobileApp() {
 
               {/* 3. Transparent Side-by-Side Cost Table: Us (Emirattest Direct) + Registered Agents */}
               <Card>
-                <span className="eyebrow" style={{ marginBottom: 4 }}>FULL ITEMISED PRICING · US + REGISTERED VETTED AGENTS</span>
-                <h3>Compare Authority Charges + Service/Agent + Platform + Courier</h3>
+              <span className="eyebrow" style={{ marginBottom: 4 }}>1. FIXED GOVT + 2. PLATFORM · 3. OPTIONAL PICKUP</span>
+              <h3>Compare Emirattest Direct (AED 39) &amp; Registered Agents</h3>
                 <p className="tiny muted">{result.quotes.cost_transparency_note}</p>
 
                 <div className="tablewrap mt">
@@ -608,7 +608,7 @@ export function MobileApp() {
                         <th className="num">Service / Agent</th>
                         <th className="num">Platform Fee</th>
                         <th className="num">5% VAT</th>
-                        <th className="num">2-Way Courier</th>
+                        <th className="num">Optional Pickup</th>
                         <th className="num">Total AED</th>
                         <th>Select</th>
                       </tr>
