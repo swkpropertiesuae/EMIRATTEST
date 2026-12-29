@@ -9,6 +9,7 @@ import { patch, post } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Badge, Btn, Card, Alert, Spinner, useAction, useApi, useToast } from '../ui.jsx';
 import { AnimatedNumber, CustomSelect, SegmentedControl, SpringToggle } from '../components/ui21st.jsx';
+import { StoreDownloadBadges } from '../components/AppStoreBadges.jsx';
 
 export function MobileApp() {
   const nav = useNavigate();
@@ -134,9 +135,10 @@ export function MobileApp() {
               { value: 'staff', label: 'Staff & PRO Runner App' },
             ]}
           />
+          <StoreDownloadBadges variant="light" compact />
           <div className="row gap-s">
             <button type="button" className="btn secondary sm" onClick={installPwa}>
-              <Download size={14} /> Install PWA / Store Ready
+              <Download size={14} /> Add PWA to Home Screen
             </button>
             <Btn to="/whatsapp-demo" size="sm"><MessageCircle size={15} /> WhatsApp Safe Scan ↗</Btn>
           </div>

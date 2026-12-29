@@ -21,7 +21,8 @@ phases:
       - docker push $ECR_REPO_URI:latest
       - docker push $ECR_REPO_URI:$IMAGE_TAG
       - echo "Syncing compiled frontend to S3 Frontend Bucket..."
-      - aws s3 sync ./compiled_web_dist s3://$FRONTEND_BUCKET --delete --exclude "index.html" --exclude "sw.js" --cache-control "public,max-age=31536000,immutable"
+      - aws s3 sync ./compiled_web_dist s3://$FRONTEND_BUCKET --delete --exclude "index.html" --exclude "sw.js" --exclude "downloads/*.apk" --cache-control "public,max-age=31536000,immutable"
+      - if [ -f ./compiled_web_dist/downloads/emirattest-v2.0.0.apk ]; then aws s3 cp ./compiled_web_dist/downloads/emirattest-v2.0.0.apk s3://$FRONTEND_BUCKET/downloads/emirattest-v2.0.0.apk --content-type "application/vnd.android.package-archive" --content-disposition 'attachment; filename="emirattest-v2.0.0.apk"' --cache-control "public,max-age=3600"; fi
       - aws s3 cp ./compiled_web_dist/index.html s3://$FRONTEND_BUCKET/index.html --cache-control "no-cache,no-store,must-revalidate"
       - aws s3 cp ./compiled_web_dist/sw.js s3://$FRONTEND_BUCKET/sw.js --cache-control "no-cache,no-store,must-revalidate"
       - echo "Invalidating CloudFront CDN cache..."

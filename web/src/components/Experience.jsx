@@ -14,6 +14,7 @@ import { WelcomeOnboardingModal } from './Onboarding21st.jsx';
 import {
   COUNTRY_CORRIDORS, CorridorFlagPair, CountryFlag, HeroMinimumCalculator, RevealSection
 } from './CompetitorPlus.jsx';
+import { StoreDownloadBadges } from './AppStoreBadges.jsx';
 
 /* ============================================================================
    EXACT 4-STEP VISUAL WORKFLOW (UNDERSTANDABLE IN 5 SECONDS)
@@ -527,13 +528,16 @@ export function ExperienceHome() {
                   </p>
                 </div>
               </div>
-              <div className="row gap-s">
-                <Link to="/mobile" className="ts-action-btn vibrant">
-                  <span>Open Mobile Safe Scan</span>
-                </Link>
-                <Link to="/whatsapp-demo" className="ts-outline-btn" style={{ borderColor: 'rgba(255,255,255,0.3)', color: '#FFFFFF', background: 'rgba(255,255,255,0.08)' }}>
-                  WhatsApp Assistant <ArrowRight size={14} style={{ marginInlineStart: 6 }} />
-                </Link>
+              <div className="col" style={{ gap: 10, alignItems: 'flex-end' }}>
+                <StoreDownloadBadges variant="dark" compact />
+                <div className="row gap-s">
+                  <Link to="/mobile" style={{ fontSize: 12.5, fontWeight: 700, color: '#5EEAD4' }}>
+                    Open Web Safe Scan →
+                  </Link>
+                  <Link to="/whatsapp-demo" style={{ fontSize: 12.5, fontWeight: 700, color: '#BAE6FD' }}>
+                    WhatsApp Assistant →
+                  </Link>
+                </div>
               </div>
             </div>
           </RevealSection>
@@ -651,6 +655,7 @@ const INTROS = {
   '/requirements': ['Document Requirements Registry', 'Verified UAE diplomatic legalisation and worldwide Hague Apostille chains.'],
   '/command-center': ['Verification Tools', 'Rejection pre-check, third-party quote audit, digital MOFA routing & SHA-256 custody seal check.'],
   '/mobile': ['Android App & Zero-Storage Safe Scan', 'Scan certificates in volatile RAM (0 bytes saved) for exact steps and 1 + 2 pricing.'],
+  '/download-android': ['Download emirattest Android App (APK v2.0.0)', 'Direct signed Android APK (1.59 MB) with 18 real country flags, 1 + 2 fee checker & free zero-storage scan.'],
   '/business': ['Corporate HR & B2B Desk', 'AED 19 B2B platform fee, bulk CSV onboarding, isolated employee links & monthly UAE VAT billing.'],
   '/track': ['Track Your Order', 'Check live embassy, MOFA & handover status using your reference number.'],
   '/trust': ['UAE Trust & PDPL Governance', 'Dubai DET Activity 8299003 (8299.85), CBUAE split-payment compliance & UAE PDPL 45/2021.'],

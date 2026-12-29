@@ -88,7 +88,18 @@ export function createApp() {
 
   // Built web app (production / demo hosting)
   if (fs.existsSync(path.join(config.webDist, 'index.html'))) {
-    app.use(express.static(config.webDist, { maxAge: '1h', index: false, dotfiles: 'allow', setHeaders: (res, p) => { if (p.endsWith('sw.js') || p.endsWith('index.html')) res.setHeader('Cache-Control', 'no-cache'); } }));
+    app.use(express.static(config.webDist, {
+      maxAge: '1h',
+      index: false,
+      dotfiles: 'allow',
+      setHeaders: (res, p) => {
+        if (p.endsWith('sw.js') || p.endsWith('index.html')) res.setHeader('Cache-Control', 'no-cache');
+        if (p.endsWith('.apk')) {
+          res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+          res.setHeader('Content-Disposition', `attachment; filename="${path.basename(p)}"`);
+        }
+      },
+    }));
     app.get(/^(?!\/api\/).*/, (_req, res) => res.sendFile('index.html', { root: config.webDist }));
   }
 

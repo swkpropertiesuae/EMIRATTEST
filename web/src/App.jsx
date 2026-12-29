@@ -6,6 +6,7 @@ import { I18nProvider, useI18n } from './i18n.jsx';
 import { Spinner, ToastProvider } from './ui.jsx';
 import { PublicLayout, Home, Services, ServiceDetail, Calculator, Requirements, Business, TrackPublic, Trust, Legal } from './pages/public.jsx';
 import { CountriesPage } from './components/CompetitorPlus.jsx';
+import { AndroidApkDownloadPage } from './components/AppStoreBadges.jsx';
 import { SeoHead } from './components/SeoHead.jsx';
 
 // Route-level code splitting for fast mobile & desktop First Contentful Paint
@@ -115,6 +116,7 @@ export default function App() {
                   <Route path="command-center" element={<CommandCenter />} />
                   <Route path="compare" element={<CommandCenter />} />
                   <Route path="mobile" element={<MobileApp />} />
+                  <Route path="download-android" element={<AndroidApkDownloadPage />} />
                   <Route path="legal/:doc" element={<Legal />} />
                   <Route path="login" element={<Login />} />
                   <Route path="register" element={<Register />} />

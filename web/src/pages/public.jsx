@@ -13,6 +13,7 @@ import { Icon, useApi, Loading, Card, Badge, Btn, Field, Input, Select, Alert, S
 import { CommandPalette, ShortcutKey } from '../components/ui21st.jsx';
 import { CommercialAnnouncementBar, PdplCookieBanner, PublicNotificationBell } from '../components/CommercialChrome.jsx';
 import { ScrollProgressBar } from '../components/CompetitorPlus.jsx';
+import { StoreDownloadBadges } from '../components/AppStoreBadges.jsx';
 import { LegalSuite } from './LegalSuite.jsx';
 
 const MEGA_MENUS = {
@@ -294,6 +295,20 @@ function Footer() {
             </div>
           </div>
         </div>
+        {/* Bottom App Store / Play Store Download Strip */}
+        <div className="footer-store-strip">
+          <div>
+            <span className="footer-store-kicker">DOWNLOAD THE MOBILE APP</span>
+            <b style={{ display: 'block', fontSize: 17, color: '#FFFFFF', marginTop: 2 }}>
+              Get emirattest on your phone — ready on Day 1.
+            </b>
+            <span className="tiny" style={{ color: '#94A3B8' }}>
+              Direct signed Android APK (v2.0.0 · 1.59 MB) available now · Apple App Store (iStore) coming soon.
+            </span>
+          </div>
+          <StoreDownloadBadges variant="dark" />
+        </div>
+
         <div className="row between small mt2" style={{ borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 18, gap: 14 }}>
           <p style={{ margin: 0, maxWidth: 820 }}>{t('footer_disclaimer')}</p>
           <span className="tiny" style={{ color: '#8CA699', whiteSpace: 'nowrap' }}>© {new Date().getFullYear()} emirattest.com · UAE</span>
