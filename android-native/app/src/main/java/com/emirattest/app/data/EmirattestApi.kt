@@ -86,7 +86,7 @@ class EmirattestApi(
         serviceSlug: String,
         routeSlug: String? = null,
         docCount: Int = 1,
-        emirate: String = "Dubai",
+        emirate: String? = null,
         expedited: Boolean = false,
         apostille: Boolean = false,
         business: Boolean = false
@@ -95,8 +95,10 @@ class EmirattestApi(
             put("serviceSlug", serviceSlug)
             if (!routeSlug.isNullOrBlank()) put("routeSlug", routeSlug)
             put("docCount", docCount)
-            put("pickupEmirate", emirate)
-            put("deliveryEmirate", emirate)
+            if (!emirate.isNullOrBlank()) {
+                put("pickupEmirate", emirate)
+                put("deliveryEmirate", emirate)
+            }
             put("expedited", expedited)
             put("apostille", apostille)
             put("business", business)

@@ -17,10 +17,15 @@ import java.util.*
 
 data class AppUiState(
     val onboarded: Boolean = false,
-    val selectedHubTab: Int = 0, // 0 = Cases, 1 = Vault, 2 = Desk
+    val selectedHubTab: Int = 0, // 0 = Home, 1 = Safe Scan, 2 = Countries, 3 = Track & Desk
     val arabicMode: Boolean = false,
     val staffMode: Boolean = false,
     val searchQuery: String = "",
+    val selectedCountryCode: String = "IN",
+    val selectedCalcTrackId: String = "india-uae",
+    val calcNeedPickup: Boolean = false,
+    val calcEmirate: String = "Dubai",
+    val calcBusiness: Boolean = false,
     val services: List<ServiceItem> = emptyList(),
     val userCases: List<CaseSummary> = emptyList(),
     val session: UserSession? = null,
@@ -28,9 +33,10 @@ data class AppUiState(
     val statusBanner: String? = null,
     val errorBanner: String? = null,
 
-    // Live Fee Estimator State
+    // Live Fee Estimator State (Pickup & Delivery strictly OFF by default)
     val estServiceSlug: String = "educational-attestation",
     val estDocCount: Int = 1,
+    val estIncludePickup: Boolean = false,
     val estEmirate: String = "Dubai",
     val estBusiness: Boolean = false,
     val estExpedited: Boolean = false,
@@ -54,7 +60,7 @@ data class AppUiState(
         ChatMessage(
             id = "welcome-1",
             fromUser = false,
-            text = "Welcome to Emirattest Live Desk (Dubai & Abu Dhabi). Ask about UAE MOFA (AED 150 personal / AED 2,000 corporate POA), AED 39 Direct attestation, MOJ translation (AED 29/page), or Hague Apostille worldwide.",
+            text = "Welcome to emirattest.com Live Desk. Pay only 1. Fixed exact government fees (0% markup) + 2. AED 39 platform fee. Ask about India Delhi chain (AED 350), UAE MOFA (AED 150), Corporate POA (AED 2,000), MOJ translation (AED 29/pg), or MOHESR equivalency.",
             time = "Now"
         )
     ),
@@ -105,6 +111,11 @@ class EmirattestViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun selectHubTab(idx: Int) = _state.update { it.copy(selectedHubTab = idx) }
+    fun selectCountry(code: String) = _state.update { it.copy(selectedCountryCode = code) }
+    fun selectCalcTrack(trackId: String) = _state.update { it.copy(selectedCalcTrackId = trackId) }
+    fun toggleCalcPickup(need: Boolean) = _state.update { it.copy(calcNeedPickup = need) }
+    fun setCalcEmirate(em: String) = _state.update { it.copy(calcEmirate = em) }
+    fun toggleCalcBusiness(biz: Boolean) = _state.update { it.copy(calcBusiness = biz) }
     fun updateSearch(q: String) = _state.update { it.copy(searchQuery = q) }
     fun clearBanners() = _state.update { it.copy(statusBanner = null, errorBanner = null) }
 
@@ -130,6 +141,7 @@ class EmirattestViewModel(app: Application) : AndroidViewModel(app) {
     fun updateEstimateInputs(
         serviceSlug: String = _state.value.estServiceSlug,
         docCount: Int = _state.value.estDocCount,
+        includePickup: Boolean = _state.value.estIncludePickup,
         emirate: String = _state.value.estEmirate,
         business: Boolean = _state.value.estBusiness,
         expedited: Boolean = _state.value.estExpedited,
@@ -139,6 +151,7 @@ class EmirattestViewModel(app: Application) : AndroidViewModel(app) {
             it.copy(
                 estServiceSlug = serviceSlug,
                 estDocCount = docCount.coerceIn(1, 15),
+                estIncludePickup = includePickup,
                 estEmirate = emirate,
                 estBusiness = business,
                 estExpedited = expedited,
@@ -158,7 +171,7 @@ class EmirattestViewModel(app: Application) : AndroidViewModel(app) {
                     serviceSlug = s.estServiceSlug,
                     routeSlug = routeSlug,
                     docCount = s.estDocCount,
-                    emirate = s.estEmirate,
+                    emirate = if (s.estIncludePickup) s.estEmirate else null,
                     expedited = s.estExpedited,
                     apostille = s.estApostille,
                     business = s.estBusiness

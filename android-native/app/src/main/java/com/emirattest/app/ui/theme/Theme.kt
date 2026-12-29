@@ -10,31 +10,34 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Signature Palette Matching Uploaded Reference UI + Emirattest Corporate Identity
-val MidnightNavy = Color(0xFF181A33)
-val NavyElevated = Color(0xFF25284A)
-val NavySoft = Color(0xFF333863)
-val FrostBg = Color(0xFFF5F7FC)
+// Emirattest 2.0 Colorful Corporate Palette (Derived from emirattest.com Logo + Framer Daylight System)
+val MidnightNavy = Color(0xFF0B1E3D)
+val NavyElevated = Color(0xFF153462)
+val NavySoft = Color(0xFF1E3A5F)
+val FrostBg = Color(0xFFF3F8FE)
 val SurfaceWhite = Color(0xFFFFFFFF)
-val SoftBorder = Color(0xFFE4E9F5)
-val InkPrimary = Color(0xFF181A33)
-val InkSecondary = Color(0xFF646C88)
-val InkMuted = Color(0xFF9198B2)
+val SoftBorder = Color(0xFFD9E6F4)
+val InkPrimary = Color(0xFF0F2544)
+val InkSecondary = Color(0xFF475569)
+val InkMuted = Color(0xFF64748B)
 
-// Vibrant Reference Accents + Emirattest 4-Color Brand Accents
-val CoralAction = Color(0xFFEC4E68)
-val CoralSoft = Color(0xFFFCE7EB)
+// Vibrant Brand & Category Accents
+val CeruleanBlue = Color(0xFF0481C4)
+val CeruleanSoft = Color(0xFFE0F2FE)
 val EmirattestTeal = Color(0xFF0B877D)
-val TealSoft = Color(0xFFE6F7F5)
-val CobaltBlue = Color(0xFF1B4FD8)
-val CobaltSoft = Color(0xFFEBF2FF)
-val RoyalPurple = Color(0xFF7B4DFF)
-val PurpleSoft = Color(0xFFF1EBFF)
-val AmberGold = Color(0xFFF59E0B)
-val AmberSoft = Color(0xFFFFF6E5)
+val TealSoft = Color(0xFFCCFBF1)
+val CobaltBlue = Color(0xFF1D4ED8)
+val CobaltSoft = Color(0xFFDBEAFE)
+val CoralAction = Color(0xFFE11D48)
+val CoralSoft = Color(0xFFFFE4E6)
+val RoyalPurple = Color(0xFF4F46E5)
+val PurpleSoft = Color(0xFFE0E7FF)
+val AmberGold = Color(0xFFD97706)
+val AmberSoft = Color(0xFFFEF3C7)
+val EmeraldBright = Color(0xFF10B981)
 
 private val EmirattestColorScheme = lightColorScheme(
-    primary = CoralAction,
+    primary = CeruleanBlue,
     onPrimary = Color.White,
     secondary = EmirattestTeal,
     onSecondary = Color.White,
@@ -43,7 +46,7 @@ private val EmirattestColorScheme = lightColorScheme(
     onBackground = InkPrimary,
     surface = SurfaceWhite,
     onSurface = InkPrimary,
-    surfaceVariant = Color(0xFFEDF1FA),
+    surfaceVariant = Color(0xFFEAF2FB),
     onSurfaceVariant = InkSecondary,
     outline = SoftBorder
 )
@@ -52,20 +55,20 @@ val EmirattestTypography = Typography(
     headlineLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
-        fontSize = 28.sp,
-        lineHeight = 34.sp,
+        fontSize = 27.sp,
+        lineHeight = 33.sp,
         letterSpacing = (-0.5).sp
     ),
     headlineMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
+        fontSize = 21.sp,
+        lineHeight = 27.sp,
         letterSpacing = (-0.3).sp
     ),
     titleLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 18.sp,
         lineHeight = 24.sp
     ),
@@ -78,8 +81,8 @@ val EmirattestTypography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
-        lineHeight = 22.sp
+        fontSize = 14.5.sp,
+        lineHeight = 21.sp
     ),
     bodyMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,

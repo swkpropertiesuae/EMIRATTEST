@@ -352,7 +352,7 @@ fun SettingsScreen(
             Spacer(Modifier.height(20.dp))
             Surface(color = FrostBg, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp)) {
-                    Text("Emirattest for Android v1.0.0", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = InkPrimary)
+                    Text("Emirattest for Android v2.0.0", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = InkPrimary)
                     Text(
                         "Package: com.emirattest.app · Target API 35 (Android 15) · Connected live to https://emirattest.com. We never ask for passwords or UAE Pass OTP codes.",
                         fontSize = 11.5.sp,

@@ -1,9 +1,10 @@
 # Google Play Store Listing — English (en-US / en-GB)
 
 - **Package Name (`applicationId`):** `com.emirattest.app`
+- **Version:** `2.0.0` (`versionCode = 2`)
 - **App Category:** Business (or Productivity)
 - **Content Rating:** Everyone (PEGI 3 / IARC 3+)
-- **Pricing:** Free (in-app services paid via official invoice/checkout)
+- **Pricing:** Free (official services billed transparently on demand)
 - **Privacy Policy URL:** https://emirattest.com/legal/privacy
 - **Support Website:** https://emirattest.com
 - **Support Email:** ops@emirattest.com
@@ -11,30 +12,32 @@
 ---
 
 ## App Title (max 30 chars)
-`Emirattest: UAE Attestation` *(27 chars)*
+`emirattest: UAE MOFA & Docs` *(27 chars)*
 
 ## Short Description (max 80 chars)
-`UAE MOFA attestation from AED 39, Hague Apostille & zero-storage document scan.` *(79 chars)*
+`UAE MOFA & certificate attestation from AED 39. 0% govt markup + free RAM scan.` *(79 chars)*
 
 ## Full Description (max 4,000 chars)
-Emirattest.com — Attested in the UAE. Accepted Worldwide.
+emirattest.com — UAE MOFA Attestation. Simple. Transparent. Direct.
 
-Clear university degrees, marriage and birth certificates, corporate Powers of Attorney, commercial invoices, MOJ legal translations, and UAE residency documentation directly from your phone — with transparent official receipts and zero hidden agency markups.
+Attest degrees, marriage certificates, birth certificates, Police Clearance Certificates (PCC), commercial Powers of Attorney (POA), eDAS 2.0 invoices, MOJ legal translations, and MOHESR degree equivalency in 4 clear steps — right from your Android phone.
 
-KEY FEATURES
-• Direct UAE Coordination from AED 39: Covers up to 5 standard documents per packet (AED 19 on corporate HR accounts), with 5% UAE VAT applied strictly to our service fee.
-• 0% Markup on Official Government Receipts: UAE MOFA personal/educational (AED 150), UAE MOFA corporate POA (AED 2,000), Dubai Chamber eDAS 2.0 (AED 150), and embassy fees are itemised separately at exact cost.
-• Zero-Storage Private Safe Scan (0 Bytes Saved): Scan any certificate using your camera or file picker. Files are encrypted in volatile RAM (AES-256-GCM), mapped to the exact authority steps and itemized quotes (Emirattest Direct vs. licensed UAE agents), and immediately overwritten with zero bytes — use purely for free educational guidance or proceed at your choice.
-• Live Official Receipt Calculator: Compare Dubai, Abu Dhabi, Sharjah, Ajman, UAQ, RAK, and Fujairah doorstep pickup rates (from AED 19 in Dubai) and verify total costs before booking.
-• SHA-256 Custody Seal & Anti-Phishing Domain Verifier: Publicly verify zero-PII chain-of-custody seals and inspect suspicious attestation payment links against verified official UAE government domains.
-• Bilingual Live Desk (English & Arabic): Chat directly with our UAE attestation assistant, track active cases, or request a priority callback from our Dubai attestation desk (4-business-hour SLA).
-• Emirattest Staff & PRO Runner Mode: Authenticated UAE staff and field runners can switch into Field Cockpit mode for live shift GPS check-ins.
+SIMPLE 1 + 2 PRICING (ZERO HIDDEN MARKUPS)
+1. Fixed Exact Government Fees (0% Markup): UAE MOFA personal/degree AED 150, India full Delhi unified chain (Notary → SDM Delhi → MEA → UAE Embassy Delhi & UAE MOFA) AED 350, UAE MOFA corporate POA AED 2,000, MOFA eDAS 2.0 AED 150.
+2. Flat Platform Fee: AED 39 per direct packet (up to 5 documents) or AED 19 for corporate B2B volume accounts (+5% UAE VAT on platform fee only). MOJ sworn Arabic ⇄ English legal translation from AED 29/page.
+3. Optional Pickup & Delivery: Strictly optional — toggle ON only if you need doorstep collection in Dubai, Abu Dhabi, Sharjah, or any UAE Emirate.
+
+DAY-1 USER-FRIENDLY FEATURES
+• Real Country Flag Picker (18+ Countries): Tap India, UK, USA, Philippines, Pakistan, Canada, Australia, Germany, France, Spain, Italy, Denmark, Singapore, Russia, Egypt, Lebanon, South Africa, or UAE MOFA to view exact steps, timelines, and fixed fees instantly.
+• Free Zero-Storage Safe Scan (0 Bytes Saved): Scan any certificate in volatile AES-256-GCM RAM. Files are checked for steps and costs and wiped immediately to 0 bytes — choose "Just Learning (Free)" or "Proceed" anytime.
+• 1-Tap Order Tracking & SHA-256 Custody Seal: Track active cases live, verify zero-PII custody seals, and check official UAE government URLs safely.
+• Bilingual Live Desk (English & Arabic): Instant chat and 4-business-hour Dubai desk callbacks.
 
 IMPORTANT NOTICE
-Emirattest.com is an independent private document-clearing facilitator structured under the Dubai DET Activity 8299.85 framework. We are not a government ministry or embassy. Direct government portals (mofa.gov.ae, icp.gov.ae, gdrfad.gov.ae) remain open to all applicants at any time. Emirattest never asks for your password or UAE Pass one-time verification codes.
+emirattest.com is an independent private document-clearing facilitator structured under the Dubai DET Activity 8299.85 framework. We are not a government ministry or embassy. Official government portals remain open directly to all applicants. emirattest.com never asks for passwords or UAE Pass OTP codes.
 
-## What's New (Release Notes v1.0.0)
-- Initial Google Play Store release for Emirattest.com (Android 15 / API 35 ready).
-- Zero-Storage Private Safe Scan with SHA-256 RAM wipe proof and itemized agent comparison.
-- Live UAE MOFA, Embassy, Hague Apostille & MOJ Legal Translation fee estimator.
-- Direct Dubai Desk live chat, 4-hour SLA callbacks, case tracking, and Staff PRO Runner mode.
+## What's New (Release Notes v2.0.0)
+- Brand-new Day-1 user-friendly 4-tab layout (Home, Safe Scan, 18 Countries, Track).
+- Added real country flag photos across 18+ UAE attestation corridors.
+- Simplified 1 + 2 minimum fee checker (pickup & delivery strictly optional OFF by default).
+- Exact India-to-UAE Delhi unified chain (Notary → SDM → MEA → UAE Embassy & MOFA in Delhi, AED 350 govt).
