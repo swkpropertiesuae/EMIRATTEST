@@ -14,10 +14,15 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.55; color: var(--black); background: var(--white); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv02', 'cv03', 'cv04'; }
 ::selection { background: #0B877D; color: #FFFFFF; }
+body { caret-color: #0481C4; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F3F8FE; }
+::-webkit-scrollbar-thumb { background: #BDD3E8; border-radius: 999px; border: 2px solid #F3F8FE; }
+::-webkit-scrollbar-thumb:hover { background: #0481C4; }
 h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.025em; text-wrap: balance; }
 p { margin: 0 0 1em; text-wrap: pretty; } img { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2.5px solid #0481C4; outline-offset: 2px; border-radius: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .muted { color: var(--muted); } .small { font-size: .85rem; } .tiny { font-size: .75rem; } .right { text-align: right; } .center { text-align: center; }
 [dir='rtl'] .right { text-align: left; }
