@@ -15,7 +15,7 @@ import {
   COUNTRY_CORRIDORS, CorridorFlagPair, CountryFlag, HeroMinimumCalculator, RevealSection
 } from './CompetitorPlus.jsx';
 import {
-  ConsularHeroStage, ConsularWorkflowPipeline, CorridorMarqueeBand,
+  CinemaHeroVideoBackdrop, ConsularHeroStage, ConsularWorkflowPipeline, CorridorMarqueeBand,
   FloatingGradientBackdrop, ScenarioShowcaseCarousel, UseCasePlaybookCarousel
 } from './LiveHomeStages.jsx';
 import { StoreDownloadBadges } from './AppStoreBadges.jsx';
@@ -166,6 +166,7 @@ export function ExperienceHome() {
   const [regionFilter, setRegionFilter] = useState('All');
   const [openFaq, setOpenFaq] = useState(-1);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const [heroVideoPaused, setHeroVideoPaused] = useState(false);
 
   const [cbName, setCbName] = useState('');
   const [cbPhone, setCbPhone] = useState('');
@@ -196,18 +197,28 @@ export function ExperienceHome() {
   return (
     <div className="experience">
       {/* ====================================================================
-          SECTION 1: FLOATING GRADIENT HERO + ANIMATED FOLIO + 1 + 2 CALCULATOR
+          SECTION 1: FULL-BLEED UHD DUBAI CINEMA HERO + ANIMATED FOLIO
          ==================================================================== */}
-      <section className="horizon-hero" aria-label="UAE MOFA and certificate attestation overview">
-        <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
+      <section className="horizon-hero cinema-hero-section" aria-label="UAE MOFA and certificate attestation overview">
+        <CinemaHeroVideoBackdrop
+          paused={heroVideoPaused}
+          onTogglePause={() => setHeroVideoPaused((p) => !p)}
+        />
+        <div className="wrap cinema-hero-inner">
           <div className="horizon-hero-stage">
-            <div className="horizon-copy-col">
-              <div className="hero-live-status">
+            <motion.div
+              className="horizon-copy-col cinema-copy-col"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="hero-live-status on-cinema">
                 <span className="hero-live-dot" aria-hidden="true" />
                 <span>{ar ? 'مكتب دبي · 0% زيادة حكومية' : 'Dubai Direct · 0% Govt Markup'}</span>
+                <em className="hero-det-pill">DET 8299003</em>
               </div>
 
-              <h1 className="horizon-title">
+              <h1 className="horizon-title on-cinema">
                 {ar ? (
                   <>تصديق شهاداتك في الإمارات.<br /><span>ببساطة ووضوح كامل.</span></>
                 ) : (
@@ -215,60 +226,69 @@ export function ExperienceHome() {
                 )}
               </h1>
 
-              <p className="horizon-lead">
+              <p className="horizon-lead on-cinema">
                 {ar
                   ? '1. الرسوم الحكومية الثابتة (0% زيادة) + 2. رسوم المنصة 39 درهماً فقط.'
                   : '1. Fixed official government fees (0% markup) + 2. AED 39 flat platform fee.'}
               </p>
 
               <div className="horizon-actions">
-                <Link to="/mobile" className="ts-action-btn">
+                <Link to="/mobile" className="ts-action-btn vibrant">
                   <span>{ar ? 'فحص مجاني بدون تخزين' : 'Free Safe Scan'}</span>
                 </Link>
-                <Link to="/calculator" className="ts-outline-btn">
+                <Link to="/calculator" className="ts-outline-btn on-cinema-outline">
                   {ar ? 'حاسبة الرسوم' : 'Fee Calculator'}
                 </Link>
-                <button type="button" className="horizon-track-link" onClick={() => setWelcomeOpen(true)}>
+                <button type="button" className="horizon-track-link on-cinema-link" onClick={() => setWelcomeOpen(true)}>
                   {ar ? 'اختر خدمتك' : 'Guide me →'}
                 </button>
               </div>
 
               <div className="horizon-facts-compact">
-                <span className="fact-chip cerulean"><b>MOFA</b> AED 150</span>
-                <span className="fact-chip emerald"><b>Platform</b> AED 39</span>
-                <span className="fact-chip indigo"><b>Safe Scan</b> 0 Bytes</span>
+                <span className="cinema-metric-pill"><b>MOFA</b> AED 150</span>
+                <span className="cinema-metric-pill"><b>Platform</b> AED 39</span>
+                <span className="cinema-metric-pill"><b>Safe Scan</b> 0 Bytes</span>
               </div>
-            </div>
+            </motion.div>
 
             <div className="horizon-stage-col">
-              <ConsularHeroStage ar={ar} />
+              <ConsularHeroStage ar={ar} onCinema />
             </div>
           </div>
-
-          <HeroMinimumCalculator ar={ar} />
         </div>
       </section>
 
       {/* ====================================================================
-          SLOW DUAL-TRACK MARQUEE (18 FLAGS + SUBMISSION AUTHORITIES)
+          CLEAN SINGLE-RIBBON SLOW MARQUEE DIRECTLY ANCHORING CINEMA HERO
          ==================================================================== */}
       <CorridorMarqueeBand onPickCountry={handleMarqueeCountryPick} />
 
       {/* ====================================================================
-          SECTION 2: LIVE ANIMATED 4-STAGE VISUAL WORKFLOW DIAGRAM
+          ANIMATED BELOW BLOCK: LIVE 1 + 2 CALCULATOR + 4-STEP CUSTODY PIPELINE
          ==================================================================== */}
-      <section className="section wrap visual-band-wrap" style={{ paddingBlock: 'clamp(44px, 5.5vw, 72px)' }}>
+      <section className="section wrap below-hero-command-block" style={{ paddingBlock: 'clamp(36px, 4.8vw, 64px)' }}>
         <RevealSection>
-          <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 22 }}>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.4rem)', margin: 0, color: '#0F2544' }}>
-              4-step attestation flow.
-            </h2>
-            <Link to="/mobile" style={{ fontWeight: 700, fontSize: 14, color: '#0481C4' }}>
-              Try 0-byte scan →
-            </Link>
-          </div>
+          <motion.div
+            initial={{ opacity: 0.94, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <HeroMinimumCalculator ar={ar} />
+          </motion.div>
 
-          <ConsularWorkflowPipeline />
+          <div className="below-workflow-block" style={{ marginTop: 'clamp(42px, 5vw, 64px)' }}>
+            <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 22 }}>
+              <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.4rem)', margin: 0, color: '#0F2544' }}>
+                4-step attestation flow.
+              </h2>
+              <Link to="/mobile" style={{ fontWeight: 700, fontSize: 14, color: '#0481C4' }}>
+                Try 0-byte scan →
+              </Link>
+            </div>
+
+            <ConsularWorkflowPipeline />
+          </div>
         </RevealSection>
       </section>
 

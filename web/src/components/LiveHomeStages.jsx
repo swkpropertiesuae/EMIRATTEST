@@ -126,7 +126,7 @@ const HERO_SCENARIOS = [
   },
 ];
 
-export function ConsularHeroStage({ ar = false }) {
+export function ConsularHeroStage({ ar = false, onCinema = false }) {
   const nav = useNavigate();
   const stageRef = useRef(null);
   const inView = useInView(stageRef, { amount: 0.25 });
@@ -146,9 +146,12 @@ export function ConsularHeroStage({ ar = false }) {
   const item = HERO_SCENARIOS[activeIdx];
 
   return (
-    <div
+    <motion.div
       ref={stageRef}
-      className="consular-stage-shell"
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+      className={`consular-stage-shell ${onCinema ? 'on-cinema' : ''}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -312,6 +315,54 @@ export function ConsularHeroStage({ ar = false }) {
           </motion.div>
         </AnimatePresence>
       </div>
+    </motion.div>
+  );
+}
+
+/* ============================================================================
+   1B. FULL-BLEED UHD DUBAI CINEMA HERO BACKDROP (8K-MASTERED PEXELS #35046256)
+       Museum of the Future + Emirates Towers + Dubai Metro · Pexels Free License
+   ============================================================================ */
+export function CinemaHeroVideoBackdrop({ paused, onTogglePause }) {
+  const videoRef = useRef(null);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (prefersReduced || paused) {
+      v.pause();
+    } else {
+      const p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+  }, [paused, prefersReduced]);
+
+  return (
+    <div className="cinema-video-layer" aria-hidden="true">
+      <video
+        ref={videoRef}
+        className={`cinema-video-el ${paused || prefersReduced ? 'is-paused' : ''}`}
+        autoPlay={!prefersReduced}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/video/hero-dubai-poster.jpg"
+      >
+        <source src="/video/hero-dubai-uhd.mp4" type="video/mp4" />
+      </video>
+      <div className="cinema-video-scrim" />
+      <div className="cinema-ambient-glow" />
+      <button
+        type="button"
+        className="cinema-video-ctrl"
+        onClick={onTogglePause}
+        aria-label={paused ? 'Play background Dubai video' : 'Pause background Dubai video'}
+      >
+        {paused || prefersReduced ? <Play size={12} /> : <Pause size={12} />}
+        <span>{paused || prefersReduced ? 'Play Film' : 'Dubai UHD'}</span>
+      </button>
     </div>
   );
 }
@@ -495,30 +546,62 @@ function WorkflowStageIllustration({ stageId, reduced }) {
       <div className="wf-visual-card">
         <div className="wf-route-flags">
           <div className="wf-flag-bubble"><CountryFlag code="in" name="India" size="md" /><span>Origin</span></div>
-          <svg viewBox="0 0 140 28" className="wf-route-connector" aria-hidden="true">
+          <svg viewBox="0 0 160 32" className="wf-route-connector" aria-hidden="true">
+            <path d="M8 16 H144" stroke="#DCE7F3" strokeWidth="2.5" strokeLinecap="round" />
             <motion.path
-              d="M6 14 H126"
+              d="M8 16 H144"
               stroke="#0481C4"
               strokeWidth="2.5"
-              strokeDasharray="6 5"
+              strokeDasharray="7 6"
               strokeLinecap="round"
-              animate={reduced ? undefined : { strokeDashoffset: [22, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+              animate={reduced ? undefined : { strokeDashoffset: [26, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
             />
-            <path d="M120 8 L130 14 L120 20" fill="none" stroke="#0B877D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            {!reduced && (
+              <motion.circle
+                cy="16"
+                r="4.5"
+                fill="#0B877D"
+                animate={{ cx: [12, 138] }}
+                transition={{ duration: 2.1, repeat: Infinity, ease: [0.16, 1, 0.3, 1] }}
+              />
+            )}
+            <path d="M138 10 L148 16 L138 22" fill="none" stroke="#0B877D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div className="wf-flag-bubble"><CountryFlag code="ae" name="UAE" size="md" /><span>UAE MOFA</span></div>
         </div>
         <div className="wf-ledger-rows">
-          <div className="wf-ledger-row cerulean"><span><b>1.</b> Fixed Govt Receipts</span><strong>AED 350</strong></div>
-          <div className="wf-ledger-row emerald"><span><b>2.</b> Platform Charge</span><strong>AED 39</strong></div>
-          <div className="wf-ledger-row muted-opt"><span><b>3.</b> Pickup (Optional)</span><strong>OFF</strong></div>
+          <motion.div
+            className="wf-ledger-row cerulean"
+            initial={reduced ? { opacity: 1 } : { opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.28, delay: 0.04 }}
+          >
+            <span><b>1.</b> Fixed Govt Receipts (0% Markup)</span><strong>AED 350</strong>
+          </motion.div>
+          <motion.div
+            className="wf-ledger-row emerald"
+            initial={reduced ? { opacity: 1 } : { opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.28, delay: 0.12 }}
+          >
+            <span><b>2.</b> emirattest.com Platform Charge</span><strong>AED 39</strong>
+          </motion.div>
+          <motion.div
+            className="wf-ledger-row muted-opt"
+            initial={reduced ? { opacity: 1 } : { opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.28, delay: 0.20 }}
+          >
+            <span><b>3.</b> Pickup &amp; Delivery (Optional)</span><strong>OFF</strong>
+          </motion.div>
         </div>
       </div>
     );
   }
 
   if (stageId === 'scan') {
+    const checks = ['Original Unlaminated', 'Name Match OK', 'Digital MOFA Rule'];
     return (
       <div className="wf-visual-card">
         <div className="wf-scanner-box">
@@ -532,18 +615,25 @@ function WorkflowStageIllustration({ stageId, reduced }) {
               className="wf-scanner-laser"
               aria-hidden="true"
               animate={{ y: [0, 74, 0] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
             />
           )}
           <div className="wf-scanner-checks">
-            <span><Check size={13} /> Original Unlaminated</span>
-            <span><Check size={13} /> Name Match OK</span>
-            <span><Check size={13} /> Digital MOFA Check</span>
+            {checks.map((ck, idx) => (
+              <motion.span
+                key={ck}
+                initial={reduced ? { opacity: 1 } : { opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.24, delay: 0.08 + idx * 0.11 }}
+              >
+                <Check size={13} /> {ck}
+              </motion.span>
+            ))}
           </div>
         </div>
         <div className="wf-ram-wipe">
           <Lock size={13} />
-          <span>AES-256-GCM RAM · 0 Bytes Stored</span>
+          <span>AES-256-GCM Volatile RAM · 0 Bytes Written to Disk</span>
         </div>
       </div>
     );
@@ -551,10 +641,10 @@ function WorkflowStageIllustration({ stageId, reduced }) {
 
   if (stageId === 'stamps') {
     const stations = [
-      { n: '1', label: 'Notary Public' },
-      { n: '2', label: 'SDM New Delhi' },
-      { n: '3', label: 'MEA New Delhi' },
-      { n: '4', label: 'UAE Embassy & MOFA' },
+      { n: '1', label: 'Notary Public', sub: 'Origin seal' },
+      { n: '2', label: 'SDM New Delhi', sub: 'State auth' },
+      { n: '3', label: 'MEA New Delhi', sub: 'Ministry stamp' },
+      { n: '4', label: 'UAE Embassy & MOFA', sub: 'Delhi unified' },
     ];
     return (
       <div className="wf-visual-card">
@@ -563,13 +653,23 @@ function WorkflowStageIllustration({ stageId, reduced }) {
             <motion.div
               key={st.n}
               className="wf-station-pill"
-              initial={reduced ? { opacity: 1 } : { opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.25, delay: i * 0.08 }}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 6 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.28, delay: i * 0.11, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="wf-station-num">{st.n}</span>
-              <b>{st.label}</b>
-              <span className="wf-station-ok"><BadgeCheck size={15} /></span>
+              <div>
+                <b>{st.label}</b>
+                <small>{st.sub}</small>
+              </div>
+              <motion.span
+                className="wf-station-ok"
+                initial={reduced ? { scale: 1 } : { scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.26, delay: 0.12 + i * 0.11, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <BadgeCheck size={16} />
+              </motion.span>
             </motion.div>
           ))}
         </div>
@@ -580,15 +680,26 @@ function WorkflowStageIllustration({ stageId, reduced }) {
   return (
     <div className="wf-visual-card">
       <div className="wf-handover-grid">
-        <div className="wf-qr-tile">
+        <motion.div
+          className="wf-qr-tile"
+          initial={reduced ? { scale: 1 } : { scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+        >
           <QrCode size={48} strokeWidth={1.6} color="#0F2544" />
           <span>MOFA e-QR</span>
-        </div>
+        </motion.div>
         <div className="wf-handover-meta">
-          <b>MOHRE · ICP · GDRFA Ready</b>
+          <b>Verified &amp; Accepted UAE-Wide</b>
+          <div className="wf-accept-pills">
+            <span>MOHRE ✓</span>
+            <span>ICP ✓</span>
+            <span>GDRFA ✓</span>
+            <span>Courts ✓</span>
+          </div>
           <div className="wf-hash-badge">
             <Fingerprint size={13} />
-            <code>SHA-256 · VERIFIED</code>
+            <code>SHA-256 · CUSTODY VERIFIED</code>
           </div>
         </div>
       </div>
@@ -605,7 +716,7 @@ export function ConsularWorkflowPipeline() {
 
   useEffect(() => {
     if (prefersReduced || paused || !inView) return undefined;
-    const t = setInterval(() => setActive((v) => (v + 1) % PIPELINE_STAGES.length), 5400);
+    const t = setInterval(() => setActive((v) => (v + 1) % PIPELINE_STAGES.length), 5000);
     return () => clearInterval(t);
   }, [prefersReduced, paused, inView]);
 
@@ -623,7 +734,7 @@ export function ConsularWorkflowPipeline() {
           <motion.div
             className="wf-rail-fill"
             animate={{ scaleX: (active + 1) / PIPELINE_STAGES.length }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           />
         </div>
         {PIPELINE_STAGES.map((st, idx) => {
@@ -644,6 +755,19 @@ export function ConsularWorkflowPipeline() {
               </div>
               <h3>{st.title}</h3>
               <span className="wf-step-metric">{st.metric}</span>
+              <span className="wf-step-timer-track" aria-hidden="true">
+                {isCurrent && !prefersReduced && !paused && inView ? (
+                  <motion.span
+                    key={`timer-${active}`}
+                    className="wf-step-timer-fill"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 5.0, ease: 'linear' }}
+                  />
+                ) : (
+                  <span className="wf-step-timer-fill" style={{ transform: isCurrent ? 'scaleX(1)' : 'scaleX(0)' }} />
+                )}
+              </span>
             </button>
           );
         })}

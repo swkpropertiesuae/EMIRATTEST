@@ -5716,7 +5716,219 @@ main#main-content {
 
 @media (prefers-reduced-motion: reduce) {
   .site-grad-orb,
-  .marquee-track.track-slow {
+  .marquee-track.track-slow,
+  .cinema-video-el {
     animation: none !important;
+  }
+}
+
+/* ============================================================================
+   FULL-BLEED UHD DUBAI CINEMA HERO + ANIMATED BELOW-HERO COMMAND BLOCK
+   ============================================================================ */
+.cinema-hero-section {
+  position: relative;
+  overflow: hidden;
+  background: #071630 !important;
+  padding: clamp(44px, 5.2vw, 76px) 0 clamp(48px, 5.6vw, 82px) !important;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.24) !important;
+  min-height: clamp(540px, 74vh, 690px);
+  display: flex;
+  align-items: center;
+}
+.cinema-hero-section .horizon-hero-stage {
+  margin-bottom: 0;
+}
+.cinema-hero-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+.cinema-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #071630;
+}
+.cinema-video-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  filter: saturate(1.08) contrast(1.04);
+  transform-origin: center center;
+  animation: em-cinema-kenburns 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.cinema-video-el.is-paused {
+  animation-play-state: paused;
+}
+@keyframes em-cinema-kenburns {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
+}
+.cinema-video-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(108deg, rgba(6, 20, 44, 0.90) 0%, rgba(10, 32, 68, 0.74) 48%, rgba(8, 46, 78, 0.50) 100%),
+    linear-gradient(180deg, rgba(6, 20, 44, 0.34) 0%, rgba(6, 20, 44, 0.08) 45%, rgba(6, 20, 44, 0.58) 100%);
+  pointer-events: none;
+}
+.cinema-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(48% 58% at 14% 24%, rgba(4, 129, 196, 0.28) 0%, transparent 68%),
+    radial-gradient(44% 52% at 86% 78%, rgba(11, 135, 125, 0.26) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cinema-video-ctrl {
+  position: absolute;
+  inset-inline-end: 18px;
+  bottom: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(7, 22, 48, 0.62);
+  backdrop-filter: blur(10px);
+  color: #E2E8F0;
+  font-family: var(--em-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+.cinema-video-ctrl:hover {
+  background: rgba(7, 22, 48, 0.88);
+  border-color: #5EEAD4;
+  color: #FFFFFF;
+}
+
+/* Cinema Hero Copy & Glass Elements (AAA Contrast Over Dubai UHD Film) */
+.hero-live-status.on-cinema {
+  background: rgba(7, 22, 48, 0.58);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.hero-det-pill {
+  font-style: normal;
+  font-family: var(--em-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5EEAD4;
+  background: rgba(11, 135, 125, 0.24);
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.horizon-title.on-cinema {
+  color: #FFFFFF;
+  text-shadow: 0 6px 28px rgba(4, 15, 36, 0.44);
+}
+.horizon-title.on-cinema span {
+  color: #5EEAD4;
+}
+.horizon-lead.on-cinema {
+  color: #E2E8F0;
+  font-weight: 500;
+}
+.ts-outline-btn.on-cinema-outline {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #FFFFFF !important;
+}
+.ts-outline-btn.on-cinema-outline:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: #5EEAD4 !important;
+}
+.horizon-track-link.on-cinema-link {
+  color: #BAE6FD !important;
+}
+.horizon-track-link.on-cinema-link:hover {
+  color: #FFFFFF !important;
+}
+.cinema-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 22, 48, 0.56);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: #E2E8F0;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.cinema-metric-pill b {
+  color: #5EEAD4;
+  font-weight: 800;
+}
+
+/* Consular Interactive Folio Floating Cleanly Over UHD Cinema Backdrop */
+.consular-stage-shell.on-cinema {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 28px 64px rgba(4, 15, 36, 0.42), 0 4px 16px rgba(4, 129, 196, 0.16);
+}
+
+/* Animated Below-Hero Pipeline Step Timer Bar & UAE Acceptance Chips */
+.wf-step-timer-track {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.wf-step-timer-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #0481C4 0%, #0B877D 100%);
+}
+.wf-accept-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 9px;
+}
+.wf-accept-pills span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0369A1;
+  background: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .cinema-hero-section {
+    padding: 24px 0 48px !important;
+    min-height: auto;
+  }
+  .cinema-video-ctrl {
+    bottom: 10px;
+    inset-inline-end: 12px;
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+  .cinema-metric-pill {
+    font-size: 11.5px;
+    padding: 5px 10px;
   }
 }
