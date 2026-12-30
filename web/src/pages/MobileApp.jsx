@@ -149,30 +149,32 @@ export function MobileApp() {
       <div className="mobile-app-layout">
         {/* LEFT: Interactive Mobile Safe Scan & Staff Cockpit */}
         <div className="mobile-device-frame">
-          {/* Mobile Top Bar */}
+          {/* Framer Frosted Mobile Top Bar (100% Matching Native Android v2.1.0) */}
           <div
             style={{
-              background: appMode === 'staff' ? '#0F2544' : '#0B877D',
-              color: '#fff',
+              background: 'rgba(255, 255, 255, 0.92)',
+              backdropFilter: 'blur(12px)',
+              color: '#0F2544',
               padding: '12px 14px',
+              borderBottom: '1px solid #D8E6F3',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 8,
             }}
           >
-            <div className="row gap-s" style={{ flexWrap: 'nowrap', minWidth: 0 }}>
-              <img src="/brand/logo-mark.png" alt="emirattest" style={{ width: 26, height: 26, borderRadius: 6, background: '#fff', padding: 2, flexShrink: 0 }} />
+            <div className="row gap-s" style={{ flexWrap: 'nowrap', minWidth: 0, flex: 1 }}>
+              <img src="/brand/logo-mark.png" alt="emirattest" style={{ width: 28, height: 28, borderRadius: 8, background: '#fff', border: '1px solid #CFE3F5', padding: 3, flexShrink: 0 }} />
               <div style={{ minWidth: 0 }}>
-                <b style={{ fontSize: 13, display: 'block', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <b style={{ fontSize: 13.5, display: 'block', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#0F2544' }}>
                   {appMode === 'staff' ? 'emirattest PRO' : 'emirattest.com'}
                 </b>
-                <span style={{ fontSize: 10, opacity: 0.85, display: 'block', whiteSpace: 'nowrap' }}>
-                  Android APK v2.0.0 · iStore Coming Soon
+                <span style={{ fontSize: 10.5, color: '#0B877D', fontWeight: 700, display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  Android v2.1.0 · Dubai Direct · 0% Markup
                 </span>
               </div>
             </div>
-            <span className="badge" style={{ background: 'rgba(255,255,255,.16)', color: '#fff', borderColor: 'rgba(255,255,255,.28)', fontSize: 10, flexShrink: 0 }}>
+            <span className="badge" style={{ background: '#ECFEFC', color: '#0B877D', borderColor: '#99F6E4', fontSize: 10, flexShrink: 0 }}>
               {appMode === 'staff' ? (isStaffUser ? `${user.role.toUpperCase()}` : 'STAFF') : <><Lock size={10} /> 0 Bytes</>}
             </span>
           </div>
@@ -448,34 +450,41 @@ export function MobileApp() {
             )}
           </div>
 
-          {/* Mobile App Bottom Tab Navigation */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', background: '#fff', borderTop: '1px solid var(--em-border)' }}>
-            {(appMode === 'client'
-              ? [['scan', 'Safe Scan', ScanLine], ['quotes', 'Steps & Costs', FileText], ['whatsapp', 'WhatsApp', MessageCircle]]
-              : [['runs', 'Counter Runs', Stamp], ['pickups', 'Pickups', Truck], ['checkin', 'GPS Shift', UserCheck]]
-            ).map(([k, lbl, Ic]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setActiveMobileTab(k)}
-                style={{
-                  border: 0,
-                  background: 'transparent',
-                  padding: '10px 6px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 3,
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: activeMobileTab === k ? '#0B877D' : '#475569',
-                  cursor: 'pointer',
-                }}
-              >
-                <Ic size={18} />
-                {lbl}
-              </button>
-            ))}
+          {/* Framer Floating Pill Bottom Dock (100% Matching Native Android v2.1.0) */}
+          <div style={{ padding: '8px 10px 10px', background: 'rgba(244, 250, 255, 0.92)', borderTop: '1px solid #D8E6F3' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, padding: 5, borderRadius: 16, background: '#FFFFFF', border: '1px solid #CFE3F5', boxShadow: '0 6px 18px rgba(15, 37, 68, 0.08)' }}>
+              {(appMode === 'client'
+                ? [['scan', 'Safe Scan', ScanLine], ['quotes', 'Steps & Costs', FileText], ['whatsapp', 'WhatsApp', MessageCircle]]
+                : [['runs', 'Counter Runs', Stamp], ['pickups', 'Pickups', Truck], ['checkin', 'GPS Shift', UserCheck]]
+              ).map(([k, lbl, Ic]) => {
+                const isAct = activeMobileTab === k;
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setActiveMobileTab(k)}
+                    style={{
+                      border: 0,
+                      borderRadius: 12,
+                      background: isAct ? '#0F2544' : 'transparent',
+                      padding: '8px 6px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: 3,
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: isAct ? '#FFFFFF' : '#475569',
+                      cursor: 'pointer',
+                      transition: 'background 0.16s, color 0.16s',
+                    }}
+                  >
+                    <Ic size={17} color={isAct ? '#2DD4BF' : '#64748B'} />
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -534,7 +543,7 @@ export function MobileApp() {
               {/* Android APK & iStore Status Strip */}
               <div className="row between mt2" style={{ padding: '14px 16px', background: '#F3F8FE', borderRadius: 12, border: '1px solid #D8E6F3', gap: 12 }}>
                 <div>
-                  <b style={{ fontSize: 13.5, display: 'block' }}>Android APK v2.0.0 Available Now · Apple App Store (iStore) Coming Soon</b>
+                  <b style={{ fontSize: 13.5, display: 'block' }}>Android APK v2.1.0 Available Now · Apple App Store (iStore) Coming Soon</b>
                   <span className="tiny muted">Official signed Kotlin Android app (<span className="code">com.emirattest.app</span>, 1.82 MB) with 18 real country flags, 1 + 2 fee checker &amp; zero-storage Safe Scan.</span>
                 </div>
                 <button type="button" className="btn lg" onClick={runZeroStorageScan} disabled={scanning}>

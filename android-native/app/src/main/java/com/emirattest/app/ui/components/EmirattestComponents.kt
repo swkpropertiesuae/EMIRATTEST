@@ -9,16 +9,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.emirattest.app.ui.theme.*
 
 /**
- * Unified Corporate Button & Input System — 100% Consistent with emirattest.com Web CSS:
- * - Radius: 12.dp (matches web --radius: 12px)
- * - Height: 48.dp minimum tap target (matches web 46-48px primary CTAs)
- * - Font:   Hanken Grotesk SemiBold/Bold 14.5.sp
- * - Colors: Certified Teal (#0B877D), Cerulean Blue (#0481C4), Midnight Navy (#0F2544)
+ * Unified Framer-Grade Button & Input System (100% consistent with emirattest.com Web):
+ * - Radius: 12.dp, Height: >=48.dp, zero text clipping or overlap on compact phones
  */
 enum class EmirattestButtonTone {
     Teal,
@@ -55,22 +53,24 @@ fun EmirattestButton(
             disabledContainerColor = bg.copy(alpha = 0.45f),
             disabledContentColor = fg.copy(alpha = 0.7f)
         ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
     ) {
         if (leadingIcon != null) {
-            Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(7.dp))
+            Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(17.dp))
+            Spacer(Modifier.width(6.dp))
         }
         Text(
             text = text,
             fontFamily = HankenGroteskFamily,
-            fontSize = 14.sp,
+            fontSize = 13.5.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
         )
         if (trailingIcon != null) {
-            Spacer(Modifier.width(7.dp))
-            Icon(trailingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Icon(trailingIcon, contentDescription = null, modifier = Modifier.size(17.dp))
         }
     }
 }
@@ -84,40 +84,42 @@ fun EmirattestOutlineButton(
     enabled: Boolean = true,
     leadingIcon: ImageVector? = null
 ) {
-    val borderColor = if (onDark) Color.White.copy(alpha = 0.42f) else Color(0xFFCBD5E1)
+    val borderColor = if (onDark) Color.White.copy(alpha = 0.42f) else Color(0xFFBFD7EC)
     val contentColor = if (onDark) Color.White else InkPrimary
-    val containerColor = if (onDark) Color.White.copy(alpha = 0.08f) else SurfaceWhite
+    val containerColor = if (onDark) Color.White.copy(alpha = 0.10f) else Color(0xEBFFFFFF)
 
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.heightIn(min = 48.dp),
         shape = RoundedCornerShape(ButtonRadius),
-        border = BorderStroke(1.5.dp, borderColor),
+        border = BorderStroke(1.2.dp, borderColor),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = containerColor,
             contentColor = contentColor
         ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
     ) {
         if (leadingIcon != null) {
-            Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(7.dp))
+            Icon(leadingIcon, contentDescription = null, modifier = Modifier.size(17.dp))
+            Spacer(Modifier.width(6.dp))
         }
         Text(
             text = text,
             fontFamily = HankenGroteskFamily,
-            fontSize = 14.sp,
+            fontSize = 13.5.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
 
 @Composable
 fun emirattestInputColors() = OutlinedTextFieldDefaults.colors(
-    focusedContainerColor = SurfaceWhite,
-    unfocusedContainerColor = SurfaceWhite,
+    focusedContainerColor = Color(0xF5FFFFFF),
+    unfocusedContainerColor = Color(0xEBFFFFFF),
     focusedBorderColor = CeruleanBlue,
     unfocusedBorderColor = SoftBorder,
     focusedLabelColor = CeruleanBlue,

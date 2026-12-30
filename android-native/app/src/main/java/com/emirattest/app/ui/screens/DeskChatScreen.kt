@@ -1,6 +1,7 @@
 package com.emirattest.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -8,10 +9,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -20,21 +19,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.emirattest.app.ui.components.BottomWavePanel
-import com.emirattest.app.ui.components.SquircleIconBadge
-import com.emirattest.app.ui.components.emirattestInputColors
+import com.emirattest.app.ui.components.*
 import com.emirattest.app.ui.theme.*
 import com.emirattest.app.viewmodel.AppUiState
 import com.emirattest.app.viewmodel.EmirattestViewModel
 
 /**
- * Screen 5 — Live Case Chat / AI Assistant matching the top-right reference screen:
- * Clean frost-white header + incoming light bubbles & outgoing vibrant Coral bubbles +
- * Message composer + Sweeping Bottom Midnight Navy S-Curve Dock with the 4 colorful rounded-square tiles.
+ * Framer-Grade Bilingual Live Desk Chat (Zero Top Overlap · Zero Keyboard Overlap):
+ * - Living floating gradient canvas + FramerSubTopBar
+ * - Clean frosted bubbles + quick prompt pills + IME-safe composer dock
  */
 @Composable
 fun DeskChatScreen(
@@ -48,10 +44,10 @@ fun DeskChatScreen(
     var draft by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
     val quickPrompts = listOf(
-        "UAE MOFA fee for degree?",
-        "Does UAE accept Apostille?",
-        "Corporate POA cost?",
-        "Golden Visa Bank NOC?"
+        "India to UAE fee?",
+        "UAE MOFA degree cost?",
+        "Paperless digital PCC?",
+        "Corporate POA cost?"
     )
 
     LaunchedEffect(state.chatMessages.size) {
@@ -60,195 +56,194 @@ fun DeskChatScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(FrostBg)
-            .imePadding()
-    ) {
-        // Light Header matching Screen 4 in reference
-        Surface(color = SurfaceWhite, shadowElevation = 1.dp) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = InkPrimary)
-                }
-                SquircleIconBadge(
-                    icon = Icons.Rounded.SupportAgent,
-                    bgColor = TealSoft,
-                    tintColor = EmirattestTeal,
-                    size = 42.dp,
-                    badgeDotColor = EmirattestTeal
-                )
-                Column(Modifier.weight(1f)) {
-                    Text("emirattest.com Live Desk", fontFamily = BricolageGrotesqueFamily, fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = InkPrimary)
-                    Text("Online · Bilingual EN / AR", fontSize = 12.sp, color = EmirattestTeal, fontWeight = FontWeight.Medium)
-                }
-                IconButton(onClick = onOpenCall) {
-                    Icon(Icons.Rounded.Videocam, contentDescription = "Consult", tint = InkSecondary)
-                }
-                IconButton(onClick = onOpenCall) {
-                    Icon(Icons.Rounded.Call, contentDescription = "Call Dubai Desk", tint = InkSecondary)
-                }
-            }
-        }
+    Box(modifier = Modifier.fillMaxSize()) {
+        FramerFloatingBackdrop()
 
-        // Message Stream
-        LazyColumn(
-            state = listState,
+        Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .fillMaxSize()
+                .imePadding()
         ) {
-            item {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Text("Today · Protected by UAE PDPL 45/2021", fontSize = 11.5.sp, color = InkMuted)
-                }
-            }
-            items(state.chatMessages, key = { it.id }) { msg ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = if (msg.fromUser) Arrangement.End else Arrangement.Start,
-                    verticalAlignment = Alignment.Bottom
-                ) {
-                    if (!msg.fromUser) {
-                        SquircleIconBadge(Icons.Rounded.VerifiedUser, TealSoft, EmirattestTeal, size = 30.dp)
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    Surface(
-                        color = if (msg.fromUser) EmirattestTeal else SurfaceWhite,
-                        shape = RoundedCornerShape(
-                            topStart = 16.dp,
-                            topEnd = 16.dp,
-                            bottomStart = if (msg.fromUser) 16.dp else 4.dp,
-                            bottomEnd = if (msg.fromUser) 4.dp else 16.dp
-                        ),
-                        modifier = Modifier.widthIn(max = 280.dp)
-                    ) {
-                        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                            Text(
-                                text = msg.text,
-                                color = if (msg.fromUser) Color.White else InkPrimary,
-                                fontSize = 13.5.sp,
-                                lineHeight = 19.sp
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = msg.time,
-                                color = if (msg.fromUser) Color.White.copy(alpha = 0.72f) else InkMuted,
-                                fontSize = 10.5.sp,
-                                modifier = Modifier.align(Alignment.End)
-                            )
+            FramerSubTopBar(
+                title = "emirattest.com Live Desk",
+                subtitle = "Online · Bilingual EN / AR",
+                onBack = onBack,
+                trailingIcon = Icons.Rounded.Call,
+                trailingDescription = "Call Dubai Desk",
+                onTrailingClick = onOpenCall
+            )
+
+            // Message Stream
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                item {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(Color(0xD8FFFFFF))
+                                .border(1.dp, SoftBorder, RoundedCornerShape(50))
+                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                        ) {
+                            Text("Protected by UAE PDPL 45/2021 · 0 B scan storage", fontSize = 11.sp, color = InkMuted)
                         }
                     }
                 }
-            }
-            if (state.chatBusy) {
-                item {
-                    Text("Emirattest desk is checking verified schedules…", fontSize = 12.sp, color = InkMuted, modifier = Modifier.padding(start = 38.dp))
+                items(state.chatMessages, key = { it.id }) { msg ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = if (msg.fromUser) Arrangement.End else Arrangement.Start,
+                        verticalAlignment = Alignment.Bottom
+                    ) {
+                        if (!msg.fromUser) {
+                            SquircleIconBadge(Icons.Rounded.VerifiedUser, TealSoft, EmirattestTeal, size = 30.dp)
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Surface(
+                            color = if (msg.fromUser) MidnightNavy else Color(0xF2FFFFFF),
+                            shape = RoundedCornerShape(
+                                topStart = 16.dp,
+                                topEnd = 16.dp,
+                                bottomStart = if (msg.fromUser) 16.dp else 4.dp,
+                                bottomEnd = if (msg.fromUser) 4.dp else 16.dp
+                            ),
+                            modifier = Modifier
+                                .widthIn(max = 285.dp)
+                                .border(
+                                    1.dp,
+                                    if (msg.fromUser) MidnightNavy else SoftBorder,
+                                    RoundedCornerShape(
+                                        topStart = 16.dp,
+                                        topEnd = 16.dp,
+                                        bottomStart = if (msg.fromUser) 16.dp else 4.dp,
+                                        bottomEnd = if (msg.fromUser) 4.dp else 16.dp
+                                    )
+                                )
+                        ) {
+                            Column(Modifier.padding(horizontal = 13.dp, vertical = 10.dp)) {
+                                Text(
+                                    text = msg.text,
+                                    color = if (msg.fromUser) Color.White else InkPrimary,
+                                    fontSize = 13.5.sp,
+                                    lineHeight = 19.sp
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = msg.time,
+                                    color = if (msg.fromUser) Color.White.copy(alpha = 0.7f) else InkMuted,
+                                    fontSize = 10.sp,
+                                    modifier = Modifier.align(Alignment.End)
+                                )
+                            }
+                        }
+                    }
+                }
+                if (state.chatBusy) {
+                    item {
+                        Text("Checking verified UAE schedules…", fontSize = 12.sp, color = InkMuted, modifier = Modifier.padding(start = 38.dp))
+                    }
                 }
             }
-        }
 
-        // Quick Prompts Row
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            quickPrompts.forEach { prompt ->
-                AssistChip(
-                    onClick = { vm.sendChatMessage(prompt) },
-                    label = { Text(prompt, fontSize = 12.sp) },
-                    shape = RoundedCornerShape(20.dp)
-                )
-            }
-        }
-
-        // Message Composer Bar
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(FrostBg)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                placeholder = { Text("Write a message...", fontSize = 13.5.sp, color = InkMuted) },
-                singleLine = true,
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(ButtonRadius),
-                colors = emirattestInputColors()
-            )
-            IconButton(
-                onClick = {
-                    val t = draft
-                    draft = ""
-                    vm.sendChatMessage(t)
-                },
-                enabled = draft.isNotBlank() && !state.chatBusy,
+            // Frosted Bottom Composer Dock (Safe above Nav Bar & IME Keyboard)
+            Column(
                 modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(ButtonRadius))
-                    .background(EmirattestTeal)
+                    .fillMaxWidth()
+                    .background(Color(0xF0FFFFFF))
+                    .border(1.dp, SoftBorder)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "Send", tint = Color.White, modifier = Modifier.size(20.dp))
-            }
-        }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    quickPrompts.forEach { prompt ->
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(CeruleanSoft)
+                                .border(1.dp, Color(0xFFBAE6FD), RoundedCornerShape(50))
+                                .clickable { vm.sendChatMessage(prompt) }
+                                .padding(horizontal = 11.dp, vertical = 6.dp)
+                        ) {
+                            Text(prompt, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = InkPrimary)
+                        }
+                    }
+                }
 
-        // Unified Bottom Navy S-Curve Action Dock
-        BottomWavePanel(
-            curveHeight = 28.dp,
-            aboveColor = FrostBg,
-            containerColor = MidnightNavyDeep
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                DockActionTile(Icons.Rounded.CameraAlt, "Safe Scan", EmirattestTeal, onJumpVault)
-                DockActionTile(Icons.Rounded.Calculate, "Fees", CeruleanBlue, onJumpVault)
-                DockActionTile(Icons.Rounded.Person, "Account", CobaltBlue, onOpenProfile)
-                DockActionTile(Icons.Rounded.Call, "Dubai Desk", AmberGold, onOpenCall)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = draft,
+                        onValueChange = { draft = it },
+                        placeholder = { Text("Ask about fees or steps…", fontSize = 13.5.sp, color = InkMuted) },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(ButtonRadius),
+                        colors = emirattestInputColors()
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(ButtonRadius))
+                            .background(if (draft.isNotBlank() && !state.chatBusy) EmirattestTeal else Color(0xFFCBD5E1))
+                            .clickable(enabled = draft.isNotBlank() && !state.chatBusy) {
+                                val t = draft
+                                draft = ""
+                                vm.sendChatMessage(t)
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "Send", tint = Color.White, modifier = Modifier.size(20.dp))
+                    }
+                }
+
+                // Clean Single-Row Quick Jump Pills (Zero Heavy S-Wave!)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    QuickDockChip(Icons.Rounded.DocumentScanner, "Safe Scan", onJumpVault, Modifier.weight(1f))
+                    QuickDockChip(Icons.Rounded.Person, "Account", onOpenProfile, Modifier.weight(1f))
+                    QuickDockChip(Icons.Rounded.Call, "Callback", onOpenCall, Modifier.weight(1f))
+                }
             }
         }
     }
 }
 
 @Composable
-private fun DockActionTile(
-    icon: ImageVector,
+private fun QuickDockChip(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,
-    color: Color,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.clickable(onClick = onClick)
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFFF3F8FE))
+            .border(1.dp, SoftBorder, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp, horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
-        Box(
-            modifier = Modifier
-                .size(50.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(color),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = label, tint = Color.White, modifier = Modifier.size(24.dp))
-        }
-        Spacer(Modifier.height(6.dp))
-        Text(label, color = Color.White.copy(alpha = 0.8f), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+        Icon(icon, contentDescription = null, tint = CeruleanBlue, modifier = Modifier.size(15.dp))
+        Spacer(Modifier.width(5.dp))
+        Text(label, color = InkPrimary, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }

@@ -608,7 +608,7 @@ const INTROS = {
   '/requirements': ['Document Requirements Registry', 'UAE diplomatic legalisation & outbound Hague Apostille chains.'],
   '/command-center': ['Verification Tools', 'Rejection pre-check, fee audit, digital MOFA & SHA-256 verify.'],
   '/mobile': ['Android App & Zero-Storage Scan', 'RAM-only pre-check (0 bytes stored) · Exact 1 + 2 pricing.'],
-  '/download-android': ['emirattest Android App (APK v2.0.0)', 'Signed 1.82 MB APK · 18 flags, 1 + 2 calculator & 0 B scan.'],
+  '/download-android': ['emirattest Android App (APK v2.1.0)', 'Signed 1.82 MB Framer UI APK · 18 flags, 1 + 2 calculator & 0 B scan.'],
   '/business': ['Corporate HR & B2B Desk', 'AED 19 B2B fee · Bulk CSV, isolated PDPL & monthly VAT invoice.'],
   '/track': ['Track Your Order', 'Live embassy, UAE MOFA & handover milestones.'],
   '/trust': ['UAE Trust & PDPL Governance', 'DET Activity 8299003 (8299.85), CBUAE split-fee & UAE PDPL.'],

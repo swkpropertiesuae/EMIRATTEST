@@ -8,11 +8,11 @@ import {
 import { post } from '../api.js';
 import { useAction, useToast } from '../ui.jsx';
 
-export const ANDROID_APK_URL = '/downloads/emirattest-v2.0.0.apk';
-export const ANDROID_APK_FILENAME = 'emirattest-v2.0.0.apk';
-export const ANDROID_APK_VERSION = 'v2.0.0';
+export const ANDROID_APK_URL = '/downloads/emirattest-v2.1.0.apk';
+export const ANDROID_APK_FILENAME = 'emirattest-v2.1.0.apk';
+export const ANDROID_APK_VERSION = 'v2.1.0';
 export const ANDROID_APK_SIZE = '1.82 MB';
-export const ANDROID_APK_SHA256 = 'C9188B4458A8DBB65747BB9C352FE56B16E6FF760456220D9E7FD264E75A09DA';
+export const ANDROID_APK_SHA256 = 'A048F1D20818D662DCDA77C8C6605311E3A981376D0F994E9FAA9E6E7F7FD2D0';
 
 /* Authentic 4-Color Google Play Vector Icon */
 export function PlayStoreIcon({ size = 24 }) {

@@ -1,10 +1,14 @@
 package com.emirattest.app
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -20,8 +24,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        // Sunlit light edge-to-edge system bars: dark readable icons on transparent frosted canvas
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         )
         setContent {
             EmirattestTheme {
@@ -30,7 +36,12 @@ class MainActivity : ComponentActivity() {
                 val nav = rememberNavController()
                 val startRoute = if (state.onboarded) "home" else "onboarding"
 
-                NavHost(navController = nav, startDestination = startRoute) {
+                NavHost(
+                    navController = nav,
+                    startDestination = startRoute,
+                    enterTransition = { fadeIn(tween(220)) },
+                    exitTransition = { fadeOut(tween(180)) }
+                ) {
                     composable("onboarding") {
                         OnboardingScreen(
                             arabicMode = state.arabicMode,
