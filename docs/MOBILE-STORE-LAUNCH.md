@@ -1,83 +1,62 @@
-# Emirattest Mobile App — Apple App Store (iOS) & Google Play Store (Android) Launch Guide
+# emirattest.com — Mobile App & Store Launch Guide (Android Play Store + iOS iStore)
 
-**Bundle / Application ID:** `com.emirattest.app`
-**Supported Devices:** iPhone, iPad (iOS 15+), Android Phones & Tablets (Android 9 / API 28+), and Progressive Web App (PWA)
-**Modes Included in One Unified App:**
-1. **Client Mode (`/mobile`):** Zero-Storage AES-256-GCM RAM Safe Vault Scanner (0 bytes stored), Exact Steps + Emirattest Direct & Registered Agent Cost Comparison, Educational / DIY Only vs Proceed, Case Tracking, Bilingual Arabic/English, WhatsApp Menu 8 Bridge.
-2. **Staff & Field Runner Mode (`/mobile` → Staff Toggle, authenticated via `/api/os/mobile-staff`):** Sealed Pickup/Drop Tasks, Live UAE Embassy / MOFA / Amer Counter Run Dispatch updates, GPS Shift Check-In, and WhatsApp Handoff Queue.
+**Application / Bundle ID:** `com.emirattest.app`  
+**Current Native Android Release:** `v2.0.0` (`versionCode = 2`, Kotlin / Jetpack Compose / Material 3, Android 8.0–15 / API 26–35, `1.82 MB` signed APK)  
+**Apple App Store (iStore):** Coming Soon (iOS Safari PWA *"Add to Home Screen"* live today at `https://emirattest.com/mobile`)
 
 ---
 
-## 1. Prerequisites
-- Node.js 22+
-- **For Android (Google Play Store):** Android Studio (Hedgehog+) with Android SDK 34/35 & Java 17+.
-- **For iOS (Apple App Store):** macOS with Xcode 15+, CocoaPods, and an active **Apple Developer Organization Account** (linked to your UAE company D-U-N-S number).
-- Live HTTPS production API deployed at `https://emirattest.com` (`DEMO_MODE=0`).
+## 1. Unified Client & Staff Capabilities
+1. **Client Mode (Default Day-1 4-Tab Flow):**
+   - **Home:** Real country flag picker (18 countries), 7-track `1 + 2` Minimum Fee Checker (`0%` govt markup, pickup strictly optional OFF by default), exact 4-step workflow, and 6 popular document shortcuts.
+   - **Safe Scan:** Zero-Storage `AES-256-GCM` volatile RAM document scan (`0 bytes` stored on phone or server) across all 18 countries with Educational/DIY (`AED 0`) vs Proceed choice.
+   - **Countries:** Complete 18-country directory across 6 regions with real flag photos, exact authority chains, timelines, and rejection tips.
+   - **Track:** Live case tracking, SHA-256 custody seal checker, official UAE/embassy URL phishing verifier, bilingual EN/AR live chat, and 4-business-hour Dubai desk callback.
+2. **Staff & Field Runner Mode (Authenticated in Profile):**
+   - GPS Emirate shift check-in (`/api/os/attendance/checkin`) and live embassy/MOFA counter run status for authorized staff/PRO accounts.
 
 ---
 
-## 2. Build Web Bundle & Sync Capacitor Native Projects
+## 2. Building Native Android Binaries (`android-native/`)
 
-From the repository root:
+Prerequisites: **JDK 21** (Microsoft OpenJDK 21 or Temurin 21) and **Android SDK 35**.
 
 ```bash
-# 1. Build production React web app
-npm run build
+cd android-native
 
-# 2. Install Capacitor 6 native plugins inside /mobile
-cd mobile
-npm install
+# Run Kotlin unit tests & assemble debug APK
+./gradlew testDebugUnitTest assembleDebug
 
-# 3. Add native Android & iOS projects (first time only)
-npm run android:add
-npm run ios:add
-
-# 4. Sync latest web/dist assets + Capacitor plugins into both iOS and Android
-npm run sync:all
+# Build signed Play Store App Bundle (.aab) + direct-install Release APK (.apk)
+# (Requires local ignored keystore.properties + emirattest-upload.jks)
+./gradlew assembleRelease bundleRelease
 ```
 
----
-
-## 3. Required Native Permissions & Privacy Manifests
-
-### iOS (`mobile/ios/App/App/Info.plist`)
-Add clear, App-Review-compliant usage strings:
-- `NSCameraUsageDescription`: *"Emirattest uses your camera strictly to scan certificates for zero-storage attestation step checking or case uploads you initiate."*
-- `NSPhotoLibraryUsageDescription`: *"Allow selecting certificate scans from your photo library for attestation assessment or order submission."*
-- `NSLocationWhenInUseUsageDescription`: *"Used by Emirattest field runners for UAE Emirate shift check-in and sealed pickup routing (optional for clients)."*
-
-Also include Apple's `PrivacyInfo.xcprivacy` declaring zero cross-app tracking (`NSPrivacyTracking = false`).
-
-### Android (`mobile/android/app/src/main/AndroidManifest.xml`)
-- `android.permission.CAMERA` (with `android:required="false"` so tablets without rear cameras remain eligible)
-- `android.permission.POST_NOTIFICATIONS` (Android 13+ case milestone alerts)
-- `android.permission.ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` (field runner shift check-in only)
+Artifacts produced:
+- **Play Store Bundle:** `app/build/outputs/bundle/release/app-release.aab` (`3.82 MB`)
+- **Direct Signed APK:** `app/build/outputs/apk/release/app-release.apk` (`1.82 MB`, synced to `web/public/downloads/emirattest-v2.0.0.apk` and hosted live at `https://emirattest.com/downloads/emirattest-v2.0.0.apk`)
 
 ---
 
-## 4. Generating Store Binaries
-
-### Google Play Store (Signed `.aab` Release Bundle)
-1. Generate an upload keystore (`keytool -genkey -v -keystore emirattest-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias emirattest`).
-2. Configure `signingConfigs.release` in `mobile/android/app/build.gradle`.
-3. Run:
-   ```bash
-   cd mobile
-   npm run android:aab:release
-   ```
-4. Upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to **Google Play Console → Closed Testing → Production**.
-
-### Apple App Store (TestFlight & App Review)
-1. Open Xcode via `npm run ios:open`.
-2. Select Team (your UAE company Apple Developer account), Bundle Identifier `com.emirattest.app`, enable **Associated Domains** (`applinks:emirattest.com`) and **Push Notifications** capability.
-3. Choose **Product → Archive → Distribute App → App Store Connect**.
+## 3. Google Play Console Submission Checklist
+1. Open **Google Play Console** → create app `emirattest: UAE MOFA & Docs` (`com.emirattest.app`).
+2. Upload store graphics from `android-native/play-store/`:
+   - App Icon (`512×512`): `ic_launcher_512.png`
+   - Feature Graphic (`1024×500`): `feature_graphic_1024x500.png`
+   - English & Arabic copy: `STORE_LISTING_EN.md` & `STORE_LISTING_AR.md`
+3. Complete **Data Safety** using `android-native/play-store/DATA_SAFETY_FORM.md` and set Privacy Policy URL to `https://emirattest.com/legal/privacy`.
+4. Upload `app-release.aab` under **Closed Testing** / **Production**.
+5. Optional Android App Links: publish your Play App Signing SHA-256 fingerprint at `https://emirattest.com/.well-known/assetlinks.json`.
 
 ---
 
-## 5. App Store & Google Play Review Notes (Prevent Rejection!)
-- **Non-Government Disclaimer (Critical — Apple Guideline 5.2.1 / Google Government Apps Policy):**
-  Explicitly state in both Store Listings and App Review Notes: *"Emirattest is an independent private UAE document-clearing facilitator (DET Activity 8299.85). It is NOT affiliated with UAE MOFA, ICP, GDRFA, or any government ministry. Official direct portals (mofa.gov.ae) are linked free of charge inside the app."*
-- **Zero-Storage Safe Vault Privacy Labels:**
-  Declare that Safe Scan documents are processed ephemerally in encrypted volatile RAM (0 bytes retained on server/disk) unless the user explicitly chooses to proceed and open a managed case.
-- **Demo Reviewer Account:**
-  Provide Apple & Google App Reviewers with a dedicated test Client account + test Staff Runner account in App Store Connect / Play Console review notes so reviewers can inspect both Client Mode and Staff Mode without friction.
+## 4. Apple App Store (`iStore`) Launch Path (Coming Soon)
+- While the native SwiftUI iOS release is being finalized for Apple App Store Connect (requires an active Apple Developer Organization account linked to your UAE company D-U-N-S number), iPhone and iPad users can install **emirattest.com** directly from Safari via **Share → Add to Home Screen** (`web/public/manifest.webmanifest` + `sw.js`) with full Zero-Storage Safe Scan and real-flag support.
+- The iStore badge across `https://emirattest.com` clearly displays **`Coming Soon`** with an email/WhatsApp launch alert form connected to `/api/public/callback`.
+
+---
+
+## 5. App Review Compliance Notes (Google Play & Apple App Review)
+- **Non-Government Independent Facilitator Notice (Critical):** Clearly state in store listings and review notes that **emirattest.com** is an independent private facilitator structured under the Dubai DET Activity `8299003 (8299.85)` Documents Clearing Services framework — NOT affiliated with UAE MOFA, ICP, GDRFA, or any government ministry. Official direct portals remain linked free of charge.
+- **Zero-Storage Privacy Disclosure:** Declare that Safe Scan files stay in encrypted volatile RAM only (`ByteArray.fill(0)`, `0 bytes` retained on device or server).
+- **No Sensitive Credential Prompts:** emirattest.com never asks for passwords or UAE Pass OTP codes in chat, email, or phone.

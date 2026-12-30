@@ -1,23 +1,23 @@
-# WhatsApp bot — free-tier setup
+# WhatsApp Business Assistant (Bilingual EN / AR + Menu 8 Safe Scan)
 
-The conversation engine is channel-independent (`server/src/domain/whatsapp.js`). Without credentials it runs against the **browser simulator** (`/whatsapp-demo` and `POST /api/whatsapp/simulate`). To go live use either free option:
+The conversation engine (`server/src/domain/whatsapp.js`) is channel-independent. Without external WhatsApp credentials, it runs identically in the interactive browser simulator at **`/whatsapp-demo`** (`POST /api/whatsapp/simulate`).
 
-## Option A — Meta WhatsApp Cloud API (free test number)
-1. developers.facebook.com → Create app → *Business* → add **WhatsApp**. Meta gives a free test phone number and lets you add up to 5 recipient numbers.
-2. Copy the **temporary access token** and **Phone number ID** to env: `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`. Optionally `WHATSAPP_APP_SECRET` to enforce `X-Hub-Signature-256`.
-3. Expose your server over HTTPS (Render URL or `ngrok http 8787`). In *WhatsApp → Configuration* set Callback URL `https://<host>/api/whatsapp/webhook` and Verify token = `WHATSAPP_VERIFY_TOKEN` (default `emirattest-verify`); subscribe to **messages**.
-4. Message the test number. To be recognised as a customer the sender number must match a user's phone (Settings → profile).
+## Core Features (Including Menu 8 Zero-Storage Safe Scan)
+- **Bilingual English & Arabic Auto-Detection:** Switches cleanly between English and Arabic on request or Arabic input.
+- **Menu `8` — Zero-Storage Private Document Check:** Users send `8` or `safe scan` (with an optional photo/PDF and requirement). The engine encrypts the upload in volatile `AES-256-GCM` RAM, wipes it to `0 bytes` immediately, returns exact home-country + UAE MOFA steps and itemised **`1. Fixed exact govt (0% markup) + 2. emirattest.com platform fee (AED 39 Direct)`** vs registered agent costs (optional pickup only if requested), and lets the user reply **`EDU`** (free educational checklist, AED 0) or **`PROCEED`**.
+- **Case Tracking & Quote Approval:** Recognised numbers can inspect case status (`3`), review requirements (`1`), estimate `1 + 2` minimum fees (`2`), and approve reviewed quotations (`APPROVE EMT-26-000123`) for a secure payment link.
 
-## Option B — Twilio WhatsApp sandbox (free trial)
-1. Twilio Console → Messaging → *Try it out → Send a WhatsApp message*; join the sandbox from your phone.
-2. Set the sandbox **When a message comes in** URL to `https://<host>/api/whatsapp/twilio` (HTTP POST). Replies are returned as TwiML.
-3. For proactive sends (staff replies, reminders) set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`.
+## Option A — Meta WhatsApp Cloud API (Production Recommended)
+1. In **Meta Developers** → Business App → add **WhatsApp** (verify your Dubai DET `8299003 / 8299.85` trade licence in Meta Business Manager for production limits).
+2. Set `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, and `WHATSAPP_APP_SECRET` (enforces `X-Hub-Signature-256`) in AWS Secrets Manager / `.env`.
+3. Configure Meta Callback URL to `https://emirattest.com/api/whatsapp/webhook` and subscribe to **`messages`**.
 
-## Behaviour guarantees (tested)
-* Never asks for passwords or UAE Pass one-time codes; says so in the menu.
-* Case details only for the number linked to the customer account; others get a privacy refusal and a handoff offer.
-* `APPROVE EMT-26-000123` accepts the quotation (respecting approval limits) and returns a secure payment link; payment is verified server-side.
-* Media uploads are scanned, attached to the case and acknowledged **without** claiming authenticity.
-* Handoff keeps context, silences the bot, notifies support; staff replies from Operations → Support go out through the same transport.
-* Duplicate webhook deliveries (same message id) are ignored.
-* Outside the 24-hour window Meta only allows approved templates — register templates before using proactive notifications in production.
+## Option B — Twilio WhatsApp Sandbox / Production
+1. Set Twilio incoming webhook URL to `https://emirattest.com/api/whatsapp/twilio` (`HTTP POST`).
+2. For proactive replies and milestone alerts set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_WHATSAPP_FROM`.
+
+## Tested Security & Privacy Guarantees (`npm test`)
+* Explicitly states in menu and replies that **emirattest.com never asks for passwords or UAE Pass OTP codes**.
+* Case details are strictly scoped to the phone number linked to the customer account; unknown numbers receive a privacy refusal and human handoff option.
+* Duplicate webhook message IDs are deduplicated idempotently.
+* Human handoff silences automation, notifies support ops, and streams staff replies back over the same WhatsApp transport.

@@ -2,7 +2,7 @@
   "name": "emirattest",
   "version": "1.0.0",
   "private": true,
-  "description": "Emirattest — documents cleared, life moves. Attestation, PRO and relocation platform (web, Android, WhatsApp).",
+  "description": "emirattest.com — Attested in the UAE. Accepted Worldwide. Full-stack UAE MOFA & global document attestation platform (web, native Android, WhatsApp).",
   "workspaces": [
     "server",
     "web"

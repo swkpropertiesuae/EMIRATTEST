@@ -1,23 +1,33 @@
-# Android app
+# Native Android Play Store App (`com.emirattest.app`)
 
-The Android app is a **Capacitor** shell around the same React build, so features and records are identical across channels (plan §11: "Account data is consistent across channels"). Native-feel additions: bottom navigation, camera capture for documents (`<input capture>` → Android camera), geolocation on custody events, offline queue for the field-agent tool, branded adaptive icon and splash.
+emirattest.com ships a **100% Native Kotlin / Jetpack Compose Material 3 Android App** (`android-native/`, mirrored with `emirattest-android/`), delivering full content, typography, pricing, and design-token parity with **[https://emirattest.com](https://emirattest.com)**.
 
-## Get the APK (no Android Studio needed)
-1. Push to the branch (or run **Actions → Emirattest Android APK → Run workflow**, optionally entering your server URL).
-2. Download the **Emirattest-android-apk** artifact → `Emirattest-debug.apk` → install on a phone (allow unknown sources).
-3. First launch → Sign in → expand **Server** and enter the URL of your hosted demo (or set repository variable `EMIRATTEST_API_URL` before the build to bake it in).
+## Current Production Release (`v2.0.0`)
+- **Application ID:** `com.emirattest.app`
+- **Version:** `2.0.0` (`versionCode = 2`) · **Min SDK:** API 26 (Android 8.0) · **Target SDK:** API 35 (Android 15)
+- **Signed Release APK:** `web/public/downloads/emirattest-v2.0.0.apk` (`1,911,755` bytes / `1.82 MB`)
+- **Release APK SHA-256:** `C9188B4458A8DBB65747BB9C352FE56B16E6FF760456220D9E7FD264E75A09DA`
+- **Play Store Bundle (`.aab`):** `app/build/outputs/bundle/release/app-release.aab` (`3.82 MB`)
+- **Direct Public Download Page:** [https://emirattest.com/download-android](https://emirattest.com/download-android)
+- **Apple App Store (iStore):** Coming Soon (iOS Safari Home Screen Web App supported today)
 
-The build runs on GitHub's Ubuntu runner (Android SDK preinstalled): `npm run build` → `cap add android` → manifest permissions → `@capacitor/assets` (icons/splash from `mobile/resources`) → `./gradlew assembleDebug`.
+## Architecture & Brand Parity
+- **Exact Web Typography Bundled Offline (`res/font/`):** `Bricolage Grotesque` (600/700/800), `Hanken Grotesk` (400–800), and `JetBrains Mono` (500/600).
+- **Unified Components (`ui/components/EmirattestComponents.kt`):** `12dp` rounded buttons (`48dp` tap height), `16dp` cards, `#0B877D` Certified Teal / `#0481C4` Brand Cerulean / `#0F2544` Midnight Navy palette.
+- **Day-1 4-Tab Interface:**
+  1. **Home:** 18 real country flags quick bar, 7-track `1 + 2` Minimum Fee Checker (pickup strictly optional OFF by default), exact 4-step workflow, and 6 popular document services.
+  2. **Safe Scan:** Zero-Storage `AES-256-GCM` volatile RAM document check across all 18 countries (`0 bytes` written to phone or server) with free Educational/DIY vs Proceed choice.
+  3. **Countries:** All **18 Countries** across 6 regions with real flag photos, exact authority chains (including India `Notary → SDM Delhi → MEA → UAE Embassy & MOFA in Delhi`, `AED 350`), timelines, and rejection tips.
+  4. **Track:** Live case tracking, SHA-256 custody seal verification, official UAE/embassy URL guard, bilingual EN/AR live desk chat, 4-hr Dubai desk callback, and authenticated Staff/PRO Runner GPS shift mode.
 
-## Local build
+## Local Build & Automated CI
 ```bash
-npm run build                      # in repo root
-cd mobile && npm install && npx cap add android
-npx @capacitor/assets generate --android && npx cap sync android
-cd android && ./gradlew assembleDebug      # needs JDK 17 + Android SDK
+# Requires JDK 21 (Microsoft OpenJDK 21 / Temurin 21) + Android SDK 35
+cd android-native
+./gradlew testDebugUnitTest assembleDebug   # Debug APK + unit tests
+./gradlew assembleRelease bundleRelease     # Signed Release APK + Play Store AAB (local keystore required)
 ```
 
-## Release path (funded)
-Signed release bundle (`bundleRelease` + Play App Signing), Play Console listing, FCM push notifications, biometric unlock, ML-assisted document edge detection, iOS build. The API already accepts Bearer tokens and CORS for `https://localhost` / `capacitor://localhost`.
+GitHub Actions (`.github/workflows/android.yml`) automatically runs JDK 21 unit tests and builds `emirattest-v2.0.0-debug.apk` on every push to `android-native/**`.
 
-> This APK is built by CI, not inside the authoring sandbox (which cannot reach Google's Android SDK servers). Check the workflow run for the build log.
+> Upload signing keys (`emirattest-upload.jks`, `keystore.properties`) are strictly excluded via `.gitignore` and must never be committed to Git. See [`android-native/play-store/BUILD_AND_UPLOAD_GUIDE.md`](../android-native/play-store/BUILD_AND_UPLOAD_GUIDE.md) for Play Console publishing steps.

@@ -68,7 +68,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Login to Amazon ECR (me-central-1)
+      - name: Login to Amazon ECR (eu-north-1)
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
@@ -104,28 +104,33 @@ jobs:
           CLOUDFRONT_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
           aws s3 sync web/dist "s3://$FRONTEND_BUCKET" --delete \
-            --exclude "index.html" --exclude "sw.js" \
+            --exclude "index.html" --exclude "sw.js" --exclude "downloads/*" \
             --cache-control "public,max-age=31536000,immutable"
           aws s3 cp web/dist/index.html "s3://$FRONTEND_BUCKET/index.html" \
-            --cache-control "no-cache,no-store,must-revalidate"
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=0,s-maxage=3600,must-revalidate"
           aws s3 cp web/dist/sw.js "s3://$FRONTEND_BUCKET/sw.js" \
+            --content-type "application/javascript; charset=utf-8" \
             --cache-control "no-cache,no-store,must-revalidate"
           aws cloudfront create-invalidation \
             --distribution-id "$CLOUDFRONT_ID" \
-            --paths "/index.html" "/sw.js" "/brand/*" "/images/*"
+            --paths "/*"
 
       - name: Post-Deploy Live Health Probe
         run: |
-          curl -fsSL https://emirattest.com/api/healthz || true
+          curl -fsSL https://emirattest.com/api/public/config | head -c 200
 
       - name: Notify Sentry Release (optional)
-        if: ${{ secrets.SENTRY_AUTH_TOKEN != '' }}
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
         run: |
-          curl -fsSL -X POST "https://sentry.io/api/0/organizations/$SENTRY_ORG/releases/" \
-            -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d "{\"version\":\"emirattest@${{ github.sha }}\",\"projects\":[\"$SENTRY_PROJECT\"]}"
+          if [ -n "$SENTRY_AUTH_TOKEN" ] && [ -n "$SENTRY_ORG" ] && [ -n "$SENTRY_PROJECT" ]; then
+            curl -fsSL -X POST "https://sentry.io/api/0/organizations/$SENTRY_ORG/releases/" \
+              -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d "{\"version\":\"emirattest@${{ github.sha }}\",\"projects\":[\"$SENTRY_PROJECT\"]}"
+          else
+            echo "Sentry release hook skipped (secrets not configured)."
+          fi

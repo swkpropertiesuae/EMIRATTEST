@@ -37,8 +37,21 @@ async function session(email, steps, { mobile = false, lang } = {}) {
   await ctx.close();
 }
 
-await session(null, [['home', '/', ['Clear requirements']], ['services', '/services', ['Service catalogue']], ['service-detail', '/services/educational-attestation', ['Indicative cost']], ['calculator', '/calculator', ['ESTIMATE']], ['requirements', '/requirements', ['Requirements & routes']], ['business', '/business', ['Business workspace']], ['whatsapp', '/whatsapp-demo', ['WhatsApp assistant']], ['demo', '/demo', ['Demo personas']]]);
-await session(null, [['home-ar', '/', ['متطلبات واضحة']]], { lang: 'ar' });
+await session(null, [
+  ['home', '/', ['UAE MOFA Attestation.']],
+  ['services', '/services', ['Service directory']],
+  ['service-detail', '/services/educational-attestation', ['Indicative cost']],
+  ['calculator', '/calculator', ['ESTIMATE']],
+  ['countries', '/countries', ['18 Countries']],
+  ['command-center', '/command-center', ['Verify every requirement']],
+  ['mobile', '/mobile', ['0 bytes saved']],
+  ['download-android', '/download-android', ['Download emirattest for Android']],
+  ['requirements', '/requirements', ['Requirements & routes']],
+  ['business', '/business', ['Document operations']],
+  ['whatsapp', '/whatsapp-demo', ['WhatsApp assistant']],
+  ['demo', '/demo', ['Workspace Access']],
+]);
+await session(null, [['home-ar', '/', ['تصديق شهاداتك في الإمارات']]], { lang: 'ar' });
 await session('sara@emirattest.example', [['cust-dash', '/app', ['Hello, Sara']], ['cust-requests', '/app/requests', ['My requests']], ['cust-new', '/app/new?service=personal-attestation', ['What do you need']], ['cust-family', '/app/family', ['Family workspace']], ['cust-docs', '/app/documents', ['readiness records']], ['cust-planner', '/app/planner', ['planner']], ['cust-bookings', '/app/bookings', ['Travel']], ['cust-settings', '/app/settings', ['Your choices']]]);
 await session('noor@emirattest.example', [['org-overview', '/app/business/1', ['Gulf Talent Solutions']], ['org-bulk', '/app/business/1/bulk', ['CSV intake']], ['org-employees', '/app/business/1/employees', ['readiness']], ['org-purchasing', '/app/business/1/purchasing', ['Cost centres']], ['org-billing', '/app/business/1/billing', ['Invoices']], ['org-integrations', '/app/business/1/integrations', ['API keys']]]);
 await session('ops@emirattest.example', [['ops-dash', '/ops', ['Operations overview']], ['ops-cases', '/ops/cases', ['Case queue']], ['ops-network', '/ops/network', ['Field network']], ['ops-registry', '/ops/registry', ['Requirements & fee registry']], ['ops-providers', '/ops/providers', ['Providers & partners']], ['ops-support', '/ops/support', ['Support & communications']]]);
@@ -64,9 +77,25 @@ await session('ops@emirattest.example', [
 await session('agent@emirattest.example', [['agent-task', '/agent', ['Covering'], async (p) => { await p.click('.card.link >> nth=0'); await p.getByText('Record custody event').waitFor(); }]], { mobile: true });
 await session('provider.capital@emirattest.example', [['prov-case', '/provider', ['Assignments'], async (p) => { await p.click('tr.click >> nth=0'); await p.getByText('Route stages').waitFor(); }]]);
 await session('finance@emirattest.example', [['fin-refunds', '/ops/finance', ['Finance'], async (p) => { await p.getByRole('tab', { name: /Refunds/ }).click(); await p.getByText('two different finance approvers').waitFor(); }], ['fin-forecast', '/ops/finance', ['Finance'], async (p) => { await p.getByRole('tab', { name: /13-week/ }).click(); await p.getByText('Minimum balance').waitFor(); }]]);
-await session(null, [['wa-flow', '/whatsapp-demo', ['WhatsApp assistant'], async (p) => { await p.click('.quick button:has-text("menu")'); await p.getByText('Check requirements for a document').waitFor(); await p.click('.quick button:has-text("3")'); await p.getByText(/EMT-\d\d-\d{6}/).first().waitFor(); }],
-  ['pay-demo', '/track', ['Track your case']]]);
-await browser.close(); server.kill();
-fs.rmSync(data, { recursive: true, force: true });
+await session(null, [
+  ['wa-flow', '/whatsapp-demo', ['WhatsApp assistant'], async (p) => { await p.click('.quick button:has-text("menu")'); await p.getByText('Check requirements for a document').waitFor(); await p.click('.quick button:has-text("3")'); await p.getByText(/EMT-\d\d-\d{6}/).first().waitFor(); }],
+  ['verify-tools-flow', '/', ['UAE MOFA Attestation.'], async (p) => {
+    await p.locator('.topbar-dropdown-trigger', { hasText: 'Verification Tools' }).click();
+    await p.locator('.mega-panel a[href="/command-center"]').click();
+    await p.waitForURL('**/command-center');
+    await p.getByText('Verify every requirement').first().waitFor();
+    const stuckMega = await p.locator('.mega-panel').count();
+    if (stuckMega !== 0) throw new Error(`Topbar mega-panel stayed open (${stuckMega})`);
+    await p.locator('.seg-btn', { hasText: '1. Pre-Submission Check' }).click();
+    await p.getByText('Name Transliteration').first().waitFor();
+    await p.locator('.seg-btn', { hasText: '5. Licensed Partners' }).click();
+    await p.getByText('Compare Emirattest Direct').first().waitFor();
+  }],
+  ['pay-demo', '/track', ['Track your case']],
+]);
+await browser.close();
+server.kill();
+await new Promise((r) => { server.once('exit', r); setTimeout(r, 1200); });
+try { fs.rmSync(data, { recursive: true, force: true }); } catch { /* ignore locked temp dir on Windows */ }
 if (failures.length) { console.error(`\nE2E FAILURES (${failures.length}):\n - ${failures.join('\n - ')}\n\nserver log tail:\n${log.slice(-800)}`); process.exit(1); }
 console.log(`E2E OK — ${shots} screens captured in web/test-results/`);
