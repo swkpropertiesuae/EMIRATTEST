@@ -5749,6 +5749,7 @@ main#main-content {
   z-index: 0;
   overflow: hidden;
   background: #071630;
+  pointer-events: none;
 }
 .cinema-video-el {
   position: absolute;
@@ -5759,8 +5760,17 @@ main#main-content {
   object-position: center 44%;
   filter: saturate(1.08) contrast(1.04);
   transform-origin: center center;
-  animation: em-cinema-kenburns 28s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: em-cinema-kenburns 22s ease-in-out infinite alternate;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.cinema-video-el.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+.cinema-video-el.is-standby {
+  opacity: 0;
+  z-index: 1;
 }
 .cinema-video-el.is-paused {
   animation-play-state: paused;
@@ -5772,6 +5782,7 @@ main#main-content {
 .cinema-video-scrim {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background:
     linear-gradient(108deg, rgba(6, 20, 44, 0.90) 0%, rgba(10, 32, 68, 0.74) 48%, rgba(8, 46, 78, 0.50) 100%),
     linear-gradient(180deg, rgba(6, 20, 44, 0.34) 0%, rgba(6, 20, 44, 0.08) 45%, rgba(6, 20, 44, 0.58) 100%);
@@ -5780,33 +5791,91 @@ main#main-content {
 .cinema-ambient-glow {
   position: absolute;
   inset: 0;
+  z-index: 4;
   background:
     radial-gradient(48% 58% at 14% 24%, rgba(4, 129, 196, 0.28) 0%, transparent 68%),
     radial-gradient(44% 52% at 86% 78%, rgba(11, 135, 125, 0.26) 0%, transparent 70%);
   pointer-events: none;
 }
-.cinema-video-ctrl {
+.cinema-reel-dock {
   position: absolute;
   inset-inline-end: 18px;
   bottom: 14px;
-  z-index: 4;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  gap: 8px;
+  padding: 6px 10px 6px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(7, 22, 48, 0.62);
-  backdrop-filter: blur(10px);
+  background: rgba(7, 22, 48, 0.68);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(4, 15, 36, 0.34);
   color: #E2E8F0;
+}
+.cinema-reel-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cinema-reel-bar {
+  position: relative;
+  width: 18px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 0.22s ease, background 0.2s ease;
+}
+.cinema-reel-bar.is-done {
+  background: rgba(94, 234, 212, 0.56);
+}
+.cinema-reel-bar.is-current {
+  width: 30px;
+  background: rgba(255, 255, 255, 0.28);
+}
+.cinema-reel-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #38BDF8 0%, #5EEAD4 100%);
+  transform-origin: left center;
+  animation: em-reel-progress 7600ms linear forwards;
+}
+.cinema-reel-bar-fill.is-paused {
+  animation-play-state: paused;
+}
+@keyframes em-reel-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.cinema-reel-label {
   font-family: var(--em-font-mono);
   font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #F1F5F9;
+  white-space: nowrap;
+  padding-inline: 2px;
+}
+.cinema-reel-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   cursor: pointer;
   transition: background 0.16s, border-color 0.16s, color 0.16s;
 }
-.cinema-video-ctrl:hover {
-  background: rgba(7, 22, 48, 0.88);
+.cinema-reel-icon-btn:hover {
+  background: rgba(94, 234, 212, 0.22);
   border-color: #5EEAD4;
   color: #FFFFFF;
 }
@@ -5918,17 +5987,33 @@ main#main-content {
 
 @media (max-width: 640px) {
   .cinema-hero-section {
-    padding: 24px 0 48px !important;
+    padding: 24px 0 58px !important;
     min-height: auto;
   }
-  .cinema-video-ctrl {
+  .cinema-reel-dock {
     bottom: 10px;
     inset-inline-end: 12px;
-    padding: 4px 9px;
-    font-size: 10px;
+    padding: 5px 8px 5px 10px;
+    gap: 6px;
+  }
+  .cinema-reel-label {
+    font-size: 9.5px;
+  }
+  .cinema-reel-bar {
+    width: 12px;
+  }
+  .cinema-reel-bar.is-current {
+    width: 22px;
   }
   .cinema-metric-pill {
     font-size: 11.5px;
     padding: 5px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-video-el,
+  .cinema-reel-bar-fill {
+    animation: none !important;
   }
 }

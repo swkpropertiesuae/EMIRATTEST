@@ -320,50 +320,310 @@ export function ConsularHeroStage({ ar = false, onCinema = false }) {
 }
 
 /* ============================================================================
-   1B. FULL-BLEED UHD DUBAI CINEMA HERO BACKDROP (8K-MASTERED PEXELS #35046256)
-       Museum of the Future + Emirates Towers + Dubai Metro · Pexels Free License
+   1B. CONTINUOUS MULTI-VIDEO UHD DUBAI CINEMA REEL (5 ROYALTY-FREE SCENES)
+       Dual-deck double-buffered crossfade engine: zero black frames, zero stall,
+       Pexels Free Commercial License (#35046256, #35972202, #5519941, #20242129, #8814711)
    ============================================================================ */
+const CINEMA_REEL = [
+  {
+    id: 'future-museum',
+    label: 'Museum of the Future',
+    src: '/video/hero-dubai-uhd.mp4',
+    poster: '/video/hero-dubai-poster.jpg',
+    objectPosition: 'center 44%',
+  },
+  {
+    id: 'downtown-burj',
+    label: 'Downtown Dubai',
+    src: '/video/hero-reel-02-burj.mp4',
+    poster: '/video/hero-reel-02-burj.jpg',
+    objectPosition: 'center 42%',
+  },
+  {
+    id: 'consular-signing',
+    label: 'Consular Signing',
+    src: '/video/hero-reel-03-signing.mp4',
+    poster: '/video/hero-reel-03-signing.jpg',
+    objectPosition: 'center 50%',
+  },
+  {
+    id: 'dubai-twilight',
+    label: 'Dubai Skyline',
+    src: '/video/hero-reel-04-twilight.mp4',
+    poster: '/video/hero-reel-04-twilight.jpg',
+    objectPosition: 'center 46%',
+  },
+  {
+    id: 'custody-handover',
+    label: 'Custody Handover',
+    src: '/video/hero-reel-05-dossier.mp4',
+    poster: '/video/hero-reel-05-dossier.jpg',
+    objectPosition: 'center 48%',
+  },
+];
+
+const REEL_SCENE_MS = 7600;
+const REEL_FADE_MS = 1150;
+
 export function CinemaHeroVideoBackdrop({ paused, onTogglePause }) {
-  const videoRef = useRef(null);
   const prefersReduced = useReducedMotion();
+  const effectivePaused = Boolean(paused || prefersReduced);
+
+  const deckRefs = [useRef(null), useRef(null)];
+  const [activeSlot, setActiveSlot] = useState(0);
+  const [slotClips, setSlotClips] = useState([0, 1]);
+  const [currentClip, setCurrentClip] = useState(0);
+  const [cycleKey, setCycleKey] = useState(0);
+
+  const activeSlotRef = useRef(0);
+  const slotClipsRef = useRef([0, 1]);
+  const currentClipRef = useRef(0);
+  const transitioningRef = useRef(false);
+  const timerRef = useRef(null);
+  const cleanupTimerRef = useRef(null);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (prefersReduced || paused) {
-      v.pause();
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (cleanupTimerRef.current) clearTimeout(cleanupTimerRef.current);
+    };
+  }, []);
+
+  const [deckPreloadReady, setDeckPreloadReady] = useState(false);
+
+  const switchToClip = (rawIdx) => {
+    const targetIdx = ((rawIdx % CINEMA_REEL.length) + CINEMA_REEL.length) % CINEMA_REEL.length;
+    if (transitioningRef.current && targetIdx === currentClipRef.current) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (cleanupTimerRef.current) clearTimeout(cleanupTimerRef.current);
+
+    transitioningRef.current = true;
+    const outgoingSlot = activeSlotRef.current;
+    const incomingSlot = 1 - outgoingSlot;
+    const incomingEl = deckRefs[incomingSlot].current;
+    const outgoingEl = deckRefs[outgoingSlot].current;
+    const clip = CINEMA_REEL[targetIdx];
+
+    if (slotClipsRef.current[incomingSlot] !== targetIdx) {
+      const nextSlots = [...slotClipsRef.current];
+      nextSlots[incomingSlot] = targetIdx;
+      slotClipsRef.current = nextSlots;
+      setSlotClips(nextSlots);
+      if (incomingEl && incomingEl.getAttribute('src') !== clip.src) {
+        incomingEl.setAttribute('poster', clip.poster);
+        incomingEl.setAttribute('src', clip.src);
+        incomingEl.preload = 'auto';
+        incomingEl.load();
+      }
+    }
+
+    let committed = false;
+    let fallbackTimer = null;
+
+    const commitSwap = () => {
+      if (committed || !mountedRef.current) return;
+      committed = true;
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      if (incomingEl) {
+        incomingEl.removeEventListener('canplay', commitSwap);
+        incomingEl.removeEventListener('loadeddata', commitSwap);
+        incomingEl.muted = true;
+        if (!effectivePaused) {
+          const p2 = incomingEl.play();
+          if (p2 && typeof p2.catch === 'function') p2.catch(() => {});
+        }
+      }
+
+      activeSlotRef.current = incomingSlot;
+      currentClipRef.current = targetIdx;
+      setActiveSlot(incomingSlot);
+      setCurrentClip(targetIdx);
+      setCycleKey((k) => k + 1);
+
+      // Keep outgoing video playing smoothly during the crossfade, then pause & preload upcoming clip
+      cleanupTimerRef.current = setTimeout(() => {
+        if (!mountedRef.current) return;
+        const preloadIdx = (targetIdx + 1) % CINEMA_REEL.length;
+        const nextSlots = [...slotClipsRef.current];
+        nextSlots[outgoingSlot] = preloadIdx;
+        slotClipsRef.current = nextSlots;
+        setSlotClips(nextSlots);
+
+        if (outgoingEl) {
+          outgoingEl.pause();
+          const up = CINEMA_REEL[preloadIdx];
+          if (outgoingEl.getAttribute('src') !== up.src) {
+            outgoingEl.setAttribute('poster', up.poster);
+            outgoingEl.setAttribute('src', up.src);
+            outgoingEl.preload = 'auto';
+            outgoingEl.load();
+          }
+        }
+        transitioningRef.current = false;
+      }, REEL_FADE_MS + 120);
+    };
+
+    if (incomingEl) {
+      try { incomingEl.currentTime = 0; } catch {}
+      incomingEl.muted = true;
+      if (incomingEl.readyState >= 2) {
+        commitSwap();
+      } else {
+        if (!effectivePaused) {
+          const p = incomingEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        incomingEl.addEventListener('canplay', commitSwap, { once: true });
+        incomingEl.addEventListener('loadeddata', commitSwap, { once: true });
+        fallbackTimer = setTimeout(commitSwap, 480);
+      }
     } else {
-      const p = v.play();
+      commitSwap();
+    }
+  };
+
+  // Sync play/pause state on active deck + continuous cadence timer
+  useEffect(() => {
+    const activeEl = deckRefs[activeSlotRef.current].current;
+    const standbyEl = deckRefs[1 - activeSlotRef.current].current;
+    if (timerRef.current) clearTimeout(timerRef.current);
+
+    if (effectivePaused) {
+      if (activeEl) activeEl.pause();
+      if (standbyEl) standbyEl.pause();
+      return undefined;
+    }
+
+    if (activeEl) {
+      activeEl.muted = true;
+      const p = activeEl.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     }
-  }, [paused, prefersReduced]);
+
+    timerRef.current = setTimeout(() => {
+      if (!transitioningRef.current) {
+        switchToClip((currentClipRef.current + 1) % CINEMA_REEL.length);
+      }
+    }, REEL_SCENE_MS);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [effectivePaused, currentClip, cycleKey]);
+
+  // Resume smoothly when returning to the browser tab
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden || effectivePaused) return;
+      const activeEl = deckRefs[activeSlotRef.current].current;
+      if (activeEl && activeEl.paused) {
+        const p = activeEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [effectivePaused]);
+
+  const handleDeckTimeUpdate = (slotIdx, e) => {
+    if (effectivePaused || slotIdx !== activeSlotRef.current || transitioningRef.current) return;
+    const v = e.currentTarget;
+    if (Number.isFinite(v.duration) && v.duration > 3 && v.duration - v.currentTime <= 1.2) {
+      switchToClip((currentClipRef.current + 1) % CINEMA_REEL.length);
+    }
+  };
+
+  const handleDeckEndedOrError = (slotIdx) => {
+    if (effectivePaused || slotIdx !== activeSlotRef.current || transitioningRef.current) return;
+    switchToClip((currentClipRef.current + 1) % CINEMA_REEL.length);
+  };
+
+  const activeMeta = CINEMA_REEL[currentClip];
 
   return (
-    <div className="cinema-video-layer" aria-hidden="true">
-      <video
-        ref={videoRef}
-        className={`cinema-video-el ${paused || prefersReduced ? 'is-paused' : ''}`}
-        autoPlay={!prefersReduced}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/video/hero-dubai-poster.jpg"
-      >
-        <source src="/video/hero-dubai-uhd.mp4" type="video/mp4" />
-      </video>
-      <div className="cinema-video-scrim" />
-      <div className="cinema-ambient-glow" />
-      <button
-        type="button"
-        className="cinema-video-ctrl"
-        onClick={onTogglePause}
-        aria-label={paused ? 'Play background Dubai video' : 'Pause background Dubai video'}
-      >
-        {paused || prefersReduced ? <Play size={12} /> : <Pause size={12} />}
-        <span>{paused || prefersReduced ? 'Play Film' : 'Dubai UHD'}</span>
-      </button>
-    </div>
+    <>
+      <div className="cinema-video-layer" aria-hidden="true">
+        {[0, 1].map((slotIdx) => {
+          const clip = CINEMA_REEL[slotClips[slotIdx]];
+          const isActive = activeSlot === slotIdx;
+          return (
+            <video
+              key={slotIdx}
+              ref={deckRefs[slotIdx]}
+              data-reel-slot={slotIdx}
+              data-reel-clip={clip.id}
+              data-reel-active={isActive ? 'true' : 'false'}
+              className={`cinema-video-el ${isActive ? 'is-active' : 'is-standby'} ${effectivePaused ? 'is-paused' : ''}`}
+              style={{ objectPosition: clip.objectPosition }}
+              src={clip.src}
+              poster={clip.poster}
+              autoPlay={isActive && !effectivePaused}
+              muted
+              playsInline
+              preload={slotIdx === 0 || deckPreloadReady ? 'auto' : 'metadata'}
+              onPlaying={() => { if (!deckPreloadReady) setDeckPreloadReady(true); }}
+              onTimeUpdate={(e) => handleDeckTimeUpdate(slotIdx, e)}
+              onEnded={() => handleDeckEndedOrError(slotIdx)}
+              onError={() => handleDeckEndedOrError(slotIdx)}
+            />
+          );
+        })}
+        <div className="cinema-video-scrim" />
+        <div className="cinema-ambient-glow" />
+      </div>
+
+      <div className="cinema-reel-dock" role="region" aria-label="Background Dubai film reel controls">
+        <div className="cinema-reel-bars" role="tablist" aria-label="Select hero video scene">
+          {CINEMA_REEL.map((scene, idx) => {
+            const isCurr = idx === currentClip;
+            const isDone = idx < currentClip;
+            return (
+              <button
+                key={scene.id}
+                type="button"
+                role="tab"
+                aria-selected={isCurr}
+                aria-label={`Play scene ${idx + 1}: ${scene.label}`}
+                className={`cinema-reel-bar ${isCurr ? 'is-current' : ''} ${isDone ? 'is-done' : ''}`}
+                onClick={() => switchToClip(idx)}
+              >
+                {isCurr && (
+                  <span
+                    key={`${idx}-${cycleKey}`}
+                    className={`cinema-reel-bar-fill ${effectivePaused ? 'is-paused' : ''}`}
+                    style={{ animationDuration: `${REEL_SCENE_MS}ms` }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <span className="cinema-reel-label">
+          0{currentClip + 1}/0{CINEMA_REEL.length} · {activeMeta.label}
+        </span>
+        <button
+          type="button"
+          className="cinema-reel-icon-btn"
+          onClick={() => switchToClip((currentClip + 1) % CINEMA_REEL.length)}
+          aria-label="Next Dubai scene"
+          title="Next scene"
+        >
+          <ChevronRight size={13} />
+        </button>
+        <button
+          type="button"
+          className="cinema-reel-icon-btn"
+          onClick={onTogglePause}
+          aria-label={effectivePaused ? 'Play background video reel' : 'Pause background video reel'}
+          title={effectivePaused ? 'Play reel' : 'Pause reel'}
+        >
+          {effectivePaused ? <Play size={12} /> : <Pause size={12} />}
+        </button>
+      </div>
+    </>
   );
 }
 
