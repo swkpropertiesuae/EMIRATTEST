@@ -2,16 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Building2, Check, ChevronLeft, ChevronRight,
-  Clock, FileCheck2, Fingerprint, Globe2, GraduationCap, HeartHandshake, Lock,
-  Pause, Play, QrCode, ScanLine, ShieldCheck, Sparkles, Stamp
+  ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronLeft, ChevronRight,
+  Clock, FileCheck2, Fingerprint, Globe2, Lock, Pause, Play, QrCode,
+  ScanLine, Stamp
 } from 'lucide-react';
 import { COUNTRY_CORRIDORS, CorridorFlagPair, CountryFlag } from './CompetitorPlus.jsx';
 
 /* ============================================================================
-   1. BESPOKE ANIMATED CONSULAR HERO STAGE ("THE LIVING DIPLOMATIC LEDGER")
-      Interactive parchment certificate folio with zero-storage RAM optical scan,
-      physical stamp-drop choreography, real country flags & live 1 + 2 receipt.
+   0. LIVING FLOATING BACKGROUND GRADIENTS (GPU-COMPOSITED · PALETTE-MATCHED)
+   ============================================================================ */
+export function FloatingGradientBackdrop({ variant = 'hero' }) {
+  return (
+    <div className={`ambient-float-layer variant-${variant}`} aria-hidden="true">
+      <span className="ambient-orb orb-a" />
+      <span className="ambient-orb orb-b" />
+      <span className="ambient-orb orb-c" />
+    </div>
+  );
+}
+
+/* ============================================================================
+   1. BESPOKE ANIMATED CONSULAR HERO STAGE (VISUAL-FIRST · ZERO CLUTTER)
    ============================================================================ */
 const HERO_SCENARIOS = [
   {
@@ -19,92 +30,88 @@ const HERO_SCENARIOS = [
     code: 'in',
     destCode: 'ae',
     tabLabel: 'India → UAE',
-    docTitle: 'Bachelor of Engineering Degree',
-    docSubtitle: 'University Transcript · MOHRE Skilled Work Visa',
-    serial: 'IND-DEL-2026-8419',
-    timeline: '5–8 working days',
+    docTitle: 'University Degree',
+    docSubtitle: 'MOHRE Work Visa · Delhi Unified',
+    serial: 'IND-DEL-8419',
+    timeline: '5–8 days',
     govtAed: 'AED 350',
     platformAed: 'AED 39',
-    govtBreakdown: 'Notary + SDM + MEA + UAE Embassy & MOFA (Delhi)',
     routeSlug: 'educational-attestation',
-    modeLabel: 'UNIFIED DELHI CHAIN',
+    modeLabel: 'DELHI UNIFIED',
     stamps: [
-      { id: 'notary', label: 'Notary Public', sub: 'Origin Seal', tone: 'cerulean' },
-      { id: 'sdm', label: 'SDM New Delhi', sub: 'State Auth', tone: 'indigo' },
-      { id: 'mea', label: 'MEA New Delhi', sub: 'Foreign Affairs', tone: 'amber' },
-      { id: 'mofa', label: 'UAE Embassy & MOFA', sub: 'Unified in Delhi', tone: 'emerald' },
+      { id: 'notary', label: 'Notary', tone: 'cerulean' },
+      { id: 'sdm', label: 'SDM Delhi', tone: 'indigo' },
+      { id: 'mea', label: 'MEA India', tone: 'amber' },
+      { id: 'mofa', label: 'Embassy + MOFA', tone: 'emerald' },
     ],
-    sealBadge: 'UAE MOFA CERTIFIED',
-    hash: 'sha256:9f4a·8c2e·71b0',
+    sealBadge: 'UAE MOFA',
+    hash: 'sha256:9f4a·8c2e',
   },
   {
     id: 'uae-digital',
     code: 'ae',
     destCode: 'ae',
     tabLabel: 'UAE MOFA',
-    docTitle: 'UAE Police Clearance & Birth Certificate',
-    docSubtitle: 'Paperless Electronic MOFA QR · No Paper Printing',
-    serial: 'UAE-DIG-2026-3094',
-    timeline: '~2 hours (Digital)',
+    docTitle: 'Digital PCC & Birth',
+    docSubtitle: 'Paperless Electronic MOFA QR',
+    serial: 'UAE-DIG-3094',
+    timeline: '~2 hrs',
     govtAed: 'AED 150',
     platformAed: 'AED 39',
-    govtBreakdown: 'Official UAE MOFA Digital Attestation Tariff (0% Markup)',
     routeSlug: 'personal-attestation',
-    modeLabel: 'PAPERLESS DIGITAL QR',
+    modeLabel: 'PAPERLESS QR',
     stamps: [
-      { id: 'ram', label: 'Zero-Storage Scan', sub: '0 Bytes Saved', tone: 'cerulean' },
-      { id: 'rule', label: 'Digital Rule Check', sub: 'PDF Signature OK', tone: 'indigo' },
-      { id: 'pay', label: 'Exact Govt Receipt', sub: 'AED 150 Fixed', tone: 'amber' },
-      { id: 'qr', label: 'UAE MOFA e-QR', sub: 'Verified ~2 hrs', tone: 'emerald' },
+      { id: 'ram', label: '0 B Scan', tone: 'cerulean' },
+      { id: 'rule', label: 'PDF Valid', tone: 'indigo' },
+      { id: 'pay', label: 'AED 150 Exact', tone: 'amber' },
+      { id: 'qr', label: 'MOFA e-QR', tone: 'emerald' },
     ],
-    sealBadge: 'DIGITAL MOFA QR',
-    hash: 'sha256:3c7d·19e4·a85f',
+    sealBadge: 'DIGITAL QR',
+    hash: 'sha256:3c7d·19e4',
   },
   {
     id: 'uk-london',
     code: 'gb',
     destCode: 'ae',
     tabLabel: 'UK → UAE',
-    docTitle: 'UK Marriage & University Degree',
-    docSubtitle: 'FCDO Paper Legalisation · Dubai Family & Golden Visa',
-    serial: 'GBR-LDN-2026-6120',
-    timeline: '6–10 working days',
+    docTitle: 'UK Marriage & Degree',
+    docSubtitle: 'FCDO + London Unified',
+    serial: 'GBR-LDN-6120',
+    timeline: '6–10 days',
     govtAed: 'AED 316',
     platformAed: 'AED 39',
-    govtBreakdown: 'UK FCDO + UAE Embassy London & UAE MOFA Unified',
     routeSlug: 'personal-attestation',
     modeLabel: 'LONDON UNIFIED',
     stamps: [
-      { id: 'sol', label: 'UK Solicitor', sub: 'True Copy Check', tone: 'cerulean' },
-      { id: 'fcdo', label: 'UK FCDO Office', sub: 'Paper Legalisation', tone: 'indigo' },
-      { id: 'emb', label: 'UAE Embassy UK', sub: 'Consular Seal', tone: 'amber' },
-      { id: 'mofa-uk', label: 'UAE MOFA Unified', sub: 'Cleared in London', tone: 'emerald' },
+      { id: 'sol', label: 'Solicitor', tone: 'cerulean' },
+      { id: 'fcdo', label: 'UK FCDO', tone: 'indigo' },
+      { id: 'emb', label: 'UAE Embassy', tone: 'amber' },
+      { id: 'mofa-uk', label: 'UAE MOFA', tone: 'emerald' },
     ],
-    sealBadge: 'UNIFIED CLEARANCE',
-    hash: 'sha256:6b2e·50d1·4e9a',
+    sealBadge: 'ATTESTED',
+    hash: 'sha256:6b2e·50d1',
   },
   {
     id: 'corp-poa',
     code: 'ae',
     destCode: 'ap',
     tabLabel: 'Corp POA',
-    docTitle: 'Board Resolution & Power of Attorney',
-    docSubtitle: 'MOJ Sworn Translation + Commercial MOFA Tariff',
-    serial: 'UAE-CORP-2026-1182',
-    timeline: '1–3 working days',
+    docTitle: 'Commercial POA',
+    docSubtitle: 'MOJ Arabic + MOFA Tariff',
+    serial: 'UAE-POA-1182',
+    timeline: '1–3 days',
     govtAed: 'AED 2,000',
     platformAed: 'AED 39',
-    govtBreakdown: 'Official UAE MOFA Commercial POA Tariff (AED 19 B2B)',
     routeSlug: 'commercial-attestation',
-    modeLabel: 'CORPORATE DESK',
+    modeLabel: 'CORPORATE',
     stamps: [
-      { id: 'moj', label: 'MOJ Translation', sub: 'AED 29 / page', tone: 'cerulean' },
-      { id: 'notary-ae', label: 'Notary Public', sub: 'Corporate Exec', tone: 'indigo' },
-      { id: 'chamber', label: 'Chamber / eDAS', sub: 'Trade Registry', tone: 'amber' },
-      { id: 'mofa-c', label: 'UAE MOFA Corp', sub: 'AED 2,000 Exact', tone: 'emerald' },
+      { id: 'moj', label: 'MOJ 29/pg', tone: 'cerulean' },
+      { id: 'notary-ae', label: 'Notary', tone: 'indigo' },
+      { id: 'chamber', label: 'eDAS / Trade', tone: 'amber' },
+      { id: 'mofa-c', label: 'MOFA Corp', tone: 'emerald' },
     ],
-    sealBadge: 'COMMERCIAL ATTESTED',
-    hash: 'sha256:e41b·92c7·0d63',
+    sealBadge: 'VERIFIED',
+    hash: 'sha256:e41b·92c7',
   },
 ];
 
@@ -121,7 +128,7 @@ export function ConsularHeroStage({ ar = false }) {
     if (prefersReduced || paused || !inView) return undefined;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % HERO_SCENARIOS.length);
-    }, 5600);
+    }, 6200);
     return () => clearInterval(timer);
   }, [prefersReduced, paused, inView]);
 
@@ -135,9 +142,8 @@ export function ConsularHeroStage({ ar = false }) {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      aria-label={ar ? 'عرض حي تفاعلي لمسار تصديق الشهادات' : 'Interactive animated certificate attestation workflow preview'}
+      aria-label={ar ? 'مسار تصديق الشهادات الحي' : 'Live animated certificate attestation preview'}
     >
-      {/* Top Interactive Corridor Selector Tabs */}
       <div className="consular-stage-tabs" role="tablist" aria-label="Sample attestation routes">
         {HERO_SCENARIOS.map((sc, idx) => {
           const active = idx === activeIdx;
@@ -160,48 +166,41 @@ export function ConsularHeroStage({ ar = false }) {
           className="consular-pause-btn"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Resume animation' : 'Pause animation'}
-          title={paused ? 'Resume live preview' : 'Pause live preview'}
         >
           {paused ? <Play size={12} /> : <Pause size={12} />}
         </button>
       </div>
 
-      {/* Main Physical-to-Digital Diplomatic Certificate Folio */}
       <div className="consular-folio-frame">
-        {/* Subtle Engraved Architectural Guilloche SVG Watermark */}
-        <svg className="consular-guilloche-bg" viewBox="0 0 480 280" fill="none" aria-hidden="true">
+        <svg className="consular-guilloche-bg" viewBox="0 0 480 260" fill="none" aria-hidden="true">
           <defs>
             <pattern id="em-ledger-grid" width="24" height="24" patternUnits="userSpaceOnUse">
               <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(4,129,196,0.065)" strokeWidth="1" />
             </pattern>
           </defs>
-          <rect width="480" height="280" fill="url(#em-ledger-grid)" />
-          <path d="M16 32 V16 H32 M448 16 H464 V32 M16 248 V264 H32 M448 264 H464 V248" stroke="rgba(15,37,68,0.18)" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="408" cy="76" r="54" stroke="rgba(11,135,125,0.09)" strokeWidth="1" strokeDasharray="3 4" />
-          <circle cx="408" cy="76" r="42" stroke="rgba(4,129,196,0.11)" strokeWidth="1" />
+          <rect width="480" height="260" fill="url(#em-ledger-grid)" />
+          <path d="M16 32 V16 H32 M448 16 H464 V32 M16 228 V244 H32 M448 244 H464 V228" stroke="rgba(15,37,68,0.16)" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={item.id}
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="consular-folio-content"
           >
-            {/* Folio Header: Real Corridor Flags + Status Chip */}
             <div className="consular-folio-head">
               <div className="consular-folio-corridor">
                 <CorridorFlagPair originCode={item.code} destCode={item.destCode} size="xs" />
                 <span className="consular-mode-tag">{item.modeLabel}</span>
               </div>
               <span className="consular-zero-ram">
-                <Lock size={11} /> RAM Pre-Check · 0 B Saved
+                <Lock size={11} /> 0 B Stored
               </span>
             </div>
 
-            {/* Simulated Certificate Body + Scoped Optical Laser Sweep + Embossing Stamp */}
             <div className="consular-cert-sheet">
               {!prefersReduced && inView && (
                 <motion.div
@@ -209,8 +208,8 @@ export function ConsularHeroStage({ ar = false }) {
                   className="consular-scan-beam"
                   aria-hidden="true"
                   initial={{ y: 0, opacity: 0 }}
-                  animate={{ y: [4, 96, 4], opacity: [0, 0.92, 0.92, 0] }}
-                  transition={{ duration: 3.1, ease: [0.16, 1, 0.3, 1], repeat: Infinity, repeatDelay: 1.8 }}
+                  animate={{ y: [4, 92, 4], opacity: [0, 0.9, 0.9, 0] }}
+                  transition={{ duration: 3.4, ease: [0.16, 1, 0.3, 1], repeat: Infinity, repeatDelay: 2.0 }}
                 />
               )}
               <div className="consular-cert-meta">
@@ -218,17 +217,16 @@ export function ConsularHeroStage({ ar = false }) {
                 <h3>{item.docTitle}</h3>
                 <p>{item.docSubtitle}</p>
                 <div className="consular-cert-lines" aria-hidden="true">
-                  <span style={{ width: '88%' }} />
-                  <span style={{ width: '68%' }} />
+                  <span style={{ width: '82%' }} />
+                  <span style={{ width: '58%' }} />
                 </div>
               </div>
 
-              {/* Animated Circular Consular Embossing Seal (Custom Vector — Not Official Govt Emblem) */}
               <motion.div
                 className="consular-emboss-seal"
-                initial={prefersReduced ? { opacity: 1, scale: 1, rotate: -6 } : { opacity: 0, scale: 1.38, rotate: -18 }}
+                initial={prefersReduced ? { opacity: 1, scale: 1, rotate: -6 } : { opacity: 0, scale: 1.36, rotate: -18 }}
                 animate={{ opacity: 1, scale: 1, rotate: -6 }}
-                transition={{ duration: 0.42, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.42, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               >
                 <svg viewBox="0 0 100 100" className="consular-seal-svg" aria-hidden="true">
                   <motion.circle
@@ -258,35 +256,32 @@ export function ConsularHeroStage({ ar = false }) {
               </motion.div>
             </div>
 
-            {/* 4-Stage Sequential Stamp Ledger */}
-            <div className="consular-stamp-track" aria-label="Sequential attestation checkpoints">
+            <div className="consular-stamp-track" aria-label="Attestation stages">
               {item.stamps.map((st, sIdx) => (
                 <motion.div
                   key={st.id}
                   className={`consular-stamp-node tone-${st.tone}`}
-                  initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                  initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: 0.08 + sIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.25, delay: 0.06 + sIdx * 0.07, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="consular-stamp-dot">
                     <Check size={11} strokeWidth={3} />
                   </div>
                   <b>{st.label}</b>
-                  <small>{st.sub}</small>
                 </motion.div>
               ))}
             </div>
 
-            {/* Live Split 1 + 2 Official Receipt Strip */}
             <div className="consular-receipt-bar">
               <div className="consular-receipt-cols">
                 <div className="consular-receipt-item">
-                  <span>1. Fixed Govt</span>
+                  <span>1. Govt</span>
                   <b>{item.govtAed}</b>
                 </div>
                 <div className="consular-receipt-plus" aria-hidden="true">+</div>
                 <div className="consular-receipt-item accent">
-                  <span>2. Platform</span>
+                  <span>2. Fee</span>
                   <b>{item.platformAed}</b>
                 </div>
                 <div className="consular-receipt-time">
@@ -303,11 +298,6 @@ export function ConsularHeroStage({ ar = false }) {
                 <ArrowUpRight size={14} />
               </button>
             </div>
-
-            <div className="consular-hash-foot">
-              <span><Fingerprint size={12} /> {item.hash}</span>
-              <span className="consular-hash-note">{item.govtBreakdown}</span>
-            </div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -316,21 +306,67 @@ export function ConsularHeroStage({ ar = false }) {
 }
 
 /* ============================================================================
-   2. LIVE DUAL-TRACK MARQUEE DIRECTLY BELOW HERO SECTION
-      Row 1: All 18 Real-Flag Country Corridors (clickable -> selects corridor)
-      Row 2: Trending UAE Attestation Services, 1+2 Tariffs & Compliance Signals
-      Pauses cleanly on hover/focus and converts to snap-scroll under reduced motion.
+   2. SLOW SERENE DUAL-TRACK MARQUEE:
+      Row 1 (125s): 18 Real-Flag Corridors
+      Row 2 (105s): Legally Safe Architectural Department Monogram Seals
+      (Custom neutral icons — NO official UAE falcon or trademarked govt emblems!)
    ============================================================================ */
-const MARQUEE_SIGNALS = [
-  { icon: GraduationCap, label: 'Degree Certificate Attestation', badge: 'AED 150 MOFA + AED 39', tone: 'cerulean', to: '/services/educational-attestation' },
-  { icon: HeartHandshake, label: 'Marriage & Birth Certificate', badge: 'Family & Spouse Visa', tone: 'rose', to: '/services/personal-attestation' },
-  { icon: FileCheck2, label: 'MOJ Sworn Legal Translation', badge: 'AED 29 / page', tone: 'emerald', to: '/services/legal-translation' },
-  { icon: ScanLine, label: 'Zero-Storage RAM Safe Scan', badge: '0 Bytes Stored', tone: 'indigo', to: '/mobile' },
-  { icon: Building2, label: 'Commercial POA & eDAS 2.0', badge: 'AED 2,000 POA · AED 150 eDAS', tone: 'cerulean', to: '/services/commercial-attestation' },
-  { icon: ShieldCheck, label: 'UAE MOFA Digital Paperless QR', badge: '~2 hrs Electronic', tone: 'emerald', to: '/countries#documents' },
-  { icon: Globe2, label: 'Outbound Hague Apostille', badge: 'Single-Stage Routing', tone: 'amber', to: '/countries' },
-  { icon: BadgeCheck, label: 'Corporate HR & B2B Desk', badge: 'AED 19 / packet', tone: 'indigo', to: '/business' },
-  { icon: Fingerprint, label: 'SHA-256 Custody Seal', badge: 'Tamper-Evident Proof', tone: 'emerald', to: '/command-center' },
+function DepartmentCrest({ glyph, color }) {
+  return (
+    <svg viewBox="0 0 36 36" className="dept-crest-svg" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="33" height="33" rx="9" fill={`${color}14`} stroke={`${color}55`} strokeWidth="1.2" />
+      {glyph === 'arch' && (
+        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 26 H27 M11 26 V16 M18 26 V14 M25 26 V16 M9 15 L18 10 L27 15" />
+        </g>
+      )}
+      {glyph === 'scales' && (
+        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 9 V26 M13 26 H23 M11 13 H25 M11 13 L8.5 19 H13.5 Z M25 13 L22.5 19 H27.5 Z" />
+        </g>
+      )}
+      {glyph === 'cap' && (
+        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 15 L18 10 L28 15 L18 20 Z M12 17.5 V23 C12 24.5 24 24.5 24 23 V17.5" />
+        </g>
+      )}
+      {glyph === 'shield' && (
+        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 9 L26 12.5 V18.5 C26 23 22.5 26 18 27.5 C13.5 26 10 23 10 18.5 V12.5 Z" />
+          <path d="M14.5 18.5 L17 21 L22 15.5" />
+        </g>
+      )}
+      {glyph === 'globe' && (
+        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="18" r="8.5" />
+          <ellipse cx="18" cy="18" rx="4" ry="8.5" />
+          <path d="M10 18 H26" />
+        </g>
+      )}
+      {glyph === 'stamp' && (
+        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="18" r="8.5" strokeDasharray="3 2" />
+          <path d="M14.5 18.5 L17 21 L22 15.5" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+const AUTHORITY_DEPARTMENTS = [
+  { code: 'ae', short: 'UAE MOFA', role: 'Attestation & eDAS', glyph: 'arch', color: '#0481C4', to: '/services/personal-attestation' },
+  { code: 'ae', short: 'UAE MOJ', role: 'Legal Translation', glyph: 'scales', color: '#0B877D', to: '/services/legal-translation' },
+  { code: 'ae', short: 'MOHESR', role: 'Degree Equivalency', glyph: 'cap', color: '#4F46E5', to: '/countries#mohesr' },
+  { code: 'ae', short: 'MOHRE', role: 'Work Visa Filing', glyph: 'shield', color: '#0284C7', to: '/services/educational-attestation' },
+  { code: 'ae', short: 'ICP · GDRFA', role: 'Residency & Family', glyph: 'shield', color: '#0F766E', to: '/services/personal-attestation' },
+  { code: 'in', short: 'MEA · SDM India', role: 'Delhi Unified Chain', glyph: 'stamp', color: '#D97706', to: '/countries?code=IN' },
+  { code: 'gb', short: 'UK FCDO', role: 'London Legalisation', glyph: 'arch', color: '#1D4ED8', to: '/countries?code=GB' },
+  { code: 'us', short: 'US Dept. of State', role: 'Federal Auth', glyph: 'arch', color: '#1E40AF', to: '/countries?code=US' },
+  { code: 'ph', short: 'DFA · PSA Manila', role: 'Civil & CHED', glyph: 'stamp', color: '#0481C4', to: '/countries?code=PH' },
+  { code: 'pk', short: 'HEC · MOFA PK', role: 'Degree & NADRA', glyph: 'cap', color: '#059669', to: '/countries?code=PK' },
+  { code: 'ca', short: 'Global Affairs CA', role: 'Ottawa Auth', glyph: 'globe', color: '#B91C1C', to: '/countries?code=CA' },
+  { code: 'au', short: 'DFAT Australia', role: 'Canberra Auth', glyph: 'globe', color: '#0369A1', to: '/countries?code=AU' },
+  { code: 'ap', short: 'Hague Apostille', role: 'Outbound Treaty', glyph: 'globe', color: '#4338CA', to: '/countries' },
 ];
 
 export function CorridorMarqueeBand({ onPickCountry }) {
@@ -347,19 +383,18 @@ export function CorridorMarqueeBand({ onPickCountry }) {
   };
 
   return (
-    <section className="marquee-band" aria-label="Live international attestation corridors and verified UAE tariffs">
+    <section className="marquee-band" aria-label="International attestation corridors and official submission departments">
       <div className="marquee-header wrap">
         <div className="marquee-live-pill">
           <span className="marquee-pulse-dot" aria-hidden="true" />
-          <b>18 Live Corridors → UAE</b>
-          <span>Click any flag for exact home-country + UAE MOFA steps &amp; 1 + 2 pricing</span>
+          <b>18 Corridors &amp; Submission Authorities</b>
         </div>
         <Link to="/countries" className="marquee-all-link">
-          Compare all 18 countries <ArrowRight size={14} />
+          All 18 countries <ArrowRight size={14} />
         </Link>
       </div>
 
-      {/* Row 1: Real-Flag 18 Countries Marquee */}
+      {/* Row 1: Slow Serene Real-Flag Corridors (125s) */}
       <div className="marquee-viewport">
         <div className="marquee-track track-forward">
           {[0, 1].map((dup) => (
@@ -368,7 +403,7 @@ export function CorridorMarqueeBand({ onPickCountry }) {
                 const shortName = c.name.replace(' → UAE', '').replace('UAE MOFA & Hague Apostille', 'UAE MOFA');
                 const priceTag = c.code === 'IN' ? 'AED 350 + 39'
                   : c.code === 'GB' ? 'AED 316 + 39'
-                    : 'AED 150 MOFA + 39';
+                    : 'AED 150 + 39';
                 return (
                   <button
                     key={`${dup}-${c.code}`}
@@ -380,7 +415,7 @@ export function CorridorMarqueeBand({ onPickCountry }) {
                     <CountryFlag code={c.code} name={shortName} size="sm" />
                     <span className="marquee-country-meta">
                       <b>{shortName} → UAE</b>
-                      <small>{c.timeline} · {priceTag}</small>
+                      <small>{priceTag}</small>
                     </span>
                   </button>
                 );
@@ -390,48 +425,49 @@ export function CorridorMarqueeBand({ onPickCountry }) {
         </div>
       </div>
 
-      {/* Row 2: Reverse Service & Tariff Signals Marquee */}
+      {/* Row 2: Slow Serene Legally Safe Department Monogram Badges (105s Reverse) */}
       <div className="marquee-viewport secondary-row">
         <div className="marquee-track track-reverse">
           {[0, 1].map((dup) => (
             <div key={dup} className="marquee-group" aria-hidden={dup === 1}>
-              {MARQUEE_SIGNALS.map((sig) => {
-                const IconComp = sig.icon;
-                return (
-                  <Link
-                    key={`${dup}-${sig.label}`}
-                    to={sig.to}
-                    tabIndex={dup === 1 ? -1 : 0}
-                    className={`marquee-signal-pill tone-${sig.tone}`}
-                  >
-                    <span className="marquee-signal-ico"><IconComp size={14} /></span>
-                    <b>{sig.label}</b>
-                    <span className="marquee-signal-badge">{sig.badge}</span>
-                  </Link>
-                );
-              })}
+              {AUTHORITY_DEPARTMENTS.map((dept) => (
+                <Link
+                  key={`${dup}-${dept.short}`}
+                  to={dept.to}
+                  tabIndex={dup === 1 ? -1 : 0}
+                  className="marquee-dept-card"
+                >
+                  <DepartmentCrest glyph={dept.glyph} color={dept.color} />
+                  <span className="marquee-dept-copy">
+                    <b>{dept.short}</b>
+                    <small>{dept.role}</small>
+                  </span>
+                  <CountryFlag code={dept.code} size="xs" />
+                </Link>
+              ))}
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="marquee-legal-foot wrap">
+        <span>Independent private facilitator (DET 8299003 / 8299.85). Authority names denote filing offices only — no government emblem or endorsement implied.</span>
       </div>
     </section>
   );
 }
 
 /* ============================================================================
-   3. BESPOKE ANIMATED 4-STAGE CONSULAR WORKFLOW ILLUSTRATION
-      Synchronized interactive step track + niche-specific animated SVG stage.
+   3. LIVE ANIMATED VISUAL WORKFLOW DIAGRAM (MINIMAL WORDS · SCHEMATIC FIRST)
    ============================================================================ */
 const PIPELINE_STAGES = [
   {
     num: '01',
     id: 'route',
     tone: 'cerulean',
-    title: 'Choose Country & Document',
-    short: 'Exact 1 + 2 Split',
-    desc: 'Select from 18 countries and 12 certificate types to see exact fixed government receipts (0% markup) + AED 39 platform fee upfront.',
-    metric: '0% Govt Markup',
-    ctaLabel: 'Open Fee Calculator',
+    title: 'Select Country',
+    metric: '1 + 2 Split · 0% Markup',
+    ctaLabel: 'Fee Calculator',
     ctaTo: '/calculator',
     icon: Globe2,
   },
@@ -439,11 +475,9 @@ const PIPELINE_STAGES = [
     num: '02',
     id: 'scan',
     tone: 'amber',
-    title: 'Free Zero-Storage Safe Scan',
-    short: '0 Bytes Retained',
-    desc: 'Pre-check lamination, spelling drift, university accreditation, and paperless digital MOFA rules in volatile RAM before paying a dirham.',
-    metric: 'AES-256-GCM RAM Only',
-    ctaLabel: 'Try Free Safe Scan',
+    title: '0 B Safe Scan',
+    metric: 'RAM Pre-Check',
+    ctaLabel: 'Free Safe Scan',
     ctaTo: '/mobile',
     icon: ScanLine,
   },
@@ -451,11 +485,9 @@ const PIPELINE_STAGES = [
     num: '03',
     id: 'stamps',
     tone: 'indigo',
-    title: 'Embassy & UAE MOFA Filing',
-    short: 'Verified Chain',
-    desc: 'Origin authorities, UAE Embassy, and UAE MOFA cleared in order (e.g. India: Notary → SDM → MEA → UAE Embassy & MOFA together in Delhi).',
-    metric: 'Live Milestone Alerts',
-    ctaLabel: 'Inspect Country Chains',
+    title: 'Embassy & MOFA',
+    metric: '4-Stage Chain',
+    ctaLabel: 'Country Chains',
     ctaTo: '/countries',
     icon: Stamp,
   },
@@ -463,11 +495,9 @@ const PIPELINE_STAGES = [
     num: '04',
     id: 'handover',
     tone: 'emerald',
-    title: 'Verified QR & Custody Seal',
-    short: 'SHA-256 Verified',
-    desc: 'Receive your ready-to-use certificate via ~2-hour digital MOFA QR, Dubai desk pickup, or optional courier — backed by a SHA-256 custody hash.',
-    metric: 'MOHRE · ICP · GDRFA Ready',
-    ctaLabel: 'Verify Custody Seal',
+    title: 'QR & Custody',
+    metric: 'SHA-256 Seal',
+    ctaLabel: 'Verify Seal',
     ctaTo: '/command-center',
     icon: FileCheck2,
   },
@@ -477,39 +507,26 @@ function WorkflowStageIllustration({ stageId, reduced }) {
   if (stageId === 'route') {
     return (
       <div className="wf-visual-card">
-        <div className="wf-visual-top">
-          <span className="wf-visual-pill cerulean">LIVE 1 + 2 LEDGER</span>
-          <span className="wf-visual-code">NO HIDDEN PARTNER FEES</span>
-        </div>
         <div className="wf-route-flags">
-          <div className="wf-flag-bubble"><CountryFlag code="in" name="India" size="md" /><span>India</span></div>
-          <svg viewBox="0 0 120 28" className="wf-route-connector" aria-hidden="true">
+          <div className="wf-flag-bubble"><CountryFlag code="in" name="India" size="md" /><span>Origin</span></div>
+          <svg viewBox="0 0 140 28" className="wf-route-connector" aria-hidden="true">
             <motion.path
-              d="M6 14 H108"
+              d="M6 14 H126"
               stroke="#0481C4"
               strokeWidth="2.5"
               strokeDasharray="6 5"
               strokeLinecap="round"
               animate={reduced ? undefined : { strokeDashoffset: [22, 0] }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
             />
-            <path d="M102 8 L112 14 L102 20" fill="none" stroke="#0B877D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M120 8 L130 14 L120 20" fill="none" stroke="#0B877D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div className="wf-flag-bubble"><CountryFlag code="ae" name="UAE" size="md" /><span>UAE MOFA</span></div>
         </div>
         <div className="wf-ledger-rows">
-          <div className="wf-ledger-row cerulean">
-            <span><b>1.</b> Fixed Official Govt Receipts</span>
-            <strong>AED 350</strong>
-          </div>
-          <div className="wf-ledger-row emerald">
-            <span><b>2.</b> emirattest.com Platform Charge</span>
-            <strong>AED 39</strong>
-          </div>
-          <div className="wf-ledger-row muted-opt">
-            <span><b>3.</b> Pickup &amp; Delivery (Optional · OFF)</span>
-            <strong>On Request</strong>
-          </div>
+          <div className="wf-ledger-row cerulean"><span><b>1.</b> Fixed Govt Receipts</span><strong>AED 350</strong></div>
+          <div className="wf-ledger-row emerald"><span><b>2.</b> Platform Charge</span><strong>AED 39</strong></div>
+          <div className="wf-ledger-row muted-opt"><span><b>3.</b> Pickup (Optional)</span><strong>OFF</strong></div>
         </div>
       </div>
     );
@@ -518,34 +535,29 @@ function WorkflowStageIllustration({ stageId, reduced }) {
   if (stageId === 'scan') {
     return (
       <div className="wf-visual-card">
-        <div className="wf-visual-top">
-          <span className="wf-visual-pill amber">ZERO-STORAGE RAM SCANNER</span>
-          <span className="wf-visual-code">0 BYTES WRITTEN TO DISK</span>
-        </div>
         <div className="wf-scanner-box">
           <div className="wf-scanner-doc">
             <span className="wf-doc-bar w80" />
             <span className="wf-doc-bar w60" />
             <span className="wf-doc-bar w72" />
-            <span className="wf-doc-bar w48" />
           </div>
           {!reduced && (
             <motion.div
               className="wf-scanner-laser"
               aria-hidden="true"
-              animate={{ y: [0, 82, 0] }}
-              transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}
+              animate={{ y: [0, 74, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
             />
           )}
           <div className="wf-scanner-checks">
-            <span><Check size={13} /> Unlaminated Original OK</span>
-            <span><Check size={13} /> Passport Name Match OK</span>
-            <span><Check size={13} /> Paperless Rule Checked</span>
+            <span><Check size={13} /> Original Unlaminated</span>
+            <span><Check size={13} /> Name Match OK</span>
+            <span><Check size={13} /> Digital MOFA Check</span>
           </div>
         </div>
         <div className="wf-ram-wipe">
           <Lock size={13} />
-          <span>RAM buffer cryptographically zeroed immediately after pre-check</span>
+          <span>AES-256-GCM RAM · 0 Bytes Stored</span>
         </div>
       </div>
     );
@@ -553,31 +565,24 @@ function WorkflowStageIllustration({ stageId, reduced }) {
 
   if (stageId === 'stamps') {
     const stations = [
-      { n: '1', label: 'Notary Public', sub: 'Origin attestation' },
-      { n: '2', label: 'SDM New Delhi', sub: 'State verification' },
-      { n: '3', label: 'MEA New Delhi', sub: 'Ministry seal' },
-      { n: '4', label: 'UAE Embassy & MOFA', sub: 'Unified in Delhi' },
+      { n: '1', label: 'Notary Public' },
+      { n: '2', label: 'SDM New Delhi' },
+      { n: '3', label: 'MEA New Delhi' },
+      { n: '4', label: 'UAE Embassy & MOFA' },
     ];
     return (
       <div className="wf-visual-card">
-        <div className="wf-visual-top">
-          <span className="wf-visual-pill indigo">CONSULAR STAMP CHAIN</span>
-          <span className="wf-visual-code">REAL-TIME STEP TRACKING</span>
-        </div>
         <div className="wf-stamps-chain">
           {stations.map((st, i) => (
             <motion.div
               key={st.n}
               className="wf-station-pill"
-              initial={reduced ? { opacity: 1 } : { opacity: 0, x: -8 }}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.25, delay: i * 0.08 }}
             >
               <span className="wf-station-num">{st.n}</span>
-              <div>
-                <b>{st.label}</b>
-                <small>{st.sub}</small>
-              </div>
+              <b>{st.label}</b>
               <span className="wf-station-ok"><BadgeCheck size={15} /></span>
             </motion.div>
           ))}
@@ -588,18 +593,13 @@ function WorkflowStageIllustration({ stageId, reduced }) {
 
   return (
     <div className="wf-visual-card">
-      <div className="wf-visual-top">
-        <span className="wf-visual-pill emerald">VERIFIED HANDOVER &amp; QR</span>
-        <span className="wf-visual-code">TAMPER-EVIDENT CUSTODY</span>
-      </div>
       <div className="wf-handover-grid">
         <div className="wf-qr-tile">
           <QrCode size={48} strokeWidth={1.6} color="#0F2544" />
-          <span>UAE MOFA QR</span>
+          <span>MOFA e-QR</span>
         </div>
         <div className="wf-handover-meta">
-          <b>Ready for UAE Submission</b>
-          <p>Accepted across MOHRE, ICP, GDRFA, Dubai Courts, Free Zones &amp; MOHESR.</p>
+          <b>MOHRE · ICP · GDRFA Ready</b>
           <div className="wf-hash-badge">
             <Fingerprint size={13} />
             <code>SHA-256 · VERIFIED</code>
@@ -619,7 +619,7 @@ export function ConsularWorkflowPipeline() {
 
   useEffect(() => {
     if (prefersReduced || paused || !inView) return undefined;
-    const t = setInterval(() => setActive((v) => (v + 1) % PIPELINE_STAGES.length), 5000);
+    const t = setInterval(() => setActive((v) => (v + 1) % PIPELINE_STAGES.length), 5400);
     return () => clearInterval(t);
   }, [prefersReduced, paused, inView]);
 
@@ -632,7 +632,6 @@ export function ConsularWorkflowPipeline() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Animated Horizontal Progress Rail */}
       <div className="wf-rail" role="tablist" aria-label="4-step attestation workflow">
         <div className="wf-rail-line" aria-hidden="true">
           <motion.div
@@ -644,14 +643,13 @@ export function ConsularWorkflowPipeline() {
         {PIPELINE_STAGES.map((st, idx) => {
           const IconComp = st.icon;
           const isCurrent = idx === active;
-          const isPast = idx < active;
           return (
             <button
               key={st.id}
               type="button"
               role="tab"
               aria-selected={isCurrent}
-              className={`wf-step-node tone-${st.tone} ${isCurrent ? 'active' : ''} ${isPast ? 'done' : ''}`}
+              className={`wf-step-node compact tone-${st.tone} ${isCurrent ? 'active' : ''}`}
               onClick={() => setActive(idx)}
             >
               <div className="wf-step-node-top">
@@ -659,21 +657,18 @@ export function ConsularWorkflowPipeline() {
                 <span className="wf-step-badge">{st.num}</span>
               </div>
               <h3>{st.title}</h3>
-              <p>{st.desc}</p>
               <span className="wf-step-metric">{st.metric}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Synchronized Interactive Niche Illustration Stage */}
       <div className="wf-stage-split">
         <div className="wf-stage-copy">
           <span className={`wf-stage-tag tone-${current.tone}`}>
-            STEP {current.num} · {current.short.toUpperCase()}
+            STEP {current.num} · {current.metric.toUpperCase()}
           </span>
           <h3>{current.title}</h3>
-          <p>{current.desc}</p>
           <div className="wf-stage-actions">
             <Link to={current.ctaTo} className="ts-action-btn">
               <span>{current.ctaLabel}</span>
@@ -682,7 +677,7 @@ export function ConsularWorkflowPipeline() {
               <button
                 type="button"
                 className="carousel-nav-btn"
-                aria-label="Previous workflow step"
+                aria-label="Previous step"
                 onClick={() => setActive((v) => (v - 1 + PIPELINE_STAGES.length) % PIPELINE_STAGES.length)}
               >
                 <ChevronLeft size={16} />
@@ -690,7 +685,7 @@ export function ConsularWorkflowPipeline() {
               <button
                 type="button"
                 className="carousel-nav-btn"
-                aria-label="Next workflow step"
+                aria-label="Next step"
                 onClick={() => setActive((v) => (v + 1) % PIPELINE_STAGES.length)}
               >
                 <ChevronRight size={16} />
@@ -716,119 +711,103 @@ export function ConsularWorkflowPipeline() {
 }
 
 /* ============================================================================
-   4. INTERACTIVE REAL-LIFE SCENARIO PHOTO CAROUSEL (FILTERABLE + SMOOTH SCROLL)
+   4. VISUAL PHOTO SCENARIO CAROUSEL (CLEAN IMAGES · REAL FLAGS · ZERO WALLS OF TEXT)
    ============================================================================ */
 const SCENARIO_CARDS = [
   {
     id: 'mofa-desk',
-    category: 'all',
     catGroup: 'employment',
     flag: 'in',
     destFlag: 'ae',
     photo: '/images/hero-dubai-attestation-desk.webp',
-    badge: 'India → UAE Unified',
-    title: 'Dubai Employment & Degree MOFA',
-    price: 'AED 350 fixed govt + AED 39',
-    summary: 'Notary → SDM Delhi → MEA → UAE Embassy & MOFA completed together in New Delhi for MOHRE visas.',
+    badge: 'Delhi Unified',
+    title: 'Degree Certificate Attestation',
+    price: 'AED 350 + AED 39',
     to: '/calculator?service=educational-attestation',
   },
   {
     id: 'mohesr-grad',
-    category: 'all',
     catGroup: 'employment',
     flag: 'gb',
     destFlag: 'ae',
     photo: '/images/mohesr-graduate-dubai.webp',
-    badge: 'Golden Visa & Licensing',
+    badge: 'Golden Visa',
     title: 'MOHESR Degree Equivalency',
-    price: 'AED 99 Scoped + 0% Official Receipts',
-    summary: 'Exact split between UAE MOFA legalisation, Primary Source Verification (PSV), and MOHESR portal.',
+    price: 'AED 99 + 0% Official',
     to: '/countries#mohesr',
   },
   {
     id: 'family-reloc',
-    category: 'all',
     catGroup: 'family',
     flag: 'ph',
     destFlag: 'ae',
     photo: '/images/scenario-family-relocation.webp',
-    badge: 'Spouse & Newborn Visa',
-    title: 'Marriage & Birth Certificates',
-    price: 'AED 150 MOFA + AED 39',
-    summary: 'Sponsor dependants in Dubai or Abu Dhabi — including ~2-hour paperless UAE digital MOFA QR.',
+    badge: 'Family Visa',
+    title: 'Marriage & Birth Attestation',
+    price: 'AED 150 + AED 39',
     to: '/services/personal-attestation',
   },
   {
     id: 'moj-trans',
-    category: 'all',
     catGroup: 'corporate',
     flag: 'ae',
     destFlag: 'ae',
     photo: '/images/moj-legal-translator-desk.webp',
-    badge: 'Ministry of Justice Sworn',
-    title: 'MOJ Certified Legal Translation',
-    price: 'AED 29 / page · AED 24 B2B',
-    summary: 'Sworn Arabic ⇄ English translations accepted by Dubai Courts, ICP, GDRFA, and UAE ministries.',
+    badge: 'MOJ Sworn',
+    title: 'MOJ Legal Translation',
+    price: 'AED 29 / page',
     to: '/services/legal-translation',
   },
   {
     id: 'corp-legal',
-    category: 'all',
     catGroup: 'corporate',
     flag: 'ae',
     destFlag: 'ap',
     photo: '/images/scenario-corporate-legal.webp',
-    badge: 'Board & Commercial Desk',
-    title: 'Corporate POA, MoA & eDAS 2.0',
-    price: 'AED 2,000 POA · AED 150 eDAS + AED 39',
-    summary: 'Company setup, commercial invoices, certificates of origin, and outbound Hague Apostilles.',
+    badge: 'Corporate',
+    title: 'Commercial POA & eDAS 2.0',
+    price: 'AED 2,000 POA · AED 150 eDAS',
     to: '/services/commercial-attestation',
   },
   {
     id: 'hr-bulk',
-    category: 'all',
     catGroup: 'corporate',
     flag: 'pk',
     destFlag: 'ae',
     photo: '/images/scenario-hr-onboarding.webp',
-    badge: 'HR & PRO Agencies',
-    title: 'Bulk Employee Visa Onboarding',
-    price: 'AED 19 B2B Platform Fee',
-    summary: 'CSV batch upload, isolated employee PDPL upload links, and one monthly UAE VAT tax invoice.',
+    badge: 'HR B2B Desk',
+    title: 'Bulk Visa Onboarding',
+    price: 'AED 19 B2B Fee',
     to: '/business',
   },
   {
     id: 'embassy-stamps',
-    category: 'all',
     catGroup: 'family',
     flag: 'us',
     destFlag: 'ae',
     photo: '/images/corridor-embassy-stamps.webp',
-    badge: '18 International Chains',
-    title: 'Embassy & Consular Stamping',
-    price: '0% Govt Markup · Verified Receipts',
-    summary: 'Transparent origin-to-MOFA routes across India, UK, USA, Canada, Philippines, Pakistan & Europe.',
+    badge: '18 Corridors',
+    title: 'Embassy & MOFA Stamping',
+    price: '0% Govt Markup',
     to: '/countries',
   },
   {
     id: 'sealed-handover',
-    category: 'all',
     catGroup: 'employment',
     flag: 'ae',
     destFlag: 'ae',
     photo: '/images/handover-sealed-pouch.webp',
-    badge: 'Optional Doorstep Pickup',
-    title: 'Tamper-Evident Handover & SHA-256',
-    price: 'Desk Free · Optional Courier on Request',
-    summary: 'Collect free from our Dubai desk or add optional insured UAE courier only when you choose.',
+    badge: 'SHA-256 Seal',
+    title: 'Verified Handover & QR',
+    price: 'Desk Free · Optional Courier',
     to: '/command-center',
   },
 ];
 
 const SCENARIO_FILTERS = [
-  { id: 'all', label: 'All Scenarios (8)' },
-  { id: 'employment', label: 'Degrees & Visas' },
-  { id: 'family', label: 'Family & Embassies' },
+  { id: 'all', label: 'All (8)' },
+  { id: 'employment', label: 'Degrees' },
+  { id: 'family', label: 'Family' },
   { id: 'corporate', label: 'Corporate & MOJ' },
 ];
 
@@ -844,15 +823,14 @@ export function ScenarioShowcaseCarousel() {
   const scrollByCard = (dir) => {
     const el = scrollerRef.current;
     if (!el) return;
-    const step = Math.min(380, el.clientWidth * 0.84);
+    const step = Math.min(340, el.clientWidth * 0.82);
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   const handleScroll = () => {
     const el = scrollerRef.current;
     if (!el) return;
-    const cardW = 330;
-    setActiveSlide(Math.min(visibleCards.length - 1, Math.max(0, Math.round(el.scrollLeft / cardW))));
+    setActiveSlide(Math.min(visibleCards.length - 1, Math.max(0, Math.round(el.scrollLeft / 316))));
   };
 
   useEffect(() => {
@@ -879,10 +857,10 @@ export function ScenarioShowcaseCarousel() {
         </div>
 
         <div className="scenario-carousel-controls">
-          <button type="button" className="carousel-nav-btn" aria-label="Scroll scenarios left" onClick={() => scrollByCard(-1)}>
+          <button type="button" className="carousel-nav-btn" aria-label="Previous scenario" onClick={() => scrollByCard(-1)}>
             <ChevronLeft size={17} />
           </button>
-          <button type="button" className="carousel-nav-btn" aria-label="Scroll scenarios right" onClick={() => scrollByCard(1)}>
+          <button type="button" className="carousel-nav-btn" aria-label="Next scenario" onClick={() => scrollByCard(1)}>
             <ChevronRight size={17} />
           </button>
         </div>
@@ -893,7 +871,7 @@ export function ScenarioShowcaseCarousel() {
         className="scenario-carousel-track"
         onScroll={handleScroll}
         role="region"
-        aria-label="Real-life UAE attestation scenarios"
+        aria-label="UAE attestation scenarios"
       >
         {visibleCards.map((card) => (
           <Link key={card.id} to={card.to} className="scenario-carousel-card">
@@ -906,9 +884,8 @@ export function ScenarioShowcaseCarousel() {
                   <span className="scenario-card-badge">{card.badge}</span>
                 </div>
               </div>
-              <div className="scenario-card-body">
+              <div className="scenario-card-body compact">
                 <h3>{card.title}</h3>
-                <p>{card.summary}</p>
                 <div className="scenario-card-foot">
                   <b>{card.price}</b>
                   <span className="scenario-card-arrow"><ArrowUpRight size={16} /></span>
@@ -929,86 +906,74 @@ export function ScenarioShowcaseCarousel() {
 }
 
 /* ============================================================================
-   5. REAL-WORLD UAE USE-CASE PLAYBOOK CAROUSEL (CLIENT & CORPORATE ROUTES)
+   5. COMPACT VISUAL ROUTE PLAYBOOK CAROUSEL (FLAGS · NODES · 1 + 2 TARIFF)
    ============================================================================ */
 const PLAYBOOK_ROUTES = [
   {
     id: 'ind-eng',
     flag: 'in',
     destFlag: 'ae',
-    persona: 'Skilled Work Visa · Dubai',
-    title: 'Indian B.Tech / MBA Degree',
-    route: 'Notary → SDM Delhi → MEA → UAE Embassy & MOFA (Delhi)',
-    govt: 'AED 350 fixed govt',
-    platform: '+ AED 39 platform',
-    time: '5–8 working days',
+    title: 'Indian Degree',
+    nodes: ['Notary', 'SDM', 'MEA', 'Delhi MOFA'],
+    govt: 'AED 350',
+    platform: '+ AED 39',
+    time: '5–8d',
     to: '/calculator?service=educational-attestation',
-    tone: 'cerulean',
   },
   {
     id: 'uk-family',
     flag: 'gb',
     destFlag: 'ae',
-    persona: 'Family Sponsorship · Abu Dhabi',
-    title: 'UK Marriage & Birth Pack',
-    route: 'Solicitor → UK FCDO → UAE Embassy London & MOFA Unified',
-    govt: 'AED 316 fixed govt',
-    platform: '+ AED 39 platform',
-    time: '6–10 working days',
+    title: 'UK Marriage & Birth',
+    nodes: ['Solicitor', 'FCDO', 'London MOFA'],
+    govt: 'AED 316',
+    platform: '+ AED 39',
+    time: '6–10d',
     to: '/calculator?service=personal-attestation',
-    tone: 'emerald',
   },
   {
     id: 'uae-pcc',
     flag: 'ae',
     destFlag: 'ae',
-    persona: 'Paperless Express · All Emirates',
-    title: 'Digital UAE PCC / Birth QR',
-    route: 'Zero-Storage Check → Direct Electronic UAE MOFA QR',
-    govt: 'AED 150 fixed govt',
-    platform: '+ AED 39 platform',
-    time: '~2 hours digital',
+    title: 'Digital UAE PCC',
+    nodes: ['0 B Scan', 'MOFA e-QR'],
+    govt: 'AED 150',
+    platform: '+ AED 39',
+    time: '~2 hrs',
     to: '/calculator?service=personal-attestation',
-    tone: 'indigo',
   },
   {
     id: 'ph-nurse',
     flag: 'ph',
     destFlag: 'ae',
-    persona: 'DHA / DOH Healthcare Licensing',
-    title: 'Philippines Degree & PSA Cert',
-    route: 'CHED / PSA → DFA Manila → UAE Embassy Manila → MOFA',
-    govt: 'AED 150 MOFA + origin',
-    platform: '+ AED 39 platform',
-    time: '8–12 working days',
+    title: 'Philippines Degree',
+    nodes: ['CHED', 'DFA', 'Embassy', 'MOFA'],
+    govt: 'AED 150+',
+    platform: '+ AED 39',
+    time: '8–12d',
     to: '/countries?code=PH',
-    tone: 'amber',
   },
   {
     id: 'corp-poa-route',
     flag: 'ae',
     destFlag: 'ap',
-    persona: 'Company Setup · Mainland & Free Zone',
-    title: 'Commercial POA + MOJ Arabic',
-    route: 'MOJ Sworn Translation → Notary → Commercial UAE MOFA',
-    govt: 'AED 2,000 fixed govt',
-    platform: '+ AED 39 direct / AED 19 B2B',
-    time: '1–3 working days',
+    title: 'Commercial POA',
+    nodes: ['MOJ 29/pg', 'Notary', 'MOFA'],
+    govt: 'AED 2,000',
+    platform: '+ AED 39',
+    time: '1–3d',
     to: '/services/commercial-attestation',
-    tone: 'cerulean',
   },
   {
     id: 'eu-apostille',
     flag: 'de',
     destFlag: 'ap',
-    persona: 'Outbound Study & Relocation',
-    title: 'Single-Stage Hague Apostille',
-    route: 'Verify Destination Treaty → Single Apostille Clearance',
-    govt: 'Official treaty fee',
-    platform: '+ AED 39 platform',
-    time: '3–6 working days',
+    title: 'Hague Apostille',
+    nodes: ['Check', 'Single Apostille'],
+    govt: 'Official',
+    platform: '+ AED 39',
+    time: '3–6d',
     to: '/countries?code=DE',
-    tone: 'emerald',
   },
 ];
 
@@ -1017,45 +982,48 @@ export function UseCasePlaybookCarousel() {
 
   const nudge = (dir) => {
     if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 350, behavior: 'smooth' });
+    trackRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
   };
 
   return (
     <div className="playbook-carousel-section">
-      <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 22 }}>
-        <div>
-          <span className="section-label-pill"><Sparkles size={13} /> READY-TO-RUN ROUTE CARDS</span>
-          <h2 style={{ fontSize: 'clamp(1.65rem, 2.8vw, 2.35rem)', margin: '8px 0 0', color: '#0F2544' }}>
-            Real UAE attestation journeys, priced upfront.
-          </h2>
-        </div>
+      <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 18 }}>
+        <h2 style={{ fontSize: 'clamp(1.55rem, 2.5vw, 2.15rem)', margin: 0, color: '#0F2544' }}>
+          Popular attestation routes
+        </h2>
         <div className="scenario-carousel-controls">
-          <button type="button" className="carousel-nav-btn" aria-label="Previous playbook card" onClick={() => nudge(-1)}>
+          <button type="button" className="carousel-nav-btn" aria-label="Previous route" onClick={() => nudge(-1)}>
             <ChevronLeft size={17} />
           </button>
-          <button type="button" className="carousel-nav-btn" aria-label="Next playbook card" onClick={() => nudge(1)}>
+          <button type="button" className="carousel-nav-btn" aria-label="Next route" onClick={() => nudge(1)}>
             <ChevronRight size={17} />
           </button>
         </div>
       </div>
 
-      <div ref={trackRef} className="playbook-carousel-track" role="region" aria-label="Verified UAE attestation journey cards">
+      <div ref={trackRef} className="playbook-carousel-track" role="region" aria-label="Popular UAE attestation routes">
         {PLAYBOOK_ROUTES.map((rt) => (
-          <Link key={rt.id} to={rt.to} className={`playbook-route-card tone-${rt.tone}`}>
-            <div className="playbook-card-inner">
+          <Link key={rt.id} to={rt.to} className="playbook-route-card">
+            <div className="playbook-card-inner compact">
               <div className="playbook-card-head">
                 <CorridorFlagPair originCode={rt.flag} destCode={rt.destFlag} size="xs" />
                 <span className="playbook-time-pill"><Clock size={11} /> {rt.time}</span>
               </div>
-              <span className="playbook-persona">{rt.persona}</span>
               <h3>{rt.title}</h3>
-              <p className="playbook-chain-txt">{rt.route}</p>
+              <div className="playbook-node-chips">
+                {rt.nodes.map((n, i) => (
+                  <span key={n} className="playbook-node-chip">
+                    {i > 0 && <i aria-hidden="true">→</i>}
+                    {n}
+                  </span>
+                ))}
+              </div>
               <div className="playbook-fee-footer">
                 <div>
                   <b>{rt.govt}</b>
                   <small>{rt.platform}</small>
                 </div>
-                <span className="playbook-go-chip">Start <ArrowRight size={13} /></span>
+                <span className="playbook-go-chip">Quote <ArrowRight size={13} /></span>
               </div>
             </div>
           </Link>

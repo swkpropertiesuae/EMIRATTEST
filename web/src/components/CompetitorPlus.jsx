@@ -322,15 +322,12 @@ export function HeroMinimumCalculator({ ar = false }) {
 
       <div className="hero-min-calc-head">
         <div>
-          <span className="hero-min-kicker">
-            {ar ? 'حاسبة الحد الأدنى للرسوم الشفافة' : 'MINIMUM CHARGE CALCULATOR · ZERO PARTNER PROCESSING FEES'}
-          </span>
           <h2>
-            {ar ? '1. الرسوم الحكومية الثابتة + 2. رسوم منصة إيميراتست فقط' : '1. Fixed exact government charges + 2. emirattest.com platform charge'}
+            {ar ? '1. الرسوم الحكومية الثابتة + 2. رسوم المنصة' : '1. Fixed Govt Fees + 2. Platform Charge'}
           </h2>
         </div>
         <span className="hero-min-verified">
-          <BadgeCheck size={14} /> {ar ? 'فوترة حكومية فعلية بدون زيادة' : '0% government fee markup'}
+          <BadgeCheck size={14} /> {ar ? '0% زيادة حكومية' : '0% govt markup'}
         </span>
       </div>
 
@@ -364,31 +361,31 @@ export function HeroMinimumCalculator({ ar = false }) {
 
       <div className="hero-min-grid">
         <div className="hero-min-lines">
-          {/* LINE 1: FIXED EXACT GOVERNMENT CHARGE (CERULEAN SKY GLASS) */}
+          {/* LINE 1: FIXED EXACT GOVERNMENT CHARGE */}
           <div className="hero-min-row featured cerulean">
             <span className="hero-min-num cerulean">1</span>
             <div className="hero-min-row-copy">
-              <b>Fixed exact government charges</b>
-              <span>{track.govtLabel} · 0% markup</span>
+              <b>Fixed exact government fees</b>
+              <span>{track.govtLabel}</span>
             </div>
             <div className="hero-min-row-val cerulean">
               <AnimatedNumber value={track.govtAed} prefix="AED " decimals={2} />
             </div>
           </div>
 
-          {/* LINE 2: EMIRATTEST PLATFORM CHARGE (EMERALD MINT GLASS) */}
+          {/* LINE 2: EMIRATTEST PLATFORM CHARGE */}
           <div className="hero-min-row featured emerald">
             <span className="hero-min-num teal">2</span>
             <div className="hero-min-row-copy">
-              <b>emirattest.com platform charge</b>
-              <span>{track.platformLabel} (+AED {vatAed.toFixed(2)} UAE 5% VAT strictly on platform fee)</span>
+              <b>emirattest.com platform fee</b>
+              <span>{track.platformLabel} (+AED {vatAed.toFixed(2)} VAT on fee)</span>
             </div>
             <div className="hero-min-row-val teal">
               <AnimatedNumber value={track.platformAed} prefix="AED " decimals={2} />
             </div>
           </div>
 
-          {/* LINE 3: OPTIONAL PICKUP & DELIVERY (CLIENT REQUIREMENT ONLY — NOT PROMOTED) */}
+          {/* LINE 3: OPTIONAL PICKUP & DELIVERY */}
           <div className={`hero-min-row optional ${needPickup ? 'enabled' : ''}`}>
             <span className="hero-min-num muted">3</span>
             <div className="hero-min-row-copy">
@@ -399,7 +396,7 @@ export function HeroMinimumCalculator({ ar = false }) {
                   onChange={(e) => setNeedPickup(e.target.checked)}
                 />
                 <span>
-                  <b>Pickup &amp; delivery</b> <em>(optional — only if you need collection)</em>
+                  <b>Pickup &amp; delivery</b> <em>(optional)</em>
                 </span>
               </label>
               <AnimatePresence initial={false}>
@@ -412,7 +409,7 @@ export function HeroMinimumCalculator({ ar = false }) {
                     style={{ overflow: 'hidden', marginTop: 8 }}
                   >
                     <div className="row gap-s" style={{ alignItems: 'center' }}>
-                      <span className="tiny muted">Your Emirate (pickup + return):</span>
+                      <span className="tiny muted">Emirate:</span>
                       <select
                         aria-label="Select Emirate for optional pickup and delivery"
                         className="hero-mini-select"
@@ -426,7 +423,7 @@ export function HeroMinimumCalculator({ ar = false }) {
                     </div>
                   </motion.div>
                 ) : (
-                  <span className="tiny muted">Not required for digital MOFA / Dubai desk drop-off — added only on client request.</span>
+                  <span className="tiny muted">Desk drop-off &amp; digital MOFA free.</span>
                 )}
               </AnimatePresence>
             </div>
@@ -445,7 +442,7 @@ export function HeroMinimumCalculator({ ar = false }) {
           <div>
             <div className="row between" style={{ alignItems: 'center', marginBottom: 10 }}>
               <div className="hero-min-summary-label">
-                {needPickup ? 'Total (1 + 2 + optional 3)' : 'Minimum charge (1 + 2 only)'}
+                {needPickup ? 'Total (1 + 2 + courier)' : 'Minimum (1 + 2 only)'}
               </div>
               <CorridorFlagPair originCode={track.flag} destCode={track.destFlag} size="xs" dark />
             </div>
@@ -453,7 +450,7 @@ export function HeroMinimumCalculator({ ar = false }) {
               <AnimatedNumber value={grandTotal} prefix="AED " decimals={2} />
             </div>
             <p className="hero-min-note">
-              {track.routeNote}. {needPickup ? `Includes optional ${emirate} two-way collection.` : 'Incl. 5% UAE VAT strictly on platform charge.'}
+              {needPickup ? `${emirate} two-way pickup included.` : '5% VAT strictly on platform fee.'}
             </p>
           </div>
           <div className="hero-min-cta-col">
@@ -463,10 +460,10 @@ export function HeroMinimumCalculator({ ar = false }) {
               style={{ width: '100%' }}
               onClick={() => nav(`/calculator?service=${track.serviceSlug}`)}
             >
-              <span>Full route &amp; country quote</span>
+              <span>Full Quote</span>
             </button>
             <Link to="/mobile" className="ts-outline-btn" style={{ width: '100%' }}>
-              Free zero-storage document scan
+              Free Safe Scan
             </Link>
           </div>
         </div>

@@ -16,20 +16,19 @@ import {
 } from './CompetitorPlus.jsx';
 import {
   ConsularHeroStage, ConsularWorkflowPipeline, CorridorMarqueeBand,
-  ScenarioShowcaseCarousel, UseCasePlaybookCarousel
+  FloatingGradientBackdrop, ScenarioShowcaseCarousel, UseCasePlaybookCarousel
 } from './LiveHomeStages.jsx';
 import { StoreDownloadBadges } from './AppStoreBadges.jsx';
 
 /* ============================================================================
-   6 POPULAR SERVICES WITH EXACT TRENDING UAE ATTESTATION KEYWORDS
+   6 POPULAR SERVICES (CONCISE ICON-FIRST TILES WITH EXACT UAE SEO KEYWORDS)
    ============================================================================ */
 const POPULAR_SERVICES = [
   {
     title: 'Degree Certificate Attestation',
-    tag: 'Employment & Golden Visa',
-    price: 'AED 150 MOFA + AED 39',
-    sub: 'India full Delhi chain: AED 350 fixed govt + AED 39',
-    desc: 'University degrees & diplomas attested for MOHRE work visas, skilled job titles, and UAE licensing.',
+    tag: 'Work & Golden Visa',
+    price: 'AED 150 + AED 39',
+    sub: 'India Delhi chain: AED 350 + 39',
     to: '/services/educational-attestation',
     color: '#0481C4',
     bg: '#F0F9FF',
@@ -37,21 +36,19 @@ const POPULAR_SERVICES = [
   },
   {
     title: 'Marriage & Birth Certificate',
-    tag: 'UAE Family & Spouse Visa',
-    price: 'AED 150 MOFA + AED 39',
-    sub: 'Paperless digital UAE MOFA supported (~2 hrs)',
-    desc: 'Sponsor your spouse, newborn, or dependants with embassy & UAE MOFA legalisation at 0% govt markup.',
+    tag: 'Family & Spouse Visa',
+    price: 'AED 150 + AED 39',
+    sub: 'Digital MOFA QR (~2 hrs)',
     to: '/services/personal-attestation',
     color: '#E11D48',
     bg: '#FFF1F2',
     icon: HeartHandshake,
   },
   {
-    title: 'MOJ Certified Legal Translation',
+    title: 'MOJ Legal Translation',
     tag: 'Arabic ⇄ English Sworn',
     price: 'AED 29 / page',
-    sub: 'Corporate B2B volume: AED 24 / page',
-    desc: 'UAE Ministry of Justice sworn legal translations accepted by Dubai Courts, ICP, GDRFA, and ministries.',
+    sub: 'B2B volume: AED 24 / page',
     to: '/services/legal-translation',
     color: '#0B877D',
     bg: '#ECFEFC',
@@ -59,10 +56,9 @@ const POPULAR_SERVICES = [
   },
   {
     title: 'Commercial, POA & eDAS 2.0',
-    tag: 'Corporate & Trade Docs',
-    price: 'AED 2,000 POA · AED 150 eDAS',
-    sub: '+ AED 39 Direct / AED 19 B2B platform fee',
-    desc: 'Powers of Attorney, MoAs, board resolutions, and MOFA eDAS 2.0 commercial invoices & COOs.',
+    tag: 'Corporate & Trade',
+    price: 'AED 2,000 POA · 150 eDAS',
+    sub: '+ AED 39 Direct / AED 19 B2B',
     to: '/services/commercial-attestation',
     color: '#1D4ED8',
     bg: '#EFF6FF',
@@ -70,21 +66,19 @@ const POPULAR_SERVICES = [
   },
   {
     title: 'MOHESR Degree Equivalency',
-    tag: 'Higher Education Recognition',
-    price: 'AED 99 Scoped Support',
-    sub: 'Official PSV & MOHESR portal receipts at 0% markup',
-    desc: 'Clear routing between UAE MOFA attestation, MOHESR Primary Source Verification, and MOE high school Muadala.',
+    tag: 'Higher Education',
+    price: 'AED 99 Support',
+    sub: 'PSV & MOHESR at 0% markup',
     to: '/countries#mohesr',
     color: '#4F46E5',
     bg: '#EEF2FF',
     icon: Award,
   },
   {
-    title: 'Police Clearance (PCC) & Apostille',
-    tag: 'Paperless & Worldwide',
-    price: 'AED 150 MOFA + AED 39',
-    sub: 'Hague Apostille routing for outbound countries',
-    desc: 'Online UAE PCC digital attestation (do not print digital PCCs) and single-stage outbound Hague Apostilles.',
+    title: 'PCC & Hague Apostille',
+    tag: 'Paperless & Outbound',
+    price: 'AED 150 + AED 39',
+    sub: 'Digital PCC & Apostille',
     to: '/countries#documents',
     color: '#D97706',
     bg: '#FFFBEB',
@@ -103,63 +97,63 @@ const HOME_REGIONS = [
 ];
 
 /* ============================================================================
-   3 SIMPLE TRANSPARENT PLANS (ZERO FLUFF)
+   3 SIMPLE TRANSPARENT PLANS (ULTRA-CONCISE)
    ============================================================================ */
 const SIMPLE_PLANS = [
   {
-    name: 'Direct Pay-As-You-Go',
+    name: 'Direct',
     tag: 'Most Popular',
     price: 'AED 39',
     unit: 'per packet (up to 5 docs)',
     accent: '#0481C4',
     points: [
-      '1. Exact official government fees (0% markup)',
-      '2. AED 39 flat platform fee (+5% VAT on fee only)',
-      'Optional pickup & delivery only if you request it',
+      'Fixed govt fees (0% markup)',
+      'AED 39 flat platform fee',
+      'Optional pickup on request',
     ],
-    cta: 'Calculate exact fee',
+    cta: 'Calculate fee',
     to: '/calculator',
   },
   {
     name: 'Emirattest Pass',
-    tag: 'Families & Relocators',
+    tag: 'Families',
     price: 'AED 99',
     unit: 'per year',
     accent: '#0B877D',
     featured: true,
     points: [
-      'AED 0 platform fee on standard personal docs all year',
-      'Exact official receipts still billed at 0% markup',
-      '90-day PCC, visa & Emirates ID expiry reminders',
+      'AED 0 fee on personal docs',
+      'Exact govt receipts (0% markup)',
+      '90-day visa & PCC alerts',
     ],
     cta: 'Activate Pass',
     to: '/register',
   },
   {
-    name: 'Corporate HR & Agencies',
-    tag: 'B2B Volume Desk',
+    name: 'Corporate B2B',
+    tag: 'HR & Agencies',
     price: 'AED 19',
-    unit: 'per packet · AED 249/mo workspace',
+    unit: 'per packet · AED 249/mo',
     accent: '#1D4ED8',
     points: [
-      'AED 19 platform fee & AED 24/pg MOJ translation',
-      'Bulk CSV upload & isolated employee PDPL links',
-      '1 monthly UAE VAT invoice + SHA-256 verification',
+      'AED 19 fee · AED 24/pg MOJ',
+      'Bulk CSV & employee PDPL links',
+      'Monthly UAE VAT invoice',
     ],
-    cta: 'Open HR Workspace',
+    cta: 'Open HR Desk',
     to: '/business',
   },
 ];
 
 /* ============================================================================
-   5 SHORT PLAIN-ENGLISH FAQS (TRENDING SEARCH QUESTIONS)
+   5 SEO / AEO / AIO / GEO FAQS (COLLAPSED BY DEFAULT FOR ZERO VISUAL CLUTTER)
    ============================================================================ */
 const SIMPLE_FAQS = [
   ['How much is UAE MOFA attestation in Dubai?', 'Official UAE MOFA fees are fixed at AED 150 for personal/degree certificates and eDAS invoices, and AED 2,000 for corporate POAs. emirattest.com adds only AED 39 platform fee (0% government markup). Pickup & delivery is optional.'],
-  ['What is the exact India to UAE attestation process?', 'Indian documents follow: Notary Public → Sub-Divisional Magistrate (SDM), New Delhi → MEA New Delhi → UAE Embassy New Delhi & UAE MOFA (both completed together in Delhi). Fixed official govt fees total AED 350 + AED 39 platform fee.'],
-  ['Does the UAE accept a Hague Apostille?', 'No. The UAE is not a Hague Apostille member, so inbound documents require origin authentication, UAE Embassy, and UAE MOFA. For outbound documents going to Hague countries, we route the faster single-stage Apostille directly.'],
-  ['What is the UAE MOFA Paperless Digital Rule?', 'Digitally issued UAE Birth, Death, and Police Clearance (PCC) certificates must be attested electronically via UAE MOFA (~2 hours, AED 150). Do not print digital certificates for a physical paper stamp.'],
-  ['Does the free mobile Safe Scan store my certificate?', 'Never. Your certificate is encrypted in volatile RAM (AES-256-GCM), checked for exact steps and costs, and wiped to 0 bytes immediately. Use it free for learning or click Proceed whenever ready.'],
+  ['What is the exact India to UAE attestation process?', 'Notary Public → Sub-Divisional Magistrate (SDM), New Delhi → MEA New Delhi → UAE Embassy New Delhi & UAE MOFA (both completed together in Delhi). Fixed official govt fees total AED 350 + AED 39 platform fee.'],
+  ['Does the UAE accept a Hague Apostille?', 'No. Inbound documents to the UAE require origin authentication, UAE Embassy, and UAE MOFA. For outbound documents going to Hague countries, we route the single-stage Apostille directly.'],
+  ['What is the UAE MOFA Paperless Digital Rule?', 'Digitally issued UAE Birth, Death, and Police Clearance (PCC) certificates are attested electronically via UAE MOFA (~2 hours, AED 150). Do not print digital PDFs for a physical stamp.'],
+  ['Does the free Safe Scan store my certificate?', 'Never. Certificates are verified in volatile RAM (AES-256-GCM) and wiped to 0 bytes immediately.'],
 ];
 
 export function ExperienceHome() {
@@ -170,7 +164,7 @@ export function ExperienceHome() {
 
   const [selectedCode, setSelectedCode] = useState('IN');
   const [regionFilter, setRegionFilter] = useState('All');
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
 
   const [cbName, setCbName] = useState('');
@@ -194,7 +188,7 @@ export function ExperienceHome() {
     if (!cbName.trim() || !cbPhone.trim()) return toast('Enter your name and UAE phone or WhatsApp number.', 'bad');
     const r = await runCb(
       () => post('/api/public/callback', { name: cbName.trim(), phone: cbPhone.trim(), topic: cbNote.trim() || 'UAE MOFA attestation enquiry' }),
-      { ok: 'Callback booked — our Dubai desk replies within 4 business hours.' }
+      { ok: 'Callback booked — Dubai desk replies within 4 business hours.' }
     );
     if (r) { setCbName(''); setCbPhone(''); setCbNote(''); }
   };
@@ -202,16 +196,16 @@ export function ExperienceHome() {
   return (
     <div className="experience">
       {/* ====================================================================
-          SECTION 1: BESPOKE ANIMATED CONSULAR HERO + LIVE 1 + 2 CALCULATOR
+          SECTION 1: FLOATING GRADIENT HERO + ANIMATED FOLIO + 1 + 2 CALCULATOR
          ==================================================================== */}
       <section className="horizon-hero" aria-label="UAE MOFA and certificate attestation overview">
-        <div className="wrap">
+        <FloatingGradientBackdrop variant="hero" />
+        <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
           <div className="horizon-hero-stage">
-            {/* Left Architectural Copy & Proof Column */}
             <div className="horizon-copy-col">
               <div className="hero-live-status">
                 <span className="hero-live-dot" aria-hidden="true" />
-                <span>{ar ? 'مكتب دبي المباشر · رسوم حكومية 0% زيادة' : 'Dubai Direct Desk · Official Govt Fees + AED 39'}</span>
+                <span>{ar ? 'مكتب دبي · 0% زيادة حكومية' : 'Dubai Direct · 0% Govt Markup'}</span>
               </div>
 
               <h1 className="horizon-title">
@@ -224,60 +218,55 @@ export function ExperienceHome() {
 
               <p className="horizon-lead">
                 {ar
-                  ? 'ادفع بندين فقط: 1. الرسوم الحكومية الثابتة (0% زيادة) + 2. رسوم منصة إيميراتست 39 درهماً. الاستلام والتوصيل اختياري فقط عند طلبك.'
-                  : 'Attest degrees, marriage, birth, PCC, commercial POAs & MOJ legal translations across 18 corridors. Pay strictly 1. Fixed exact government fees (0% markup) + 2. AED 39 platform fee.'}
+                  ? '1. الرسوم الحكومية الثابتة (0% زيادة) + 2. رسوم المنصة 39 درهماً فقط.'
+                  : '1. Fixed official government fees (0% markup) + 2. AED 39 flat platform fee.'}
               </p>
 
               <div className="horizon-actions">
                 <Link to="/mobile" className="ts-action-btn">
-                  <span>{ar ? 'فحص مجاني بدون تخزين' : 'Free Zero-Storage Scan'}</span>
+                  <span>{ar ? 'فحص مجاني بدون تخزين' : 'Free Safe Scan'}</span>
                 </Link>
                 <Link to="/calculator" className="ts-outline-btn">
-                  {ar ? 'احسب الرسوم' : 'Full Fee Calculator'}
+                  {ar ? 'حاسبة الرسوم' : 'Fee Calculator'}
                 </Link>
                 <button type="button" className="horizon-track-link" onClick={() => setWelcomeOpen(true)}>
-                  {ar ? 'اختر خدمتك في ثوانٍ' : 'Find my service →'}
+                  {ar ? 'اختر خدمتك' : 'Guide me →'}
                 </button>
               </div>
 
-              {/* Crisp 1 + 2 Proof Chips */}
               <div className="horizon-facts-compact">
-                <span className="fact-chip cerulean"><b>1. Fixed Govt</b> MOFA AED 150 · POA AED 2,000 (0% markup)</span>
-                <span className="fact-chip emerald"><b>2. Platform</b> AED 39 Direct (up to 5 docs) · AED 19 B2B</span>
-                <span className="fact-chip indigo"><b>MOJ Sworn</b> AED 29/page · Pickup optional</span>
+                <span className="fact-chip cerulean"><b>MOFA</b> AED 150</span>
+                <span className="fact-chip emerald"><b>Platform</b> AED 39</span>
+                <span className="fact-chip indigo"><b>Safe Scan</b> 0 Bytes</span>
               </div>
             </div>
 
-            {/* Right Authored Focal Moment: Animated Consular Certificate Folio */}
             <div className="horizon-stage-col">
               <ConsularHeroStage ar={ar} />
             </div>
           </div>
 
-          {/* SINGLE UNIFIED HERO CALCULATOR (Real Flags + 1 + 2 Highlighted, 3 Optional OFF) */}
           <HeroMinimumCalculator ar={ar} />
         </div>
       </section>
 
       {/* ====================================================================
-          LIVE DUAL-TRACK MARQUEE DIRECTLY BELOW HERO (18 FLAGS + SERVICES)
+          SLOW DUAL-TRACK MARQUEE (18 FLAGS + SUBMISSION AUTHORITIES)
          ==================================================================== */}
       <CorridorMarqueeBand onPickCountry={handleMarqueeCountryPick} />
 
       {/* ====================================================================
-          SECTION 2: ANIMATED 4-STAGE CONSULAR WORKFLOW & NICHE ILLUSTRATION
+          SECTION 2: LIVE ANIMATED 4-STAGE VISUAL WORKFLOW DIAGRAM
          ==================================================================== */}
-      <section className="section wrap" style={{ paddingBlock: 'clamp(52px, 6.5vw, 84px)' }}>
+      <section className="section wrap visual-band-wrap" style={{ paddingBlock: 'clamp(44px, 5.5vw, 72px)' }}>
         <RevealSection>
-          <div className="row between mb" style={{ alignItems: 'flex-end', gap: 18, marginBottom: 28 }}>
-            <div>
-              <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.55rem)', margin: 0, color: '#0F2544' }}>
-                Attested in 4 clear steps.
-              </h2>
-            </div>
-            <p className="muted" style={{ maxWidth: '42ch', margin: 0, fontSize: 15 }}>
-              Interactive custody pipeline from origin verification to UAE MOFA stamps and SHA-256 verification.
-            </p>
+          <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 22 }}>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.4rem)', margin: 0, color: '#0F2544' }}>
+              4-step attestation flow.
+            </h2>
+            <Link to="/mobile" style={{ fontWeight: 700, fontSize: 14, color: '#0481C4' }}>
+              Try 0-byte scan →
+            </Link>
           </div>
 
           <ConsularWorkflowPipeline />
@@ -285,58 +274,43 @@ export function ExperienceHome() {
       </section>
 
       {/* ====================================================================
-          SECTION 3: REAL-LIFE SCENARIOS CAROUSEL + POPULAR ATTESTATION CARDS
+          SECTION 3: PHOTO SCENARIOS CAROUSEL + COMPACT 6 SERVICE TILES
          ==================================================================== */}
-      <section className="workbench-band" style={{ paddingBlock: 'clamp(54px, 6.8vw, 86px)' }}>
-        <div className="wrap">
+      <section className="workbench-band floating-surface-band" style={{ paddingBlock: 'clamp(48px, 6vw, 76px)' }}>
+        <FloatingGradientBackdrop variant="light" />
+        <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
           <RevealSection>
-            <div className="row between mb" style={{ alignItems: 'flex-end', gap: 18, marginBottom: 24 }}>
-              <div>
-                <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.55rem)', margin: 0, color: '#0F2544' }}>
-                  Explore real UAE attestation scenarios.
-                </h2>
-              </div>
-              <Link to="/countries#documents" style={{ fontWeight: 700, fontSize: 14.5, color: '#0481C4' }}>
-                View all 12 document guides →
+            <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 20 }}>
+              <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.4rem)', margin: 0, color: '#0F2544' }}>
+                UAE attestation services.
+              </h2>
+              <Link to="/countries#documents" style={{ fontWeight: 700, fontSize: 14, color: '#0481C4' }}>
+                12 document guides →
               </Link>
             </div>
 
-            {/* Interactive Filterable Real-Life Scenario Photo Carousel */}
             <ScenarioShowcaseCarousel />
 
-            {/* 6 Lively Popular Services Cards */}
-            <div className="row between mb" style={{ alignItems: 'flex-end', gap: 18, marginTop: 46, marginBottom: 22 }}>
-              <div>
-                <h3 style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.85rem)', margin: 0, color: '#0F2544' }}>
-                  Popular UAE attestation &amp; translation services
-                </h3>
-              </div>
-              <Link to="/services" style={{ fontWeight: 700, fontSize: 14, color: '#0B877D' }}>
-                See all services →
-              </Link>
-            </div>
-
-            <div className="simple-services-grid">
+            <div className="simple-services-grid compact-tiles" style={{ marginTop: 32 }}>
               {POPULAR_SERVICES.map((svc) => {
                 const Ic = svc.icon;
                 return (
                   <Link key={svc.title} to={svc.to} className="simple-service-card">
-                    <div className="svc-card-inner">
-                      <div className="row between" style={{ alignItems: 'center', marginBottom: 12 }}>
+                    <div className="svc-card-inner compact">
+                      <div className="row between" style={{ alignItems: 'center', marginBottom: 10 }}>
                         <span className="simple-svc-icon" style={{ background: svc.bg, color: svc.color }}>
                           <Ic size={20} />
                         </span>
                         <span className="simple-svc-tag" style={{ background: svc.bg, color: svc.color }}>{svc.tag}</span>
                       </div>
                       <h3>{svc.title}</h3>
-                      <p>{svc.desc}</p>
                       <div className="simple-svc-foot">
                         <div>
                           <b style={{ color: svc.color }}>{svc.price}</b>
                           <small>{svc.sub}</small>
                         </div>
                         <span className="svc-arrow-chip" style={{ background: svc.bg, color: svc.color }}>
-                          <ArrowUpRight size={17} />
+                          <ArrowUpRight size={16} />
                         </span>
                       </div>
                     </div>
@@ -349,22 +323,19 @@ export function ExperienceHome() {
       </section>
 
       {/* ====================================================================
-          SECTION 4: 18 COUNTRIES WITH REAL FLAGS + REGION FILTER & PLAYBOOK
+          SECTION 4: 18 COUNTRIES REAL-FLAG HUB + VISUAL STEP CHAIN + ROUTES
          ==================================================================== */}
-      <section id="country-corridors" className="section wrap" style={{ paddingBlock: 'clamp(54px, 7vw, 84px)' }}>
+      <section id="country-corridors" className="section wrap" style={{ paddingBlock: 'clamp(48px, 6vw, 76px)' }}>
         <RevealSection>
-          <div className="row between mb" style={{ alignItems: 'flex-end', gap: 18, marginBottom: 20 }}>
-            <div>
-              <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.55rem)', margin: 0, color: '#0F2544' }}>
-                Tap your country to see the exact steps.
-              </h2>
-            </div>
-            <Link to="/countries" style={{ fontWeight: 700, fontSize: 14.5, color: '#0481C4' }}>
-              Open full Country &amp; MOHESR Hub →
+          <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 18 }}>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.4rem)', margin: 0, color: '#0F2544' }}>
+              18 countries · exact chains.
+            </h2>
+            <Link to="/countries" style={{ fontWeight: 700, fontSize: 14, color: '#0481C4' }}>
+              Country &amp; MOHESR Hub →
             </Link>
           </div>
 
-          {/* Region Filter Pills */}
           <div className="region-filter-row" role="tablist" aria-label="Filter countries by region">
             {HOME_REGIONS.map((reg) => {
               const count = reg === 'All' ? COUNTRY_CORRIDORS.length : COUNTRY_CORRIDORS.filter((c) => c.region === reg).length;
@@ -411,10 +382,9 @@ export function ExperienceHome() {
             })}
           </div>
 
-          {/* Single Clean Active Country Process Card */}
           <TransitionPanel activeIndex={activeCountry.code}>
             <div className="simple-country-sheet">
-              <div className="row between" style={{ alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 16 }}>
+              <div className="row between" style={{ alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 14 }}>
                 <div className="row gap-s" style={{ alignItems: 'center' }}>
                   <CorridorFlagPair
                     originCode={activeCountry.code.toLowerCase()}
@@ -422,25 +392,25 @@ export function ExperienceHome() {
                     size="sm"
                   />
                   <div>
-                    <h3 style={{ margin: 0, fontSize: 21, color: '#0F2544' }}>{activeCountry.name}</h3>
+                    <h3 style={{ margin: 0, fontSize: 20, color: '#0F2544' }}>{activeCountry.name}</h3>
                     <span className="tiny muted"><Clock size={12} style={{ verticalAlign: -1 }} /> {activeCountry.timeline}</span>
                   </div>
                 </div>
                 <div className="row gap-s">
                   <button type="button" className="ts-action-btn" onClick={() => nav(`/calculator?service=${activeCountry.serviceSlug}`)}>
-                    <span>Get exact 1 + 2 quote</span>
+                    <span>1 + 2 Quote</span>
                   </button>
-                  <Link to="/mobile" className="ts-outline-btn">Free Scan</Link>
+                  <Link to="/mobile" className="ts-outline-btn">Safe Scan</Link>
                 </div>
               </div>
 
-              <div className="country-price-pair" style={{ marginBottom: 16 }}>
+              <div className="country-price-pair" style={{ marginBottom: 14 }}>
                 <div className="country-price-box cerulean">
-                  <span className="tiny" style={{ color: '#0369A1', fontWeight: 700 }}>1. Fixed exact government charges (0% markup)</span>
+                  <span className="tiny" style={{ color: '#0369A1', fontWeight: 700 }}>1. Fixed Govt (0% markup)</span>
                   <b>{activeCountry.fixedGovtUae}</b>
                 </div>
                 <div className="country-price-box teal">
-                  <span className="tiny" style={{ color: '#0F766E', fontWeight: 700 }}>2. emirattest.com platform charge</span>
+                  <span className="tiny" style={{ color: '#0F766E', fontWeight: 700 }}>2. Platform Charge</span>
                   <b>{activeCountry.platformFee}</b>
                 </div>
               </div>
@@ -449,49 +419,45 @@ export function ExperienceHome() {
                 {activeCountry.steps.map((st, idx) => (
                   <li key={st} className={`step-tone-${idx + 1}`}>
                     <span>0{idx + 1}</span>
-                    <div>{st}</div>
+                    <div>{st.split(' — ')[0]}</div>
                   </li>
                 ))}
               </ol>
 
               <div className="simple-tip-line">
                 <BadgeCheck size={16} color="#0B877D" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span><b>Important rule:</b> {activeCountry.rejectionTrap}</span>
+                <span>{activeCountry.rejectionTrap}</span>
               </div>
             </div>
           </TransitionPanel>
 
-          {/* Ready-to-Run UAE Attestation Route Cards Carousel */}
-          <div style={{ marginTop: 'clamp(44px, 5.5vw, 68px)' }}>
+          <div style={{ marginTop: 'clamp(36px, 4.5vw, 56px)' }}>
             <UseCasePlaybookCarousel />
           </div>
         </RevealSection>
       </section>
 
       {/* ====================================================================
-          SECTION 5: SIMPLE PRICING (3 LIVELY CARDS) + ANDROID APP BANNER
+          SECTION 5: FLOATING NAVY PRICING + ANDROID APK & SAFE SCAN BANNER
          ==================================================================== */}
-      <section className="navy-plan-band" style={{ paddingBlock: 'clamp(56px, 7vw, 88px)' }}>
-        <div className="wrap">
+      <section className="navy-plan-band floating-surface-band" style={{ paddingBlock: 'clamp(50px, 6.2vw, 80px)' }}>
+        <FloatingGradientBackdrop variant="navy" />
+        <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
           <RevealSection>
-            <div className="row between mb" style={{ alignItems: 'flex-end', gap: 18, marginBottom: 30 }}>
-              <div>
-                <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.55rem)', margin: 0, color: '#FFFFFF' }}>
-                  Simple pricing for everyone.
-                </h2>
-              </div>
-              <p style={{ color: '#CBD5E1', maxWidth: '42ch', margin: 0, fontSize: 15 }}>
-                Official government receipts billed at exact cost (0% markup). Optional pickup only if you ask.
-              </p>
+            <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 24 }}>
+              <h2 style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.4rem)', margin: 0, color: '#FFFFFF' }}>
+                Transparent pricing.
+              </h2>
+              <span style={{ color: '#5EEAD4', fontSize: 13.5, fontWeight: 700 }}>
+                0% Govt Markup · Optional Courier
+              </span>
             </div>
 
             <div className="simple-plans-grid">
               {SIMPLE_PLANS.map((pl) => (
                 <div key={pl.name} className={`simple-plan-card ${pl.featured ? 'featured' : ''}`}>
                   <div className="plan-card-inner">
-                    <div className="row between" style={{ marginBottom: 10 }}>
-                      <span className="simple-plan-tag">{pl.tag}</span>
-                    </div>
+                    <span className="simple-plan-tag" style={{ marginBottom: 6 }}>{pl.tag}</span>
                     <h3>{pl.name}</h3>
                     <div className="simple-plan-price">
                       <b>{pl.price}</b>
@@ -510,29 +476,24 @@ export function ExperienceHome() {
               ))}
             </div>
 
-            {/* Day-1 Android App + Zero-Storage Safe Scan Banner */}
             <div className="app-download-banner">
               <div className="row gap-m" style={{ alignItems: 'center' }}>
-                <span className="app-banner-icon"><Smartphone size={26} color="#FFFFFF" /></span>
+                <span className="app-banner-icon"><Smartphone size={24} color="#FFFFFF" /></span>
                 <div>
-                  <div className="row gap-s" style={{ alignItems: 'center', marginBottom: 4 }}>
-                    <b style={{ fontSize: 18, color: '#FFFFFF' }}>Android App &amp; Free Zero-Storage Document Scan</b>
-                    <span className="app-banner-pill"><Lock size={11} /> 0 Bytes Saved</span>
+                  <div className="row gap-s" style={{ alignItems: 'center', marginBottom: 2 }}>
+                    <b style={{ fontSize: 17, color: '#FFFFFF' }}>Android App &amp; Zero-Storage Scan</b>
+                    <span className="app-banner-pill"><Lock size={11} /> 0 B Saved</span>
                   </div>
-                  <p style={{ margin: 0, fontSize: 14, color: '#CBD5E1', maxWidth: '58ch' }}>
-                    Scan any certificate from your phone in volatile RAM to see exact steps &amp; 1 + 2 pricing instantly — use free for learning or proceed in one tap.
-                  </p>
+                  <span style={{ fontSize: 13.5, color: '#CBD5E1' }}>
+                    Instant steps &amp; 1 + 2 pricing from your phone.
+                  </span>
                 </div>
               </div>
-              <div className="col app-banner-actions" style={{ gap: 10 }}>
+              <div className="col app-banner-actions" style={{ gap: 8 }}>
                 <StoreDownloadBadges variant="dark" compact />
                 <div className="row gap-s">
-                  <Link to="/mobile" style={{ fontSize: 12.5, fontWeight: 700, color: '#5EEAD4' }}>
-                    Open Web Safe Scan →
-                  </Link>
-                  <Link to="/whatsapp-demo" style={{ fontSize: 12.5, fontWeight: 700, color: '#BAE6FD' }}>
-                    WhatsApp Assistant →
-                  </Link>
+                  <Link to="/mobile" style={{ fontSize: 12.5, fontWeight: 700, color: '#5EEAD4' }}>Web Safe Scan →</Link>
+                  <Link to="/whatsapp-demo" style={{ fontSize: 12.5, fontWeight: 700, color: '#BAE6FD' }}>WhatsApp →</Link>
                 </div>
               </div>
             </div>
@@ -541,14 +502,14 @@ export function ExperienceHome() {
       </section>
 
       {/* ====================================================================
-          SECTION 6: 5 SHORT FAQS + QUICK DUBAI DESK CALLBACK
+          SECTION 6: COMPACT SEO/AEO/GEO FAQ + QUICK CALLBACK
          ==================================================================== */}
-      <section className="section wrap" style={{ paddingBlock: 'clamp(56px, 7vw, 88px)' }}>
+      <section className="section wrap" style={{ paddingBlock: 'clamp(48px, 6vw, 76px)' }}>
         <RevealSection>
           <div className="workbench-grid" style={{ alignItems: 'start' }}>
             <div>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 2.7vw, 2.35rem)', color: '#0F2544', marginBottom: 20 }}>
-                Common questions, short answers.
+              <h2 style={{ fontSize: 'clamp(1.65rem, 2.5vw, 2.2rem)', color: '#0F2544', marginBottom: 16 }}>
+                FAQ
               </h2>
               <div style={{ borderTop: '1px solid #E2E8F0' }}>
                 {SIMPLE_FAQS.map(([q, a], idx) => {
@@ -565,11 +526,11 @@ export function ExperienceHome() {
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           gap: 14,
-                          padding: '16px 0',
+                          padding: '14px 0',
                           border: 0,
                           background: 'transparent',
                           textAlign: 'start',
-                          fontSize: 15.5,
+                          fontSize: 15,
                           fontWeight: 600,
                           color: '#0F2544',
                           cursor: 'pointer',
@@ -587,7 +548,7 @@ export function ExperienceHome() {
                             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                             style={{ overflow: 'hidden' }}
                           >
-                            <p className="muted" style={{ paddingBottom: 16, margin: 0, fontSize: 14.5, lineHeight: 1.6 }}>
+                            <p className="muted" style={{ paddingBottom: 14, margin: 0, fontSize: 14, lineHeight: 1.55 }}>
                               {a}
                             </p>
                           </motion.div>
@@ -597,24 +558,24 @@ export function ExperienceHome() {
                   );
                 })}
               </div>
-              <div className="row gap-m mt" style={{ paddingTop: 8 }}>
-                <Link to="/command-center" style={{ fontSize: 13.5, fontWeight: 700, color: '#0481C4' }}>Verification &amp; Rejection Tools →</Link>
-                <Link to="/trust" style={{ fontSize: 13.5, fontWeight: 700, color: '#0B877D' }}>UAE Compliance &amp; PDPL →</Link>
+              <div className="row gap-m mt" style={{ paddingTop: 6 }}>
+                <Link to="/command-center" style={{ fontSize: 13.5, fontWeight: 700, color: '#0481C4' }}>Verification Tools →</Link>
+                <Link to="/trust" style={{ fontSize: 13.5, fontWeight: 700, color: '#0B877D' }}>UAE Compliance →</Link>
               </div>
             </div>
 
             <div className="desk-callback-card">
-              <h2 style={{ fontSize: 23, color: '#0F2544', marginBottom: 6 }}>Need help with your document?</h2>
-              <p className="muted" style={{ fontSize: 14, lineHeight: 1.55, marginBottom: 18 }}>
-                Tell us your country and certificate — Dubai desk replies within 4 business hours. Independent private facilitator (DET Activity 8299003 / 8299.85 framework). We never ask for passwords or UAE Pass OTPs.
+              <h2 style={{ fontSize: 21, color: '#0F2544', marginBottom: 4 }}>Dubai Desk Callback</h2>
+              <p className="muted" style={{ fontSize: 13.5, marginBottom: 14 }}>
+                Reply within 4 business hours · DET 8299003 / 8299.85.
               </p>
-              <form onSubmit={submitCallback} className="col" style={{ gap: 12 }}>
+              <form onSubmit={submitCallback} className="col" style={{ gap: 10 }}>
                 <div className="field" style={{ marginBottom: 0 }}>
-                  <label htmlFor="cb-name">Full name</label>
+                  <label htmlFor="cb-name">Name</label>
                   <input id="cb-name" className="input" value={cbName} onChange={(e) => setCbName(e.target.value)} placeholder="Your name" required />
                 </div>
                 <div className="field" style={{ marginBottom: 0 }}>
-                  <label htmlFor="cb-phone">UAE Phone or WhatsApp</label>
+                  <label htmlFor="cb-phone">UAE Phone / WhatsApp</label>
                   <input id="cb-phone" className="input" value={cbPhone} onChange={(e) => setCbPhone(e.target.value)} placeholder="+971 5x xxx xxxx" required />
                 </div>
                 <CorporateTextArea
@@ -622,11 +583,11 @@ export function ExperienceHome() {
                   label="Country & document"
                   value={cbNote}
                   onChange={setCbNote}
-                  placeholder="Example: Indian degree for Dubai job visa, or UK marriage certificate"
+                  placeholder="e.g. Indian degree, UK marriage cert"
                   maxLength={200}
                 />
                 <button type="submit" className="ts-action-btn navy" disabled={cbBusy} style={{ width: '100%' }}>
-                  <span>{cbBusy ? 'Sending…' : 'Request free callback'}</span>
+                  <span>{cbBusy ? 'Sending…' : 'Request callback'}</span>
                 </button>
               </form>
             </div>
