@@ -101,7 +101,7 @@ export function PublicLayout() {
       <header className="topbar-corp" ref={navRef}>
         <div className="wrap inner">
           <Link to="/" className="logo" aria-label="emirattest.com home">
-            <img src="/brand/logo-light.webp" width="128" height="48" alt="emirattest.com — Attested in the UAE. Accepted Worldwide." />
+            <img src="/brand/logo-light.webp" width="182" height="35" alt="emirattest.com — Attested in the UAE. Accepted Worldwide." />
           </Link>
 
           <nav className={`topbar-nav-row ${open ? 'open' : ''}`} aria-label="Main">
@@ -250,7 +250,7 @@ function Footer() {
       <div className="wrap">
         <div className="grid g4">
           <div>
-            <img src="/brand/logo-dark.webp" alt="emirattest.com — Attested in the UAE. Accepted Worldwide." style={{ height: 58, width: 'auto' }} />
+            <img src="/brand/logo-dark.webp" alt="emirattest.com — Attested in the UAE. Accepted Worldwide." style={{ height: 48, width: 'auto', display: 'block' }} />
             <p className="small mt" style={{ color: '#E2E8F0', fontWeight: 600 }}>Attested in the UAE. Accepted Worldwide.</p>
             <p className="tiny" style={{ color: '#94A3B8', lineHeight: 1.65 }}>
               UAE MOFA Attestation · Worldwide Embassy &amp; Hague Apostille Routing · MOJ Legal Translation · Corporate PRO.
@@ -274,7 +274,7 @@ function Footer() {
           <div>
             <h4>Platform &amp; Apps</h4>
             <div className="col gap-s small">
-              <Link to="/mobile">Android App (APK v2.0.0) &amp; Safe Scan</Link>
+              <Link to="/mobile">Android App (APK v2.1.0) &amp; Safe Scan</Link>
               <Link to="/command-center">Verification &amp; Transparency Suite</Link>
               <Link to="/track">Track an Order</Link>
               <Link to="/business">Corporate &amp; HR Workspace</Link>
@@ -303,7 +303,7 @@ function Footer() {
               Get emirattest on your phone — ready on Day 1.
             </b>
             <span className="tiny" style={{ color: '#94A3B8' }}>
-              Direct signed Android APK (v2.0.0 · 1.82 MB) available now · Apple App Store (iStore) coming soon.
+              Direct signed Android APK (v2.1.0 · 1.82 MB) available now · Apple App Store (iStore) coming soon.
             </span>
           </div>
           <StoreDownloadBadges variant="dark" />

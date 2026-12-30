@@ -215,7 +215,7 @@ export function StoreDownloadModal({ mode, onSwitchMode, onClose }) {
                   className="apk-primary-dl-btn"
                   onClick={() => {
                     setDownloaded(true);
-                    toast('Downloading emirattest-v2.0.0.apk (1.82 MB)…', 'good');
+                    toast('Downloading emirattest-v2.1.0.apk (1.82 MB)…', 'good');
                   }}
                 >
                   <PlayStoreIcon size={22} />
@@ -374,7 +374,7 @@ export function AndroidApkDownloadPage() {
               href={ANDROID_APK_URL}
               download={ANDROID_APK_FILENAME}
               className="apk-primary-dl-btn"
-              onClick={() => toast('Downloading emirattest-v2.0.0.apk (1.82 MB)…', 'good')}
+              onClick={() => toast('Downloading emirattest-v2.1.0.apk (1.82 MB)…', 'good')}
             >
               <PlayStoreIcon size={24} />
               <span>
@@ -401,7 +401,7 @@ export function AndroidApkDownloadPage() {
 
           <div className="col" style={{ gap: 14 }}>
             <div className="apk-feature-panel">
-              <h3 style={{ margin: '0 0 12px', fontSize: 17, color: '#0F2544' }}>Included in v2.0.0</h3>
+              <h3 style={{ margin: '0 0 12px', fontSize: 17, color: '#0F2544' }}>Included in v2.1.0</h3>
               <ul className="equiv-list">
                 <li><CheckCircle2 size={16} color="#0481C4" /> <span><b>Real Country Flags (18 Countries):</b> Tap India, UK, USA, Philippines, Pakistan, Germany &amp; UAE MOFA.</span></li>
                 <li><CheckCircle2 size={16} color="#0B877D" /> <span><b>1 + 2 Minimum Fee Checker:</b> Fixed exact govt charges (0% markup) + AED 39 platform fee. Pickup strictly optional.</span></li>

@@ -1,6 +1,6 @@
 // Minimal service worker: caches the app shell and static assets so the installed app and the field-agent tool open offline.
 // API calls are never cached (case data must be live); the agent app queues events locally and syncs them later.
-const CACHE = 'emirattest-shell-v27';
+const CACHE = 'emirattest-shell-v28';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/brand/logo-light.webp', '/brand/logo-dark.webp', '/favicon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

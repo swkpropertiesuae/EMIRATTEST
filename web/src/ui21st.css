@@ -97,9 +97,9 @@ html, body {
   margin-inline-end: 10px;
 }
 .topbar-corp .logo img {
-  height: 48px;
+  height: 35px;
   width: auto;
-  max-width: 180px;
+  max-width: 186px;
   object-fit: contain;
   display: block;
 }
@@ -3794,8 +3794,8 @@ html, body, #root, main {
     margin-inline-end: 2px !important;
   }
   .topbar-corp .logo img {
-    height: 28px !important;
-    max-width: 112px !important;
+    height: 29px !important;
+    max-width: 152px !important;
   }
   .topbar-corp .topbar-nav-row.open {
     top: 61px !important;

@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="88" viewBox="0 0 420 88" fill="none">
-  <g transform="translate(4, 6) scale(0.76)">
-    <circle cx="50" cy="50" r="46" fill="#FFFFFF"/>
-    <path d="M20.2 81.4 A43 43 0 1 1 79.8 81.4" stroke="#007A45" stroke-width="4.6" stroke-linecap="round"/>
-    <path d="M25 85.2 A43 43 0 0 0 75 85.2" stroke="#CE2336" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="50" cy="50" r="35" stroke="#007A45" stroke-width="1.5" stroke-opacity="0.28"/>
-    <path d="M34 25.5 H57.5 L68 36 V73 H34 Z" fill="#F2F7F4" stroke="#007A45" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M57.5 25.5 V36 H68" fill="#E3F2EA" stroke="#007A45" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M41 55.2 L47.5 61.8 L60.5 47.5" stroke="#007A45" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <text x="92" y="54" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.7">
-    <tspan fill="#007A45">EMIR</tspan><tspan fill="#CE2336">ATTEST</tspan><tspan fill="#151B18" font-size="20" font-weight="700">.COM</tspan>
-  </text>
-  <rect x="92" y="63" width="248" height="2.4" rx="1.2" fill="#007A45"/>
-  <rect x="284" y="63" width="76" height="2.4" rx="1.2" fill="#CE2336"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg_em_c" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#0E294D"/>
+      <stop offset="55%" stop-color="#091C36"/>
+      <stop offset="100%" stop-color="#061428"/>
+    </linearGradient>
+    <linearGradient id="gold_em_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D278"/>
+      <stop offset="50%" stop-color="#CFA545"/>
+      <stop offset="100%" stop-color="#A67E26"/>
+    </linearGradient>
+    <linearGradient id="teal_em_c" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0FA396"/>
+    </linearGradient>
+  </defs>
+  <polygon points="20,3.5 44,3.5 60.5,20 60.5,44 44,60.5 20,60.5 3.5,44 3.5,20" fill="url(#bg_em_c)" stroke="url(#gold_em_c)" stroke-width="1.9"/>
+  <polygon points="22.2,8.4 41.8,8.4 55.6,22.2 55.6,41.8 41.8,55.6 22.2,55.6 8.4,41.8 8.4,22.2" fill="none" stroke="#E5C158" stroke-width="0.85" stroke-opacity="0.48"/>
+  <path d="M18.5 18.5 H44.5 L40.8 24.3 H24.5 V39.7 H44.5 L40.8 45.5 H18.5 Z" fill="#FFFFFF"/>
+  <path d="M27.2 29.1 H36.8 L39.8 32 L36.8 34.9 H27.2 Z" fill="url(#teal_em_c)"/>
+  <polygon points="44.2,27.2 49,32 44.2,36.8 39.4,32" fill="url(#gold_em_c)"/>
 </svg>

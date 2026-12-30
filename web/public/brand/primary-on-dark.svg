@@ -1,25 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="120" viewBox="0 0 540 120" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80">
   <defs>
-    <linearGradient id="corpBarDark" x1="138" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1FB574"/>
-      <stop offset="56%" stop-color="#1FB574"/>
-      <stop offset="56.1%" stop-color="#F04355"/>
-      <stop offset="100%" stop-color="#F04355"/>
+    <linearGradient id="lbg" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#173A6B"/>
+      <stop offset="55%" stop-color="#0D2547"/>
+      <stop offset="100%" stop-color="#061428"/>
+    </linearGradient>
+    <linearGradient id="lgold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D278"/>
+      <stop offset="50%" stop-color="#CFA545"/>
+      <stop offset="100%" stop-color="#A67E26"/>
+    </linearGradient>
+    <linearGradient id="lteal" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0FA396"/>
     </linearGradient>
   </defs>
-  <g transform="translate(8, 10)">
-    <circle cx="50" cy="50" r="46" fill="#0D221A" fill-opacity="0.72"/>
-    <path d="M20.2 81.4 A43 43 0 1 1 79.8 81.4" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M25 85.2 A43 43 0 0 0 75 85.2" stroke="#F04355" stroke-width="4.8" stroke-linecap="round"/>
-    <circle cx="50" cy="50" r="35" stroke="#1FB574" stroke-width="2" stroke-opacity="0.75"/>
-    <path d="M34 25.5 H57.5 L68 36 V73 H34 Z" fill="#0F2A1F" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M57.5 25.5 V36 H68" fill="#173D2D" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M41 55.2 L47.5 61.8 L60.5 47.5" stroke="#1FB574" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(4,8) scale(1)">
+    <polygon points="20,3.5 44,3.5 60.5,20 60.5,44 44,60.5 20,60.5 3.5,44 3.5,20" fill="url(#lbg)" stroke="url(#lgold)" stroke-width="1.9"/>
+    <polygon points="22.2,8.4 41.8,8.4 55.6,22.2 55.6,41.8 41.8,55.6 22.2,55.6 8.4,41.8 8.4,22.2" fill="none" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.48"/>
+    <path d="M18.5 18.5 H44.5 L40.8 24.3 H24.5 V39.7 H44.5 L40.8 45.5 H18.5 Z" fill="#FFFFFF"/>
+    <path d="M27.2 29.1 H36.8 L39.8 32 L36.8 34.9 H27.2 Z" fill="url(#lteal)"/>
+    <polygon points="44.2,27.2 49,32 44.2,36.8 39.4,32" fill="url(#lgold)"/>
   </g>
-  <line x1="122" y1="22" x2="122" y2="98" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
-  <text x="138" y="64" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif" font-size="43" font-weight="800" letter-spacing="-0.9">
-    <tspan fill="#FFFFFF">EMIR</tspan><tspan fill="#F04355">ATTEST</tspan><tspan fill="#D5DFD9" font-size="25" font-weight="700" letter-spacing="0.4">.COM</tspan>
-  </text>
-  <rect x="138" y="75" width="374" height="2.6" rx="1.3" fill="url(#corpBarDark)"/>
-  <text x="139" y="98" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.8" fill="#C4D6CB">DOCUMENTS CLEARED. LIFE MOVES.</text>
+  <text x="82" y="45" font-family="'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif" font-weight="800" font-size="34" letter-spacing="-1.1" fill="#FFFFFF">emirattest<tspan fill="#38BDF8" font-weight="700">.com</tspan></text>
+  <text x="83.5" y="62.5" font-family="'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="10.4" letter-spacing="2.2" fill="#94A3B8">UAE MOFA · CONSULAR ATTESTATION</text>
 </svg>

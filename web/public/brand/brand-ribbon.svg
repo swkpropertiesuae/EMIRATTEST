@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="115" viewBox="0 0 1600 115"><defs><linearGradient id="brandBlend" gradientUnits="userSpaceOnUse" x1="925" y1="325" x2="1030" y2="430"><stop offset="0" stop-color="#007A45"/><stop offset="1" stop-color="#CE2336"/></linearGradient></defs><path d="M0 115L500 0H720L220 115Z" fill="#007A45"/><path d="M500 115L1000 0H1220L720 115Z" fill="#CE2336"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 6" width="1200" height="6" preserveAspectRatio="none">
+  <defs><linearGradient id="rib" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#091C36"/>
+    <stop offset="42%" stop-color="#0481C4"/>
+    <stop offset="76%" stop-color="#0B877D"/>
+    <stop offset="100%" stop-color="#CFA545"/>
+  </linearGradient></defs>
+  <rect width="1200" height="6" fill="url(#rib)"/>
+</svg>
