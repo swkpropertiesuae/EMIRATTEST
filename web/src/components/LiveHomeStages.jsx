@@ -9,9 +9,20 @@ import {
 import { COUNTRY_CORRIDORS, CorridorFlagPair, CountryFlag } from './CompetitorPlus.jsx';
 
 /* ============================================================================
-   0. LIVING FLOATING BACKGROUND GRADIENTS (GPU-COMPOSITED · PALETTE-MATCHED)
+   0. SITE-WIDE VISIBLE FLOATING GRADIENT CANVAS (100% CONSISTENT ACROSS ALL PAGES)
    ============================================================================ */
-export function FloatingGradientBackdrop({ variant = 'hero' }) {
+export function SiteFloatingGradients() {
+  return (
+    <div className="site-floating-gradients" aria-hidden="true">
+      <span className="site-grad-orb orb-cerulean" />
+      <span className="site-grad-orb orb-teal" />
+      <span className="site-grad-orb orb-gold" />
+      <span className="site-grad-orb orb-cobalt" />
+    </div>
+  );
+}
+
+export function FloatingGradientBackdrop({ variant = 'navy' }) {
   return (
     <div className={`ambient-float-layer variant-${variant}`} aria-hidden="true">
       <span className="ambient-orb orb-a" />
@@ -306,67 +317,72 @@ export function ConsularHeroStage({ ar = false }) {
 }
 
 /* ============================================================================
-   2. SLOW SERENE DUAL-TRACK MARQUEE:
-      Row 1 (125s): 18 Real-Flag Corridors
-      Row 2 (105s): Legally Safe Architectural Department Monogram Seals
-      (Custom neutral icons — NO official UAE falcon or trademarked govt emblems!)
+   2. ULTRA-CLEAN SINGLE-RIBBON SLOW MARQUEE (ZERO CLUTTER · DAYLIGHT FROST)
+      Mixes real country flags + neutral architectural submission-authority chips.
    ============================================================================ */
 function DepartmentCrest({ glyph, color }) {
   return (
-    <svg viewBox="0 0 36 36" className="dept-crest-svg" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="33" height="33" rx="9" fill={`${color}14`} stroke={`${color}55`} strokeWidth="1.2" />
+    <svg viewBox="0 0 28 28" className="dept-crest-mini" aria-hidden="true">
+      <rect x="1" y="1" width="26" height="26" rx="7" fill={`${color}16`} stroke={`${color}48`} strokeWidth="1.2" />
       {glyph === 'arch' && (
-        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 26 H27 M11 26 V16 M18 26 V14 M25 26 V16 M9 15 L18 10 L27 15" />
+        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 20 H21 M9 20 V13 M14 20 V11.5 M19 20 V13 M7 12 L14 8 L21 12" />
         </g>
       )}
       {glyph === 'scales' && (
-        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 9 V26 M13 26 H23 M11 13 H25 M11 13 L8.5 19 H13.5 Z M25 13 L22.5 19 H27.5 Z" />
+        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 7 V20 M10 20 H18 M8.5 10.5 H19.5 M8.5 10.5 L6.5 15 H10.5 Z M19.5 10.5 L17.5 15 H21.5 Z" />
         </g>
       )}
       {glyph === 'cap' && (
-        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M8 15 L18 10 L28 15 L18 20 Z M12 17.5 V23 C12 24.5 24 24.5 24 23 V17.5" />
+        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6.5 12 L14 8 L21.5 12 L14 16 Z M9.5 14 V18.2 C9.5 19.5 18.5 19.5 18.5 18.2 V14" />
         </g>
       )}
       {glyph === 'shield' && (
-        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 9 L26 12.5 V18.5 C26 23 22.5 26 18 27.5 C13.5 26 10 23 10 18.5 V12.5 Z" />
-          <path d="M14.5 18.5 L17 21 L22 15.5" />
+        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 7.5 L20 10 V14.8 C20 18.2 17.5 20.5 14 21.5 C10.5 20.5 8 18.2 8 14.8 V10 Z" />
+          <path d="M11.3 14.6 L13.2 16.5 L17 12.5" />
         </g>
       )}
       {glyph === 'globe' && (
-        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="18" cy="18" r="8.5" />
-          <ellipse cx="18" cy="18" rx="4" ry="8.5" />
-          <path d="M10 18 H26" />
+        <g stroke={color} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="14" cy="14" r="6.8" />
+          <ellipse cx="14" cy="14" rx="3.2" ry="6.8" />
+          <path d="M7.5 14 H20.5" />
         </g>
       )}
       {glyph === 'stamp' && (
-        <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="18" cy="18" r="8.5" strokeDasharray="3 2" />
-          <path d="M14.5 18.5 L17 21 L22 15.5" />
+        <g stroke={color} strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="14" cy="14" r="6.8" strokeDasharray="2.5 2" />
+          <path d="M11.3 14.3 L13.2 16.2 L17 12.2" />
         </g>
       )}
     </svg>
   );
 }
 
-const AUTHORITY_DEPARTMENTS = [
-  { code: 'ae', short: 'UAE MOFA', role: 'Attestation & eDAS', glyph: 'arch', color: '#0481C4', to: '/services/personal-attestation' },
-  { code: 'ae', short: 'UAE MOJ', role: 'Legal Translation', glyph: 'scales', color: '#0B877D', to: '/services/legal-translation' },
-  { code: 'ae', short: 'MOHESR', role: 'Degree Equivalency', glyph: 'cap', color: '#4F46E5', to: '/countries#mohesr' },
-  { code: 'ae', short: 'MOHRE', role: 'Work Visa Filing', glyph: 'shield', color: '#0284C7', to: '/services/educational-attestation' },
-  { code: 'ae', short: 'ICP · GDRFA', role: 'Residency & Family', glyph: 'shield', color: '#0F766E', to: '/services/personal-attestation' },
-  { code: 'in', short: 'MEA · SDM India', role: 'Delhi Unified Chain', glyph: 'stamp', color: '#D97706', to: '/countries?code=IN' },
-  { code: 'gb', short: 'UK FCDO', role: 'London Legalisation', glyph: 'arch', color: '#1D4ED8', to: '/countries?code=GB' },
-  { code: 'us', short: 'US Dept. of State', role: 'Federal Auth', glyph: 'arch', color: '#1E40AF', to: '/countries?code=US' },
-  { code: 'ph', short: 'DFA · PSA Manila', role: 'Civil & CHED', glyph: 'stamp', color: '#0481C4', to: '/countries?code=PH' },
-  { code: 'pk', short: 'HEC · MOFA PK', role: 'Degree & NADRA', glyph: 'cap', color: '#059669', to: '/countries?code=PK' },
-  { code: 'ca', short: 'Global Affairs CA', role: 'Ottawa Auth', glyph: 'globe', color: '#B91C1C', to: '/countries?code=CA' },
-  { code: 'au', short: 'DFAT Australia', role: 'Canberra Auth', glyph: 'globe', color: '#0369A1', to: '/countries?code=AU' },
-  { code: 'ap', short: 'Hague Apostille', role: 'Outbound Treaty', glyph: 'globe', color: '#4338CA', to: '/countries' },
+const SIMPLE_MARQUEE_ITEMS = [
+  { type: 'dept', label: 'UAE MOFA', glyph: 'arch', color: '#0481C4', to: '/services/personal-attestation' },
+  { type: 'country', code: 'IN', label: 'India' },
+  { type: 'dept', label: 'UAE MOJ', glyph: 'scales', color: '#0B877D', to: '/services/legal-translation' },
+  { type: 'country', code: 'GB', label: 'UK' },
+  { type: 'dept', label: 'MOHESR', glyph: 'cap', color: '#4F46E5', to: '/countries#mohesr' },
+  { type: 'country', code: 'US', label: 'USA' },
+  { type: 'dept', label: 'MOHRE', glyph: 'shield', color: '#0284C7', to: '/services/educational-attestation' },
+  { type: 'country', code: 'PH', label: 'Philippines' },
+  { type: 'dept', label: 'ICP · GDRFA', glyph: 'shield', color: '#0F766E', to: '/services/personal-attestation' },
+  { type: 'country', code: 'PK', label: 'Pakistan' },
+  { type: 'dept', label: 'MEA India', glyph: 'stamp', color: '#D97706', to: '/countries?code=IN' },
+  { type: 'country', code: 'CA', label: 'Canada' },
+  { type: 'dept', label: 'UK FCDO', glyph: 'arch', color: '#1D4ED8', to: '/countries?code=GB' },
+  { type: 'country', code: 'AU', label: 'Australia' },
+  { type: 'country', code: 'DE', label: 'Germany' },
+  { type: 'country', code: 'FR', label: 'France' },
+  { type: 'country', code: 'SG', label: 'Singapore' },
+  { type: 'country', code: 'EG', label: 'Egypt' },
+  { type: 'dept', label: 'Hague Apostille', glyph: 'globe', color: '#4338CA', to: '/countries' },
+  { type: 'country', code: 'AE', label: 'UAE' },
 ];
 
 export function CorridorMarqueeBand({ onPickCountry }) {
@@ -383,40 +399,36 @@ export function CorridorMarqueeBand({ onPickCountry }) {
   };
 
   return (
-    <section className="marquee-band" aria-label="International attestation corridors and official submission departments">
-      <div className="marquee-header wrap">
-        <div className="marquee-live-pill">
-          <span className="marquee-pulse-dot" aria-hidden="true" />
-          <b>18 Corridors &amp; Submission Authorities</b>
-        </div>
-        <Link to="/countries" className="marquee-all-link">
-          All 18 countries <ArrowRight size={14} />
-        </Link>
-      </div>
-
-      {/* Row 1: Slow Serene Real-Flag Corridors (125s) */}
+    <section className="clean-marquee-band" aria-label="Supported countries and submission authorities">
       <div className="marquee-viewport">
-        <div className="marquee-track track-forward">
+        <div className="marquee-track track-slow">
           {[0, 1].map((dup) => (
-            <div key={dup} className="marquee-group" aria-hidden={dup === 1}>
-              {COUNTRY_CORRIDORS.map((c) => {
-                const shortName = c.name.replace(' → UAE', '').replace('UAE MOFA & Hague Apostille', 'UAE MOFA');
-                const priceTag = c.code === 'IN' ? 'AED 350 + 39'
-                  : c.code === 'GB' ? 'AED 316 + 39'
-                    : 'AED 150 + 39';
+            <div key={dup} className="marquee-group clean-gap" aria-hidden={dup === 1}>
+              {SIMPLE_MARQUEE_ITEMS.map((item) => {
+                if (item.type === 'dept') {
+                  return (
+                    <Link
+                      key={`${dup}-d-${item.label}`}
+                      to={item.to}
+                      tabIndex={dup === 1 ? -1 : 0}
+                      className="clean-marquee-pill dept"
+                      title={`${item.label} — filing authority (independent private facilitator)`}
+                    >
+                      <DepartmentCrest glyph={item.glyph} color={item.color} />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                }
                 return (
                   <button
-                    key={`${dup}-${c.code}`}
+                    key={`${dup}-c-${item.code}`}
                     type="button"
                     tabIndex={dup === 1 ? -1 : 0}
-                    className="marquee-country-pill"
-                    onClick={() => handleCountryClick(c.code)}
+                    className="clean-marquee-pill country"
+                    onClick={() => handleCountryClick(item.code)}
                   >
-                    <CountryFlag code={c.code} name={shortName} size="sm" />
-                    <span className="marquee-country-meta">
-                      <b>{shortName} → UAE</b>
-                      <small>{priceTag}</small>
-                    </span>
+                    <CountryFlag code={item.code} name={item.label} size="xs" />
+                    <span>{item.label}</span>
                   </button>
                 );
               })}
@@ -424,35 +436,9 @@ export function CorridorMarqueeBand({ onPickCountry }) {
           ))}
         </div>
       </div>
-
-      {/* Row 2: Slow Serene Legally Safe Department Monogram Badges (105s Reverse) */}
-      <div className="marquee-viewport secondary-row">
-        <div className="marquee-track track-reverse">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="marquee-group" aria-hidden={dup === 1}>
-              {AUTHORITY_DEPARTMENTS.map((dept) => (
-                <Link
-                  key={`${dup}-${dept.short}`}
-                  to={dept.to}
-                  tabIndex={dup === 1 ? -1 : 0}
-                  className="marquee-dept-card"
-                >
-                  <DepartmentCrest glyph={dept.glyph} color={dept.color} />
-                  <span className="marquee-dept-copy">
-                    <b>{dept.short}</b>
-                    <small>{dept.role}</small>
-                  </span>
-                  <CountryFlag code={dept.code} size="xs" />
-                </Link>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="marquee-legal-foot wrap">
-        <span>Independent private facilitator (DET 8299003 / 8299.85). Authority names denote filing offices only — no government emblem or endorsement implied.</span>
-      </div>
+      <p className="clean-marquee-note">
+        Filing authorities &amp; 18 corridors · Independent private facilitator (DET 8299003 / 8299.85, no official government emblem used)
+      </p>
     </section>
   );
 }

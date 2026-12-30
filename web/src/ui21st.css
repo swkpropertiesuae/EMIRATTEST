@@ -484,10 +484,9 @@ html, body {
 .horizon-hero {
   position: relative;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, #F6FBFF 0%, #FFFFFF 55%, #F6FEFC 100%);
-  padding: clamp(28px, 3.6vw, 48px) 0 clamp(38px, 4.2vw, 58px);
-  border-bottom: 1px solid #D8E6F3;
+  background: transparent;
+  padding: clamp(26px, 3.4vw, 44px) 0 clamp(34px, 4vw, 52px);
+  border-bottom: 1px solid rgba(191, 219, 254, 0.65);
 }
 .horizon-top {
   display: grid;
@@ -760,13 +759,10 @@ html, body {
 
 /* ---------- Section 2: Full-Bleed Workbench Surface (Sunlit Cerulean-Mint Wash) ---------- */
 .workbench-band {
-  background:
-    radial-gradient(50% 60% at 96% 12%, rgba(14, 165, 233, 0.10) 0%, transparent 70%),
-    radial-gradient(45% 55% at 4% 92%, rgba(20, 184, 166, 0.11) 0%, transparent 70%),
-    linear-gradient(180deg, #EDF6FF 0%, #F4FAFF 52%, #ECFEFC 100%);
+  background: rgba(244, 250, 255, 0.42);
   padding: clamp(56px, 7vw, 96px) 0;
   scroll-margin-top: 86px;
-  border-block: 1px solid #D8E9F7;
+  border-block: 1px solid rgba(191, 219, 254, 0.72);
 }
 .workbench-grid {
   display: grid;
@@ -1442,25 +1438,57 @@ html, body {
 
 /* ---------- High-Contrast Subpage Introduction Banner (Sovereign Royal Navy) ---------- */
 .page-introduction {
-  background: linear-gradient(120deg, #0B1E3D 0%, #0F2544 70%, #15345C 100%) !important;
-  color: #FFFFFF !important;
-  padding: 32px 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(10px);
+  color: #0F2544 !important;
+  padding: clamp(24px, 3.2vw, 38px) 0 !important;
+  border-bottom: 1px solid rgba(191, 219, 254, 0.78);
 }
-.page-introduction a {
-  display: inline-block;
-  color: #93C5FD !important;
+.page-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.page-introduction a.page-intro-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #CFE3F5;
+  color: #0F2544 !important;
   font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 10px;
+  font-weight: 700;
+  margin-bottom: 0;
+  text-decoration: none !important;
+  transition: border-color 0.16s, background 0.16s;
+}
+.page-introduction a.page-intro-back:hover {
+  border-color: #0481C4;
+  background: #F0F9FF;
 }
 .page-introduction .eyebrow {
-  color: #5EEAD4 !important;
+  color: #0481C4 !important;
   margin-bottom: 8px;
 }
 .page-introduction h2 {
-  color: #FFFFFF !important;
-  margin-bottom: 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  color: #0F2544 !important;
+  margin: 0 0 6px;
+}
+.page-intro-lead {
+  color: #475569;
+  font-size: 15px;
+  margin: 0;
+  max-width: 60ch;
+}
+.hero-live-status.compact {
+  padding: 5px 11px;
+  font-size: 11.5px;
 }
 
 .footer {
@@ -5506,4 +5534,189 @@ html, body, #root, main {
   font-style: normal;
   color: #0481C4;
   font-weight: 800;
+}
+
+/* ============================================================================
+   SITE-WIDE VISIBLE FLOATING GRADIENT BACKDROP + CLEAN SINGLE-RIBBON MARQUEE
+   + 100% HOMEPAGE FROSTED GLASS PARITY ACROSS EVERY PAGE
+   ============================================================================ */
+body {
+  background: #F4FAFF;
+}
+main#main-content {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.footer {
+  position: relative;
+  z-index: 2;
+}
+.section,
+.section.alt {
+  background: transparent;
+}
+.section.alt {
+  background: rgba(240, 249, 255, 0.42);
+}
+
+.site-floating-gradients {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(158deg, #EEF7FF 0%, #FAFDFF 46%, #ECFEFC 100%);
+}
+.site-grad-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(58px);
+  will-change: transform;
+  opacity: 0.78;
+}
+.site-grad-orb.orb-cerulean {
+  width: min(680px, 68vw);
+  height: min(560px, 62vh);
+  top: -12%;
+  left: -10%;
+  background: radial-gradient(circle at 42% 44%, rgba(4, 129, 196, 0.42) 0%, rgba(56, 189, 248, 0.24) 48%, transparent 74%);
+  animation: em-site-drift-1 20s ease-in-out infinite alternate;
+}
+.site-grad-orb.orb-teal {
+  width: min(660px, 66vw);
+  height: min(560px, 60vh);
+  top: 4%;
+  right: -12%;
+  background: radial-gradient(circle at 52% 48%, rgba(11, 135, 125, 0.38) 0%, rgba(45, 212, 191, 0.22) 50%, transparent 74%);
+  animation: em-site-drift-2 24s ease-in-out infinite alternate;
+}
+.site-grad-orb.orb-gold {
+  width: min(520px, 56vw);
+  height: min(440px, 50vh);
+  top: 42%;
+  left: 34%;
+  background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.26) 0%, rgba(251, 191, 36, 0.12) 52%, transparent 74%);
+  animation: em-site-drift-3 28s ease-in-out infinite alternate;
+}
+.site-grad-orb.orb-cobalt {
+  width: min(640px, 64vw);
+  height: min(520px, 58vh);
+  bottom: -14%;
+  left: -6%;
+  background: radial-gradient(circle at 48% 52%, rgba(29, 78, 216, 0.30) 0%, rgba(96, 165, 250, 0.16) 52%, transparent 74%);
+  animation: em-site-drift-4 26s ease-in-out infinite alternate;
+}
+
+@keyframes em-site-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(7vw, 6vh, 0) scale(1.1); }
+  100% { transform: translate3d(-3vw, 12vh, 0) scale(0.96); }
+}
+@keyframes em-site-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8vw, 8vh, 0) scale(1.12); }
+  100% { transform: translate3d(4vw, -5vh, 0) scale(0.95); }
+}
+@keyframes em-site-drift-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-9vw, -8vh, 0) scale(1.09); }
+  100% { transform: translate3d(9vw, 6vh, 0) scale(0.94); }
+}
+@keyframes em-site-drift-4 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10vw, -9vh, 0) scale(1.1); }
+  100% { transform: translate3d(-4vw, -3vh, 0) scale(0.96); }
+}
+
+/* Unified Frosted Glass Surface Parity Across Homepage + Every Subpage */
+.card,
+.doc-sheet-card,
+.simple-country-sheet,
+.consular-stage-shell,
+.svc-card-inner,
+.scenario-card-inner,
+.playbook-card-inner,
+.wf-step-node,
+.wf-visual-card,
+.apk-page-shell,
+.flag-picker-tile {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+}
+.wf-stage-split {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+}
+.hero-min-calc.framer-glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+}
+.desk-callback-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+}
+
+/* Ultra-Clean Single-Ribbon Slow Marquee (Daylight Frost — Zero Complexity) */
+.clean-marquee-band {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(191, 219, 254, 0.85);
+  padding: 14px 0 10px;
+  overflow: hidden;
+}
+.marquee-track.track-slow {
+  animation: em-marquee-left 135s linear infinite;
+}
+.marquee-group.clean-gap {
+  gap: 12px;
+  padding-inline-end: 12px;
+}
+.clean-marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #D8E6F3;
+  color: #0F2544 !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(15, 37, 68, 0.04);
+  transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+}
+.clean-marquee-pill.dept {
+  padding: 5px 13px 5px 6px;
+}
+.clean-marquee-pill:hover {
+  border-color: #0481C4;
+  background: #F0F9FF;
+  box-shadow: 0 6px 16px rgba(4, 129, 196, 0.12);
+}
+.dept-crest-mini {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+}
+.clean-marquee-note {
+  margin: 8px auto 0;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 11px;
+  color: #64748B;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-grad-orb,
+  .marquee-track.track-slow {
+    animation: none !important;
+  }
 }

@@ -13,6 +13,7 @@ import { Icon, useApi, Loading, Card, Badge, Btn, Field, Input, Select, Alert, S
 import { CommandPalette, ShortcutKey } from '../components/ui21st.jsx';
 import { CommercialAnnouncementBar, PdplCookieBanner, PublicNotificationBell } from '../components/CommercialChrome.jsx';
 import { ScrollProgressBar } from '../components/CompetitorPlus.jsx';
+import { SiteFloatingGradients } from '../components/LiveHomeStages.jsx';
 import { StoreDownloadBadges } from '../components/AppStoreBadges.jsx';
 import { prefetchForRoute } from '../prefetch.js';
 
@@ -94,6 +95,7 @@ export function PublicLayout() {
 
   return (
     <>
+      <SiteFloatingGradients />
       <a className="skip-link" href="#main-content">Skip to content</a>
 
       <header className="topbar-corp" ref={navRef}>

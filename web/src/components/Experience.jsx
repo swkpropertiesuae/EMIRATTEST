@@ -199,7 +199,6 @@ export function ExperienceHome() {
           SECTION 1: FLOATING GRADIENT HERO + ANIMATED FOLIO + 1 + 2 CALCULATOR
          ==================================================================== */}
       <section className="horizon-hero" aria-label="UAE MOFA and certificate attestation overview">
-        <FloatingGradientBackdrop variant="hero" />
         <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
           <div className="horizon-hero-stage">
             <div className="horizon-copy-col">
@@ -277,7 +276,6 @@ export function ExperienceHome() {
           SECTION 3: PHOTO SCENARIOS CAROUSEL + COMPACT 6 SERVICE TILES
          ==================================================================== */}
       <section className="workbench-band floating-surface-band" style={{ paddingBlock: 'clamp(48px, 6vw, 76px)' }}>
-        <FloatingGradientBackdrop variant="light" />
         <div className="wrap" style={{ position: 'relative', zIndex: 2 }}>
           <RevealSection>
             <div className="row between mb" style={{ alignItems: 'flex-end', gap: 16, marginBottom: 20 }}>
@@ -601,19 +599,19 @@ export function ExperienceHome() {
 }
 
 /* ============================================================================
-   SUB-PAGE EDITORIAL INTRODUCTION BANNER (SOVEREIGN ROYAL NAVY)
+   SUB-PAGE EDITORIAL INTRODUCTION BANNER (100% MATCHING HOMEPAGE UI)
    ============================================================================ */
 const INTROS = {
-  '/services': ['UAE Attestation & Legal Services', '1. Fixed exact government fees (0% markup) + 2. AED 39 platform charge. MOJ translation AED 29/page.'],
-  '/calculator': ['Minimum Charge Calculator', '1. Fixed exact government charges + 2. emirattest.com platform fee. Optional pickup only on request.'],
-  '/countries': ['Country & Document Guides (18 Countries)', 'Exact home-country authorities, UAE MOFA steps, 12 document playbooks, MOHESR equivalency & rejection radar.'],
-  '/requirements': ['Document Requirements Registry', 'Verified UAE diplomatic legalisation and worldwide Hague Apostille chains.'],
-  '/command-center': ['Verification Tools', 'Rejection pre-check, third-party quote audit, digital MOFA routing & SHA-256 custody seal check.'],
-  '/mobile': ['Android App & Zero-Storage Safe Scan', 'Scan certificates in volatile RAM (0 bytes saved) for exact steps and 1 + 2 pricing.'],
-  '/download-android': ['Download emirattest Android App (APK v2.0.0)', 'Direct signed Android APK (1.82 MB) with 18 real country flags, 1 + 2 fee checker & free zero-storage scan.'],
-  '/business': ['Corporate HR & B2B Desk', 'AED 19 B2B platform fee, bulk CSV onboarding, isolated employee links & monthly UAE VAT billing.'],
-  '/track': ['Track Your Order', 'Check live embassy, MOFA & handover status using your reference number.'],
-  '/trust': ['UAE Trust & PDPL Governance', 'Dubai DET Activity 8299003 (8299.85), CBUAE split-payment compliance & UAE PDPL 45/2021.'],
+  '/services': ['UAE Attestation & Legal Services', '1. Fixed govt fees (0% markup) + 2. AED 39 platform charge.'],
+  '/calculator': ['Minimum Charge Calculator', '1. Fixed govt fees + 2. AED 39 platform fee · Optional pickup.'],
+  '/countries': ['18 Country & Document Guides', 'Exact origin steps, UAE MOFA tariffs & MOHESR equivalency.'],
+  '/requirements': ['Document Requirements Registry', 'UAE diplomatic legalisation & outbound Hague Apostille chains.'],
+  '/command-center': ['Verification Tools', 'Rejection pre-check, fee audit, digital MOFA & SHA-256 verify.'],
+  '/mobile': ['Android App & Zero-Storage Scan', 'RAM-only pre-check (0 bytes stored) · Exact 1 + 2 pricing.'],
+  '/download-android': ['emirattest Android App (APK v2.0.0)', 'Signed 1.82 MB APK · 18 flags, 1 + 2 calculator & 0 B scan.'],
+  '/business': ['Corporate HR & B2B Desk', 'AED 19 B2B fee · Bulk CSV, isolated PDPL & monthly VAT invoice.'],
+  '/track': ['Track Your Order', 'Live embassy, UAE MOFA & handover milestones.'],
+  '/trust': ['UAE Trust & PDPL Governance', 'DET Activity 8299003 (8299.85), CBUAE split-fee & UAE PDPL.'],
 };
 
 export function PageIntroduction({ path }) {
@@ -623,9 +621,15 @@ export function PageIntroduction({ path }) {
   return (
     <section className="page-introduction">
       <div className="wrap">
-        <Link to="/">← Back to home</Link>
-        <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.65rem)', margin: '0 0 8px' }}>{title}</h2>
-        <p style={{ color: '#CBD5E1', maxWidth: 680, margin: 0, fontSize: 15.5 }}>{lead}</p>
+        <div className="page-intro-top">
+          <Link to="/" className="page-intro-back">← Home</Link>
+          <span className="hero-live-status compact">
+            <span className="hero-live-dot" aria-hidden="true" />
+            <span>Dubai Direct · 0% Govt Markup</span>
+          </span>
+        </div>
+        <h2>{title}</h2>
+        <p className="page-intro-lead">{lead}</p>
       </div>
     </section>
   );
